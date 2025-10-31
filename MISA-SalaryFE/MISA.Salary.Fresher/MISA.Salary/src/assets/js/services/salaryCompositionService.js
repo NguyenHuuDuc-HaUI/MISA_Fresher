@@ -1,0 +1,95 @@
+import SalaryCompositionAPI from '../apis/apiSalary.js'
+
+// Convert text inputs to expected backend shape/types
+export function normalizeSalaryCompositionForm(form = {}) {
+  const toByteOrNull = (v) => {
+    if (v === undefined || v === null || v === '') return null
+    const n = Number(v)
+    return Number.isNaN(n) ? null : n
+  }
+
+  // Convert UI-coded values back to API-coded values when applicable
+  const mapNatureToApi = (uiVal) => {
+    const n = toByteOrNull(uiVal)
+    if (n === null) return null
+    // UI uses 1..3, API expects 0..2
+    const api = n - 1
+    return api >= 0 && api <= 2 ? api : n
+  }
+  const mapValueTypeToApi = (uiVal) => {
+    const n = toByteOrNull(uiVal)
+    if (n === null) return null
+    // UI uses 1..5, API expects 0..4
+    const api = n - 1
+    return api >= 0 && api <= 4 ? api : n
+  }
+
+  // Radios: MsForm uses '1'|'2'|'3' for tax type; API expects 0..2
+  const mapTaxToApi = (v) => {
+    if (v === undefined || v === null || v === '') return null
+    const n = Number(v)
+    if (Number.isNaN(n)) return null
+    const api = n - 1
+    return api >= 0 && api <= 2 ? api : null
+  }
+  // Payslip display: 'yes'|'no'|'nonzero' -> 1|0|2
+  const mapPayslipToApi = (v) => {
+    if (v === 'yes') return 1
+    if (v === 'no') return 0
+    if (v === 'nonzero') return 2
+    return null
+  }
+
+  // Build top-level payload expected by API (no wrapper object)
+  const payload = {
+    salaryCompositionCode: (form.SalaryCompositionCode || '').trim(),
+    salaryCompositionName: (form.SalaryCompositionName || '').trim(),
+    salaryCompositionNature: mapNatureToApi(form.SalaryCompositionNature),
+    salaryCompositionType: toByteOrNull(form.SalaryCompositionType),
+    salaryCompositionValueType: mapValueTypeToApi(
+      form.SalaryCompositionValueType ?? form.salaryCompositionValueType,
+    ),
+    salaryCompositionDescription: (
+      form.SalaryCompositionDescription ??
+      form.salaryCompositionDescription ??
+      ''
+    ).trim(),
+    salaryCompositionIsActive: form.salaryCompositionIsActive === false ? false : true,
+    // Optional/derived fields when available
+    natureTaxType: mapTaxToApi(form.natureTaxType),
+    salaryCompositionIsStandard: !!form.salaryCompositionIsStandard,
+    salaryCompositionStandard: form.salaryCompositionStandard ?? null,
+    valueFormula: form.valueFormula ?? null,
+    structureType: toByteOrNull(form.structureType),
+    structureLevel: toByteOrNull(form.structureLevel),
+    valueSourceId: form.valueSourceId ?? null,
+    salaryCompositionDisplayPayslip: mapPayslipToApi(form.salaryCompositionDisplayPayslip),
+    salaryCompositionSource: 1, // 1: Tự thêm (per listing)
+  }
+
+  return payload
+}
+
+export function createSalaryComposition(form) {
+  const payload = normalizeSalaryCompositionForm(form)
+  // Optional debug payload to help diagnose 400 responses
+  console.debug('POST PaSalaryCompositions payload:', payload)
+  return SalaryCompositionAPI.post(payload)
+}
+
+export function getAllSalaryCompositions() {
+  return SalaryCompositionAPI.getAll()
+}
+export async function getSalaryCompositionById(id) {
+  try {
+    const res = await SalaryCompositionAPI.getById(id)
+    return res
+  } catch (error) {
+    console.error('Error fetching salary composition by id:', id, error)
+    throw error
+  }
+}
+
+export function deleteSalaryCompositionById(id) {
+  return SalaryCompositionAPI.delete(id)
+}

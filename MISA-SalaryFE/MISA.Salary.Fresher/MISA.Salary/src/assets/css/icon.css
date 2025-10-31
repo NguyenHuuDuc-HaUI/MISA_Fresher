@@ -1,0 +1,234 @@
+.icon {
+    mask-image: url('@/components/icons/Icon.svg');
+    mask-repeat: no-repeat;
+    background-color: currentColor;
+}
+
+.icon-head {
+    mask-position: -28px -477px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-logo {
+    mask-position: 0 0;
+    width: 32px;
+    height: 32px;
+}
+
+.icon-search {
+    mask-position: -2px -2px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-speaker {
+    mask-position: -338px -596px;
+    width: 21px;
+    height: 19px;
+}
+
+.icon-notification {
+    mask-position: -74px -122px;
+    width: 20px;
+    height: 21px;
+}
+
+.icon-question {
+    mask-position: -26px -122px;
+    width: 20px;
+    height: 20px;
+}
+
+.icon-dotcircle {
+    mask-position: -2px -122px;
+    width: 20px;
+    height: 20px;
+}
+
+.icon-house {
+    mask-position: -1px -778px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-composition {
+    mask-position: -121px -778px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-template {
+    mask-position: -102px -779px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-data {
+    mask-position: -22px -778px;
+    width: 16px;
+    height: 18px;
+}
+
+.icon-calculator {
+    mask-position: -41px -778px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-payment {
+    mask-position: -62px -778px;
+    width: 16px;
+    height: 18px;
+}
+
+.icon-report {
+    mask-position: -82px -779px;
+    width: 17px;
+    height: 17px;
+    background-color: #FFFFFF;
+}
+
+.icon-setting {
+    mask-position: -141px -778px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-system {
+    mask-position: -262px -102px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-plus {
+    mask-position: -222px -2px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-chevron-top {
+    mask-position: -125px -7px;
+    width: 10px;
+    height: 6px;
+}
+
+.icon-chevron-down {
+    mask-position: -105px -7px;
+    width: 10px;
+    height: 6px;
+}
+
+.icon-chevron-left {
+    mask-position: -167px -5px;
+    width: 6px;
+    height: 10px;
+}
+
+.icon-chevron-right {
+    mask-position: -147px -5px;
+    width: 6px;
+    height: 10px;
+}
+
+.icon-filter {
+    mask-position: -22px -2px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-gearBlack {
+    mask-position: -50px -122px;
+    width: 20px;
+    height: 20px;
+}
+
+.icon-sidebar-zoom {
+    mask-position: -162px -779px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-arrow-left {
+    mask-position: -182px -4px;
+    width: 16px;
+    height: 12px;
+}
+
+.icon-pencil {
+    mask-position: -62px -2px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-lock {
+    mask-position: -23px -22px;
+    width: 14px;
+    height: 16px;
+}
+
+.icon-save {
+    mask-position: -182px -22px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-closecircle {
+    mask-position: -242px -42px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-closefollow {
+    mask-position: -222px -42px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-follow {
+    mask-position: -182px -42px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-clone {
+    mask-position: -82px -2px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-delete {
+    mask-position: -122px -22px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-three-dots {
+    mask-position: -162px -48px;
+    width: 16px;
+    height: 4px;
+}
+
+.icon-success-circle {
+    mask-position: -182px -42px;
+	width: 16px;
+	height: 16px;
+}
+
+.icon-error-circle {
+    mask-position: -182px -42px;
+	width: 16px;
+	height: 16px;
+}
+
+.icon-warning-circle {
+    mask-position: -262px -42px;
+	width: 16px;
+	height: 16px;
+}
+
+.icon-pin{
+    mask-position: -183px -83px;
+	width: 15px;
+	height: 15px;
+}

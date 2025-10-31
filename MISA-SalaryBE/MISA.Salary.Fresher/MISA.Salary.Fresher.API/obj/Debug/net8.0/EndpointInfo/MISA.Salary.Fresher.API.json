@@ -1,0 +1,918 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "MISA.Salary.Fresher.API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/PaOrganizations": {
+      "get": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaOrganizations/{organization_id}": {
+      "get": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaOrganization"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaOrganizations/paged": {
+      "get": {
+        "tags": [
+          "PaOrganizations"
+        ],
+        "parameters": [
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 15
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortDesc",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositions": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositions/{salary_composition_id}": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryComposition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositions/isActive": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "parameters": [
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositions/value-sources": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositions/paged": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositions"
+        ],
+        "parameters": [
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 15
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortDesc",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositionSystems": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositionSystems"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "PaSalaryCompositionSystems"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryCompositionSystems/{salary_composition_system_id}": {
+      "get": {
+        "tags": [
+          "PaSalaryCompositionSystems"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_system_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "PaSalaryCompositionSystems"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_system_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaSalaryCompositionSystem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "PaSalaryCompositionSystems"
+        ],
+        "parameters": [
+          {
+            "name": "salary_composition_system_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/PaSalaryOrganizations/by-salary/{salaryCompositionId}": {
+      "get": {
+        "tags": [
+          "PaSalaryOrganizations"
+        ],
+        "parameters": [
+          {
+            "name": "salaryCompositionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WeatherForecast": {
+      "get": {
+        "tags": [
+          "WeatherForecast"
+        ],
+        "operationId": "GetWeatherForecast",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PaOrganization": {
+        "required": [
+          "organizationCode",
+          "organizationName"
+        ],
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "organizationCode": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "organizationName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "organizationParentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "organizationLevel": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "organizationIsActive": {
+            "type": "boolean"
+          },
+          "organizationDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "modifiedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "modifiedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaSalaryComposition": {
+        "required": [
+          "salaryCompositionCode",
+          "salaryCompositionName",
+          "salaryCompositionNature",
+          "salaryCompositionType"
+        ],
+        "type": "object",
+        "properties": {
+          "salaryCompositionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "salaryCompositionCode": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "salaryCompositionName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "salaryCompositionType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "salaryCompositionNature": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "natureTaxType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "natureIsDeductible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "salaryCompositionStandard": {
+            "type": "string",
+            "nullable": true
+          },
+          "salaryCompositionIsStandard": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "salaryCompositionValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salaryCompositionValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "valueFormula": {
+            "type": "string",
+            "nullable": true
+          },
+          "structureType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "structureLevel": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "valueSourceId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "salaryCompositionDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "salaryCompositionDisplayPayslip": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salaryCompositionSource": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salaryCompositionIsActive": {
+            "type": "boolean"
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "modifiedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "modifiedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaSalaryCompositionSystem": {
+        "required": [
+          "salarySystemCode",
+          "salarySystemName"
+        ],
+        "type": "object",
+        "properties": {
+          "salarySystemId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "salarySystemCode": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "salarySystemName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "salarySystemType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salarySystemNature": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemNatureTaxType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemNatureIsDeductible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "salarySystemStandard": {
+            "type": "string",
+            "nullable": true
+          },
+          "salarySystemIsStandard": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "salarySystemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salarySystemValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemValueFormula": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemStructureType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemStructureLevel": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemValueSourceId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "salarySystemDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "salarySystemDisplayPayslip": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salarySystemSource": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "salarySystemIsUsed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "salarySystemIsActive": {
+            "type": "boolean"
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "modifiedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "modifiedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WeatherForecast": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "temperatureC": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "temperatureF": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\bin\Debug\net8.0\MISA.Salary.Fresher.Core.deps.json
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\bin\Debug\net8.0\MISA.Salary.Fresher.Core.dll
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\bin\Debug\net8.0\MISA.Salary.Fresher.Core.pdb
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.csproj.AssemblyReference.cache
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.AssemblyInfoInputs.cache
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.AssemblyInfo.cs
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.csproj.CoreCompileInputs.cache
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.dll
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\refint\MISA.Salary.Fresher.Core.dll
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\MISA.Salary.Fresher.Core.pdb
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Core\obj\Debug\net8.0\ref\MISA.Salary.Fresher.Core.dll

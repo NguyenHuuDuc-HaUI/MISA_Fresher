@@ -1,0 +1,384 @@
+[
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "Get",
+    "RelativePath": "api/PaOrganizations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "Post",
+    "RelativePath": "api/PaOrganizations",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "paOrganization",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaOrganization",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "GetById",
+    "RelativePath": "api/PaOrganizations/{organization_id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "organization_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "Update",
+    "RelativePath": "api/PaOrganizations/{organization_id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "organization_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "entity",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaOrganization",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "Delete",
+    "RelativePath": "api/PaOrganizations/{organization_id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "organization_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
+    "Method": "GetPaged",
+    "RelativePath": "api/PaOrganizations/paged",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "keyword",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "isActive",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortDesc",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "Get",
+    "RelativePath": "api/PaSalaryCompositions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "Post",
+    "RelativePath": "api/PaSalaryCompositions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "paSalaryComposition",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaSalaryComposition",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "GetById",
+    "RelativePath": "api/PaSalaryCompositions/{salary_composition_id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "Put",
+    "RelativePath": "api/PaSalaryCompositions/{salary_composition_id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "paSalaryComposition",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaSalaryComposition",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "Delete",
+    "RelativePath": "api/PaSalaryCompositions/{salary_composition_id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "FilterByStatus",
+    "RelativePath": "api/PaSalaryCompositions/isActive",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "isActive",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "GetPaged",
+    "RelativePath": "api/PaSalaryCompositions/paged",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "keyword",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "isActive",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortBy",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "sortDesc",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionsController",
+    "Method": "GetValueSources",
+    "RelativePath": "api/PaSalaryCompositions/value-sources",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionSystemsController",
+    "Method": "Get",
+    "RelativePath": "api/PaSalaryCompositionSystems",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionSystemsController",
+    "Method": "Post",
+    "RelativePath": "api/PaSalaryCompositionSystems",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "paSalaryCompositionSystem",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaSalaryCompositionSystem",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionSystemsController",
+    "Method": "GetById",
+    "RelativePath": "api/PaSalaryCompositionSystems/{salary_composition_system_id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_system_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionSystemsController",
+    "Method": "Put",
+    "RelativePath": "api/PaSalaryCompositionSystems/{salary_composition_system_id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_system_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "paSalaryCompositionSystem",
+        "Type": "MISA.Salary.Fresher.Core.Entities.PaSalaryCompositionSystem",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryCompositionSystemsController",
+    "Method": "Delete",
+    "RelativePath": "api/PaSalaryCompositionSystems/{salary_composition_system_id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salary_composition_system_id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaSalaryOrganizationsController",
+    "Method": "GetOrganizationsBySalaryCompositionId",
+    "RelativePath": "api/PaSalaryOrganizations/by-salary/{salaryCompositionId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "salaryCompositionId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[MISA.Salary.Fresher.API.WeatherForecast, MISA.Salary.Fresher.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

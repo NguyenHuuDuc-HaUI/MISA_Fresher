@@ -1,0 +1,201 @@
+/* Common CSS system styles */
+.d-flex{
+    display: flex;
+}
+.align-items-center{
+    align-items: center;
+}
+.justify-content-center{
+    justify-content: center;
+}
+.justify-content-between{
+    justify-content: space-between;
+}
+.flex-direction-column{
+    flex-direction: column;
+}
+.flex-direction-row{
+    flex-direction: row;
+}
+.flex1{
+    flex: 1;
+}
+.justify-content-start{
+    justify-content: flex-start;
+}
+.justify-content-end{
+    justify-content: flex-end;
+}
+
+/* Common CSS form styles */
+.is-invalid {
+  border-color: #e53935 !important;
+}
+.error-message {
+  display: none;
+  color: #e53935;
+  margin-bottom: 5px;
+}
+
+/* Common CSS modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999; /* Đảm bảo modal luôn nằm trên cùng */
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.25);
+}
+.modal.show {
+    display: flex;
+}
+.modal-content {
+    background: #FFFFFF;
+    border-radius: 10px;
+    max-width: 95vw;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    max-height: 90vh;
+}
+/* Style modal thêm/sửa ứng viên */
+.modal-content.modal-candidate {
+    width: 720px;
+}
+/* Style modal xác nhận xóa ứng viên*/
+.modal-content.modal-confirm-delete {
+    width: 400px;
+}
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 3;
+}
+.modal-title { margin: 0; font-size: 18px; }
+.modal-close { cursor: pointer; font-size: 22px; color: #888; }
+.modal-body {
+    padding: 16px 20px;
+    overflow: auto; /* scroll only body */
+}
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #eee;
+    gap: 12px;
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    z-index: 3;
+}
+.modal-upload {
+    border: 1.5px dashed #bdbdbd;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+    background-color: #fafafa;
+    font-size: 14px;
+}
+.modal-upload-desc {
+    color: #212121;
+    font-size: 14px;
+    margin-top: 4px;
+}
+.modal-form label {
+    font-size: 14px;
+    margin-bottom: 2px;
+    margin-top: 8px;
+    display: block;
+    font-weight: bold;
+}
+.modal-form input, .modal-form select {
+    padding: 7px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 2px;
+    background: #fff;
+}
+.modal-form textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: #fff;
+    margin-bottom: 6px;
+}
+.modal-row {
+    gap: 16px;
+    margin-bottom: 8px;
+}
+.modal-field-inline {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+}
+.modal-field-inline label {
+    min-width: 120px;
+    margin-bottom: 0;
+    text-align: left;
+}
+.modal-field-inline input {
+    flex: 1;
+}
+
+.modal-field-inline .modal-plus {
+    margin-left: 4px;
+    align-self: center;
+}
+.modal-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    margin-right: 12px;
+    align-self: flex-start;
+}
+.modal-section {
+    margin: 18px 0 8px 0;
+}
+.modal-plus {
+    background: #e0f7fa;
+    color: #007AFF;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    margin-left: 4px;
+    cursor: pointer;
+    align-self: flex-end;
+}
+.modal-add-edu {
+    font-size: 14px;
+    color: #007AFF;
+    text-decoration: none;
+    margin: 8px 0;
+    display: inline-block;
+}
+.required {
+    color: #f44336;
+    font-weight: bold;
+}
+.modal-actions { /* legacy hook inside footer if needed */
+    gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .content { padding: 16px; }
+    .table-search { width: 160px; }
+}
+@media (max-width: 768px) {
+    .sidebar { width: 56px; }
+    .sidebar .menu-text { display: none; }
+    .header { padding: 0 12px; }
+    .content { padding: 12px; }
+    .table-search { width: 120px; }
+    .modal-content { width: 95vw; }
+}
