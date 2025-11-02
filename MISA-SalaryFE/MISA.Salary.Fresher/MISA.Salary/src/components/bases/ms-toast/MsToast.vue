@@ -14,7 +14,10 @@
           <i v-else-if="state.type === 'warning'" class="icon icon-warning-circle"></i>
           <i v-else class="icon icon-warning-circle"></i>
         </div>
-        <div class="ms-toast__content">{{ state.message }}</div>
+
+        <div class="ms-toast__body d-flex align-items-center">
+          <div class="ms-toast__content">{{ state.message }}</div>
+        </div>
       </div>
     </transition>
   </teleport>
@@ -22,7 +25,6 @@
 
 <script setup>
 import { reactive, ref, onBeforeUnmount } from 'vue'
-
 const props = defineProps({
   duration: { type: Number, default: 5000 },
 })
@@ -44,7 +46,6 @@ function hide() {
 }
 
 onBeforeUnmount(() => clearTimeout(timer))
-
 defineExpose({ show, hide })
 </script>
 
@@ -53,35 +54,58 @@ defineExpose({ show, hide })
   position: fixed;
   top: 16px;
   left: 50%;
-  display: inline-flex;
+  transform: translateX(-50%);
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: #f3f4f6; /* default */
-  color: #111827;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #34b057;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  overflow: hidden; 
   z-index: 9999;
 }
+
 .ms-toast__icon {
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  color: #fff;
+  color: #FFFFFF;
+  background-color: #34b057; 
 }
+
+/* Phần nội dung bên phải */
+.ms-toast__body {
+  flex: 1; 
+  background-color: #9CD5B3; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 8px 0 12px;
+}
+
+/* Text message */
 .ms-toast__content {
-  font-weight: 600;
+  margin-right: 12px;
+  color: #000;
+  font-size: 14px;
+}
+
+/* Close button */
+.ms-toast__close {
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  font-size: 16px;
 }
 
 /* Variants */
 .is-success {
   background-color: #34b057;
   border-color: #34b057;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 .ms-toast__icon.is-success {
   background: #34b057;
@@ -128,5 +152,13 @@ defineExpose({ show, hide })
 .toast-fade-slide-leave-to {
   opacity: 0;
   transform: translateY(-8px);
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
 }
 </style>

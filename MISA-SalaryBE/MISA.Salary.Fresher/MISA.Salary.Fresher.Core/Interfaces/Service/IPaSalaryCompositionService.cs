@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.Interfaces.Service
 {
+    /// <summary>
+    /// Interface Service cho thành phần lương
+    /// CreatedBy: NHDUC (28/10/2025)
+    /// </summary>
     public interface IPaSalaryCompositionService : IBaseService<PaSalaryComposition>
     {
         Task<IEnumerable<PaSalaryComposition>> FilterByStatusAsync(bool isActive);

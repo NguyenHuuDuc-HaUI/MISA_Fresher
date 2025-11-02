@@ -10,6 +10,10 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Infrastructure.Repositories
 {
+    /// <summary>
+    /// Repository cho thành phần lương 
+    /// Created By: NHDUC (28/10/2025)
+    /// </summary>
     public class PaSalaryCompositionRepository : BaseRepository<PaSalaryComposition>, IPaSalaryCompositionRepository
     {
         public PaSalaryCompositionRepository(IConfiguration configuration) : base(configuration)

@@ -1,4 +1,5 @@
 <template>
+  <div :class="['edit-salary-root', { 'main-salary': !embedded }]">
     <HeaderMain
       title="Thêm thành phần"
       :showBack="true"
@@ -13,15 +14,19 @@
     <div class="main-content" ref="contentRef" :style="{ height: containerHeight }">
       <MsForm ref="msFormRef" />
     </div>
+  </div>
 </template>
 <script setup>
 import HeaderMain from './HeaderMain.vue'
 import MsForm from '@/components/bases/ms-form/MsForm.vue'
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+import { getSalaryCompositionById } from '@/assets/js/services/salaryCompositionService.js'
 
 const props = defineProps({
   embedded: { type: Boolean, default: false },
+  // When provided, prefill the form with these values (used for clone)
+  initialValues: { type: Object, default: null },
 })
 const emit = defineEmits(['close', 'saved', 'saved-add'])
 
@@ -32,6 +37,7 @@ const headerActions = [
 ]
 
 const router = useRouter()
+const route = useRoute()
 const splitConfig = null
 
 function onBack() {
@@ -71,14 +77,38 @@ async function onAction(btn) {
   if (btn.key === 'cancel') {
     // When embedded, cancel should behave like back/close
     if (props.embedded) emit('close')
+    else router.push({ name: 'MainSalary' })
   }
 }
 function onSplitMain() {}
 function onSplitSelect() {}
 
-onMounted(() => {
+onMounted(async () => {
   // focus first field when opening
   nextTick(() => msFormRef.value?.focusFirst?.())
+  // If cloning, prefill values (name/code might be blanked by parent)
+  if (props.initialValues && msFormRef.value?.setValues) {
+    nextTick(() => msFormRef.value.setValues(props.initialValues))
+  }
+  // Also support navigation via route query ?cloneFrom=<id> (e.g., ViewSalary three-dots clone)
+  const cloneId = route?.query?.cloneFrom
+  if (!props.initialValues && cloneId) {
+    try {
+      const res = await getSalaryCompositionById(cloneId)
+      const src = res?.data || {}
+      const init = {
+        ...src,
+        salaryCompositionName: '',
+        SalaryCompositionName: '',
+        salaryCompositionCode: '',
+        SalaryCompositionCode: '',
+      }
+      nextTick(() => msFormRef.value?.setValues?.(init))
+    } catch (e) {
+      // silent fail; user can input manually
+      console.error('Clone prefill failed:', e)
+    }
+  }
   // ensure vertical scroll area has explicit height regardless of ancestors
   nextTick(() => {
     updateHeight()

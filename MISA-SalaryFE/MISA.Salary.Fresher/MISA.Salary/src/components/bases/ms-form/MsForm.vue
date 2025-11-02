@@ -8,7 +8,6 @@
           ref="firstInputRef"
           v-model="form.SalaryCompositionName"
           @input="onInput('name')"
-          placeholder="Nhập tên thành phần"
           class="input-text align-items-center"
         />
         <div v-if="errors.name" class="error-text">{{ errors.name }}</div>
@@ -33,7 +32,8 @@
     <div class="form-row d-flex align-items-center">
       <label class="form-label">Đơn vị áp dụng</label>
       <template v-if="!readonly">
-        <Select v-model="unit" :options="units" optionLabel="name" class="input-text" />
+        <!-- Thay Select bằng MsTree (giống cách dùng trong ActionSalary) -->
+        <MsTree class="input-text ms-tree-form" />
       </template>
       <span v-else class="readonly-text input-text">{{ display.unitName || '—' }}</span>
     </div>
@@ -74,7 +74,11 @@
           />
           <div v-if="errors.nature" class="error-text">{{ errors.nature }}</div>
         </div>
-        <div class="nature-radios d-flex align-items-center">
+        <!-- Thu nhập: hiển thị 3 radio -->
+        <div
+          v-if="form.SalaryCompositionNature === 1"
+          class="nature-radios d-flex align-items-center"
+        >
           <MsRadioButton
             inputId="tax1"
             name="tax"
@@ -97,11 +101,20 @@
             label="Miễn thuế một phần"
           />
         </div>
+        <!-- Khấu trừ: hiển thị 1 checkbox -->
+        <div
+          v-else-if="form.SalaryCompositionNature === 2"
+          class="nature-deduct d-flex align-items-center"
+        >
+          <Checkbox v-model="form.natureIsTaxDeducted" :binary="true" inputId="deductTax" />
+          <label class="lblNature" for="deductTax">Giảm trừ khi tính thuế</label>
+        </div>
+        <!-- Khác: không hiển thị gì thêm -->
       </div>
     </div>
 
     <!-- Định mức -->
-    <div class="form-row d-flex align-items-start">
+    <div v-if="form.SalaryCompositionNature !== 3" class="form-row d-flex align-items-start">
       <label class="form-label">Định mức</label>
       <Textarea
         v-model="form.salaryCompositionStandard"
@@ -113,7 +126,7 @@
     </div>
 
     <!-- Checkbox vượt định mức -->
-    <div class="form-row d-flex align-items-center">
+    <div v-if="form.SalaryCompositionNature !== 3" class="form-row d-flex align-items-center">
       <label class="form-label"></label>
       <div class="d-flex align-items-center gap-8">
         <Checkbox v-model="form.salaryCompositionIsStandard" :binary="true" inputId="allowExceed" />
@@ -274,6 +287,7 @@ import Checkbox from 'primevue/checkbox'
 import MsRadioButton from '@/components/bases/ms-radiobutton/MsRadioButton.vue'
 import { createSalaryComposition } from '@/assets/js/services/salaryCompositionService.js'
 import MsToast from '@/components/bases/ms-toast/MsToast.vue'
+import MsTree from '@/components/bases/ms-tree/MsTree.vue'
 
 const props = defineProps({
   autoFocus: { type: Boolean, default: true },
@@ -290,6 +304,9 @@ const form = reactive({
   SalaryCompositionValueType: null,
   SalaryCompositionDescription: '',
   salaryCompositionIsActive: true,
+  // Thu nhập: dùng natureTaxType (1,2,3). Khấu trừ: dùng natureIsTaxDeducted (boolean)
+  natureTaxType: '1',
+  natureIsTaxDeducted: false,
 })
 
 // validation state
@@ -308,13 +325,19 @@ const organizations = ref([
   { id: 3, name: 'Đơn vị B' },
 ])
 const typeOptions = ref([
-  { value: 1, name: 'Phụ cấp' },
-  { value: 2, name: 'Khấu trừ' },
-  { value: 3, name: 'Thưởng' },
+  { value: 1, name: 'Thông tin nhân viên' },
+  { value: 2, name: 'Chấm công' },
+  { value: 3, name: 'Doanh số' },
+  { value: 4, name: 'KPI' },
+  { value: 5, name: 'Sản phẩm' },
+  { value: 6, name: 'Lương' },
+  { value: 7, name: 'Thuế TNCN' },
+  { value: 8, name: 'Bảo hiểm - Công đoàn' },
+  { value: 9, name: 'Khác' },
 ])
 const natureOptions = ref([
   { value: 1, name: 'Thu nhập' },
-  { value: 2, name: 'Chi phí' },
+  { value: 2, name: 'Khấu trừ' },
   { value: 3, name: 'Khác' },
 ])
 const valueTypes = ref([
@@ -424,13 +447,13 @@ async function submit() {
   }
 
   // Đặt lại biểu mẫu sau khi thành công
-  resetForm();
+  resetForm()
   // default trạng thái đang theo dõi cho bản ghi mới
   form.salaryCompositionIsActive = true
 
   return true
 }
-function resetForm(){
+function resetForm() {
   form.SalaryCompositionCode = ''
   form.SalaryCompositionName = ''
   form.SalaryCompositionNature = ''
@@ -453,11 +476,11 @@ function resetForm(){
 //Hàm xử lý khi nhập liệu
 function generateCodeFromName(name) {
   if (!name) return ''
-  const withoutAccents = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove diacritics
+  const withoutAccents = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '') // xóa dấu phụ
   let s = withoutAccents
-    .replace(/[^A-Za-z0-9]+/g, '_') // non-alphanum to underscore
-    .replace(/^_+|_+$/g, '') // trim leading/trailing underscores
-    .replace(/_+/g, '_') // collapse multiple underscores
+    .replace(/[^A-Za-z0-9]+/g, '_') // không phải chữ cái để gạch dưới
+    .replace(/^_+|_+$/g, '') // cắt bớt dấu gạch dưới ở đầu/cuối
+    .replace(/_+/g, '_') // thu gọn nhiều dấu gạch dưới
     .toUpperCase()
   return s
 }
@@ -465,7 +488,7 @@ function generateCodeFromName(name) {
 function onInput(field) {
   if (field === 'name') {
     if (form.SalaryCompositionName?.trim()) errors.name = ''
-    // Auto-generate code while user has not edited code manually
+    // Tự động tạo mã khi người dùng chưa chỉnh sửa mã theo cách thủ công
     if (!codeEditedByUser.value) {
       form.SalaryCompositionCode = generateCodeFromName(form.SalaryCompositionName)
     }
@@ -489,6 +512,21 @@ function onSelect(field) {
     form.SalaryCompositionNature !== undefined
   )
     errors.nature = ''
+
+  // Chuẩn hóa các trường phụ thuộc khi chuyển đổi bản chất
+  if (field === 'nature') {
+    const n = Number(form.SalaryCompositionNature)
+    if (n === 1) {
+      // Thu nhập: đảm bảo radio có giá trị mặc định
+      if (!form.natureTaxType) form.natureTaxType = '1'
+    } else if (n === 2) {
+      // Khấu trừ: radios không áp dụng, chỉ giữ checkbox
+      form.natureIsTaxDeducted = !!form.natureIsTaxDeducted
+    } else if (n === 3) {
+      // Khác: xóa cả hai để tránh trạng thái cũ
+      form.natureIsTaxDeducted = false
+    }
+  }
 }
 
 // Hiển thị submit để lớp cha (EditSalary) có thể kích hoạt lưu từ nút header của nó
@@ -508,24 +546,25 @@ onMounted(() => {
 
 function setValues(data) {
   if (!data) return
-  // Map API camelCase or same-case fields into MsForm's expected keys
+  // Ánh xạ API camelCase hoặc các trường cùng trường hợp vào các khóa mong đợi của MsForm
   const pick = (a, b) => (a !== undefined && a !== null ? a : b)
   form.SalaryCompositionCode = pick(data.SalaryCompositionCode, data.salaryCompositionCode)
   form.SalaryCompositionName = pick(data.SalaryCompositionName, data.salaryCompositionName)
 
-  // Nature: API may be 0..2; MsForm options expect 1..3
+  // Bản chất: API có thể là 0..2; Tùy chọn MsForm mong đợi là 1..3
   const natureRaw = pick(data.SalaryCompositionNature, data.salaryCompositionNature)
   form.SalaryCompositionNature =
     natureRaw == null ? null : Number(natureRaw) + (Number(natureRaw) <= 3 ? 1 : 0)
 
-  // Type: backend may be 0..n; edit options use 1..3. Keep raw for edit; compute display name for readonly.
+  // Kiểu: backend có thể là 0..n; tùy chọn chỉnh sửa sử dụng 1..3. 
+  // Giữ nguyên để chỉnh sửa; tính toán tên hiển thị cho mục đích chỉ đọc.
   const typeRaw = pick(data.SalaryCompositionType, data.salaryCompositionType)
   form.SalaryCompositionType = typeRaw
   display.typeName =
     pick(data.SalaryCompositionTypeName, data.salaryCompositionTypeName) ||
     dictLabel(typeDict, typeRaw)
 
-  // ValueType: API may be 0..4; MsForm options expect 1..5
+  // ValueType: API có thể là 0..4; Tùy chọn MsForm mong đợi là 1..5
   const vtRaw = pick(data.SalaryCompositionValueType, data.salaryCompositionValueType)
   form.SalaryCompositionValueType =
     vtRaw == null ? null : Number(vtRaw) >= 0 && Number(vtRaw) <= 4 ? Number(vtRaw) + 1 : vtRaw
@@ -535,7 +574,7 @@ function setValues(data) {
     data.salaryCompositionDescription,
   )
 
-  // Optional extended fields used in the form UI
+  // Các trường mở rộng tùy chọn được sử dụng trong giao diện người dùng biểu mẫu
   form.salaryCompositionStandard = pick(
     data.salaryCompositionStandard,
     data.SalaryCompositionStandard,
@@ -545,10 +584,10 @@ function setValues(data) {
     data.SalaryCompositionIsStandard,
   )
 
-  // Value mode and related params (best-effort)
+  // Chế độ giá trị và các tham số liên quan
   const formulaText = pick(data.valueFormula, data.ValueFormula)
   form.valueFormula = formulaText
-  // Derive mode: if there is a formula, assume 'formula', else 'autoSum'
+  // Chế độ suy ra: nếu có công thức, giả sử là 'công thức', nếu không thì là 'tự động tính tổng'
   form.salaryCompositionValue = formulaText && String(formulaText).trim() ? 'formula' : 'autoSum'
   form.structureType = pick(data.structureType, data.StructureType)
   form.valueSourceId = pick(data.valueSourceId, data.ValueSourceId)
@@ -573,16 +612,16 @@ function setValues(data) {
           ? 'nonzero'
           : form.salaryCompositionDisplayPayslip
 
-  // Tax type: API 0..2 -> MsForm radios expect '1' | '2' | '3'
+  // Loại thuế: API 0..2 -> Các radio MsForm mong đợi '1' | '2' | '3'
   const taxRaw = pick(data.natureTaxType, data.NatureTaxType)
   form.natureTaxType =
     taxRaw === undefined || taxRaw === null ? form.natureTaxType : String(Number(taxRaw) + 1)
 
-  // Unit/Organization display name (readonly)
+  // Tên hiển thị của Đơn vị/Tổ chức (chỉ đọc do chưa có chọn tổ chức trong biểu mẫu này)
   display.unitName =
     pick(data.organizationName, data.OrganizationName) || pick(data.unitName, data.UnitName) || ''
 
-  // Map Unit select value by name; if not found in list, inject it for display
+  // Đơn vị map chọn giá trị theo tên; nếu không tìm thấy trong danh sách, hãy đưa nó vào để hiển thị
   const uName = display.unitName
   if (uName) {
     let found = units.value.find((u) => u.name === uName)
@@ -593,7 +632,7 @@ function setValues(data) {
     unit.value = found
   }
 
-  // Ensure Type select displays correct option: if API provides type name not in typeOptions, add it
+  // Đảm bảo Type select hiển thị tùy chọn chính xác: nếu API cung cấp tên loại không có trong typeOptions, hãy thêm nó
   if (
     display.typeName &&
     form.SalaryCompositionType !== null &&
@@ -608,7 +647,7 @@ function setValues(data) {
     }
   }
 
-  // Ensure Value Source select shows API-provided option
+  // Đảm bảo lựa chọn Nguồn giá trị hiển thị tùy chọn do API cung cấp
   if (form.valueSourceId != null) {
     const vsExisting = valueSources.value.find((v) => v.id === form.valueSourceId)
     if (!vsExisting && display.valueSourceName) {
@@ -627,7 +666,31 @@ function setValues(data) {
       : Boolean(activeRaw)
 }
 
-defineExpose({ submit, focusFirst, setValues })
+// Lấy giá trị biểu mẫu hiện tại để gửi đi
+function getValues() {
+  // Trả về bản sao của đối tượng biểu mẫu để tránh tham chiếu bên ngoài
+  return { ...form }
+}
+function validate() {
+  errors.name = form.SalaryCompositionName?.trim() ? '' : 'Không được để trống'
+  errors.code = form.SalaryCompositionCode?.trim() ? '' : 'Không được để trống'
+  errors.type =
+    form.SalaryCompositionType !== null &&
+    form.SalaryCompositionType !== undefined &&
+    form.SalaryCompositionType !== ''
+      ? ''
+      : 'Không được để trống'
+  errors.nature =
+    form.SalaryCompositionNature !== null &&
+    form.SalaryCompositionNature !== undefined &&
+    form.SalaryCompositionNature !== ''
+      ? ''
+      : 'Không được để trống'
+  const hasError = Object.values(errors).some(Boolean)
+  return !hasError
+}
+
+defineExpose({ submit, focusFirst, setValues, getValues, validate })
 </script>
 <style scoped>
 .form-wrap {
@@ -636,6 +699,10 @@ defineExpose({ submit, focusFirst, setValues })
   border-radius: 8px;
 }
 .form-row {
+  /* Chuyển sang lưới để kiểm soát bố cục nhãn/đầu vào một cách đáp ứng */
+  display: grid;
+  grid-template-columns: 186px 1fr;
+  align-items: center;
   margin-bottom: 16px;
   gap: 12px;
 }
@@ -647,15 +714,15 @@ defineExpose({ submit, focusFirst, setValues })
   color: #e53935;
 }
 .input-text {
-  width: 676px;
+  width: min(100%, 676px);
   height: 36px;
   font-size: 14px;
 }
 .input-select {
-  width: 237px;
+  width: min(100%, 237px);
   height: 36px;
 }
-/* style for readonly inline text to align with inputs */
+/* Style cho văn bản chỉ đọc */
 .readonly-text {
   line-height: 36px;
   display: inline-block;
@@ -663,13 +730,13 @@ defineExpose({ submit, focusFirst, setValues })
 /* When a row places controls directly (no wrapper div), keep the same 80% rule */
 
 .w-80 {
-  width: 676px;
+  width: min(100%, 676px);
 }
 .w-200 {
-  width: 200px;
+  width: min(100%, 200px);
 }
 .w-260 {
-  width: 260px;
+  width: min(100%, 260px);
 }
 .gap-8 {
   gap: 8px;
@@ -678,12 +745,19 @@ defineExpose({ submit, focusFirst, setValues })
   gap: 16px;
 }
 /* Ensure the select wrapper inside nature-group doesn't consume full width */
-.nature-group > .input-text {
+.nature-group {
+  /* override .input-text fixed height from reused class */
+  height: auto;
+}
+.nature-group > .input-text1 {
   width: auto;
   flex: 0 0 auto;
 }
 /* Keep radios right next to the select */
 .nature-radios {
+  flex: 0 0 auto;
+}
+.nature-deduct {
   flex: 0 0 auto;
 }
 .value-block .value-line {
@@ -729,5 +803,107 @@ defineExpose({ submit, focusFirst, setValues })
 }
 .payslip-group :deep(.ms-radio) + :deep(.ms-radio) {
   margin-left: 16px;
+}
+
+:deep(.p-checkbox-box) {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.lblNature {
+  margin-left: 8px;
+}
+
+/* Desktop: Ensure Tính chất Select width equals Loại thành phần Select */
+@media (min-width: 1025px) {
+  .nature-group .input-select {
+    width: 237px;
+    max-width: 237px;
+  }
+}
+
+/* Responsive: xếp chồng nhãn phía trên đầu vào trên màn hình hẹp hơn */
+@media (max-width: 1024px) {
+  .form-wrap {
+    padding: 24px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .form-label {
+    width: auto;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .readonly-text {
+    display: block;
+    line-height: 1.6;
+  }
+  .input-text,
+  .input-select,
+  .w-80,
+  .w-200,
+  .w-260,
+  .input-text1 {
+    width: 100% !important;
+  }
+  /* Allow groups to wrap nicely */
+  .nature-group,
+  .payslip-group,
+  .value-block .value-line {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* For Tính chất: giữ select + radios trên một dòng, cho phép cuộn ngang nếu tràn */
+  .nature-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Remove left margin spacing on stacked lines */
+  .ml-12 {
+    margin-left: 0;
+  }
+  /* Any inline width (e.g., 600px) on selects should collapse to full width on mobile */
+  .value-block :deep(.p-dropdown),
+  .value-block .input-select {
+    width: 100% !important;
+  }
+}
+
+/* MsTree ở mục "Đơn vị áp dụng" có kích thước giống Select và responsive */
+.ms-tree-form {
+  width: min(100%, 676px);
+  height: 36px;
+  line-height: 36px;
+}
+:deep(.ms-tree-form .dx-dropdowneditor-input-wrapper),
+:deep(.ms-tree-form .dx-texteditor-input-container),
+:deep(.ms-tree-form .dx-texteditor),
+:deep(.ms-tree-form .dx-texteditor-input) {
+  min-height: 36px;
+  height: 36px;
+  line-height: 36px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+:deep(.ms-tree-form .dx-texteditor-input-container) {
+  display: flex;
+  align-items: center;
+}
+:deep(.ms-tree-form .placeholder) {
+  line-height: 36px; 
+}
+:deep(.ms-tree-form .dx-dropdowneditor-button) {
+  height: 36px;
+  line-height: 36px;
+}
+
+/* Extra-compact on very small screens */
+@media (max-width: 640px) {
+  .form-wrap {
+    padding: 16px;
+  }
 }
 </style>

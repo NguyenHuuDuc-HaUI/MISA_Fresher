@@ -17,6 +17,7 @@ namespace MISA.Salary.Fresher.Infrastructure.Repositories
     {
         public PaOrganizationRepository(IConfiguration configuration) : base(configuration)
         {
+
         }
     }
 }

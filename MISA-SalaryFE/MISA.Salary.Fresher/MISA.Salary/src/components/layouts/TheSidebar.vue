@@ -1,5 +1,5 @@
 <template>
-    <div class="sidebar d-flex flex-direction-column" id="sidebar">
+    <div class="sidebar d-flex flex-direction-column" id="sidebar" :class="{ collapsed }">
         <ul class="menu flex1">
             <li class="menu-item d-flex align-items-center">
                 <i class="icon icon-house"></i>
@@ -36,7 +36,7 @@
         </ul>
         <div class="sidebar-bottom">
             <ul class="menu">
-                <li class="menu-item d-flex align-items-center" id="collapse-btn">
+                <li class="menu-item d-flex align-items-center" id="collapse-btn" @click="toggleCollapse" :title="collapsed ? 'Mở rộng' : 'Thu gọn'">
                     <i class="icon icon-sidebar-zoom"></i>
                     <span class="menu-text">Thu gọn</span>
                 </li>
@@ -47,8 +47,12 @@
 <script setup>
 import { ref } from 'vue'
 const activeIndex = ref(1)
+const collapsed = ref(false)
 const setActive = (i) => {
     activeIndex.value = i
+}
+const toggleCollapse = () => {
+    collapsed.value = !collapsed.value
 }
 </script>
 <style scoped>
@@ -58,9 +62,11 @@ const setActive = (i) => {
     border-right: 1px solid #212121;
     position: sticky;           /* stay fixed while only right content scrolls */
     padding: 16px 0 60px 0;
+    transition: width 0.2s ease;
+    overflow: hidden; /* ensure content doesn't overflow during animation */
 }
 .sidebar.collapsed {
-    max-width: 56px;
+    width: 60px; /* requirement: max-width 60px -> use width for smooth transition */
 }
 .menu {
     list-style: none;
@@ -80,11 +86,13 @@ const setActive = (i) => {
     border-radius: 6px;
     transition: background 0.2s, color 0.2s;
 }
+/* Keep grid layout in collapsed state so icons maintain left alignment */
 .sidebar.collapsed .menu-item {
-    display: flex; /* center icon when collapsed */
-    padding: 12px 0;
-    justify-content: center;
-    gap: 0; 
+    grid-template-columns: 24px 0; 
+    padding: 8px 16px; 
+    gap: 0;
+    /* justify-content: center;  */
+    justify-items: center;      
 }
 .menu-item:hover::before {
     content: "";
@@ -113,14 +121,16 @@ const setActive = (i) => {
     z-index: 1;
 }
 .menu-text {
-    transition: opacity 0.2s;
+    display: inline-block; /* allows width animation */
+    white-space: nowrap;   /* never wrap to next line */
+    overflow: hidden;      /* hide overflow cleanly */
+    max-width: 100%;       /* default full width */
+    transition: max-width 0.2s ease, opacity 0.2s ease; /* smooth collapse/expand */
 }
 .sidebar.collapsed .menu-text {
     opacity: 0;
-    width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    display: none; 
+    max-width: 0;          /* collapse horizontally without reflow */
+    pointer-events: none;  /* ignore pointer when hidden */
 }
 .sidebar-bottom {
     position: absolute;
@@ -132,7 +142,5 @@ const setActive = (i) => {
 .menu-item, .menu-text {
     transition: all 0.2s ease;
 }
-.sidebar.collapsed .sidebar-bottom .menu-item {
-    justify-content: center;
-}
+/* sidebar bottom item follows same grid behavior; no special centering needed */
 </style>

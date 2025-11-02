@@ -9,6 +9,10 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.Services
 {
+    /// <summary>
+    /// Service cho đơn vị công tác áp dụng thành phần lương
+    /// Created By: NHDUC (28/10/2025)
+    /// </summary>
     public class PaSalaryOrganizationService : BaseService<PaSalaryOrganization>, IPaSalaryOrganizationService
     {
         private readonly IPaSalaryOrganizationRepository _paSalaryOrganizationRepository;

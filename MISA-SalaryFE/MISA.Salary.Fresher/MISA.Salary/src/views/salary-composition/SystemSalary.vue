@@ -45,6 +45,7 @@ import HeaderMain from './HeaderMain.vue'
 import ActionSalary from './ActionSalary.vue'
 import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
+import { formatDate } from '@/assets/js/common.js'
 
 // Header buttons (optional here; only back is needed)
 const headerActions = []
@@ -74,8 +75,15 @@ const loadError = ref('')
 // Options for the left selects in ActionSalary (rename first item)
 const systemActives = [
   { name: 'Tất cả thành phần', code: 'all' },
-  { name: 'Đang theo dõi', code: 'active' },
-  { name: 'Ngừng theo dõi', code: 'inactive' },
+  { name: 'Thông tin nhân viên', code: 'employeeinfo' },
+  { name: 'Chấm công', code: 'timekeeping' },
+  { name: 'Doanh số', code: 'sales' },
+  { name: 'KPI', code: 'kpi' },
+  { name: 'Sản phẩm', code: 'product' },
+  { name: 'Lương', code: 'salary' },
+  { name: 'Thuế TNCN', code: 'Tax' },
+  { name: 'Bảo hiểm - Công đoàn', code: 'insurance' },
+  { name: 'Khác', code: 'other' },
 ]
 const columns = [
   { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
@@ -118,13 +126,6 @@ onMounted(async () => {
     loading.value = false
   }
 })
-
-function formatDate(val) {
-  if (!val) return ''
-  const d = new Date(val)
-  if (isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('vi-VN')
-}
 
 const emptyMessage = computed(() => {
   if (loading.value) return 'Đang tải dữ liệu...'

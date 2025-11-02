@@ -5,6 +5,18 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/OrganizationTrees": {
+      "get": {
+        "tags": [
+          "OrganizationTrees"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/PaOrganizations": {
       "get": {
         "tags": [

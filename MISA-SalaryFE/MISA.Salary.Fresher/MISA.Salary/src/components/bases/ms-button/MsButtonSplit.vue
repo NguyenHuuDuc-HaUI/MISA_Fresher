@@ -29,9 +29,9 @@ const props = defineProps({
   items: { type: Array, default: () => [] },
   curClass: { type: String, default: 'btn-success' }, // matches MsButton curClasss
   disabled: { type: Boolean, default: false },
-  // When true, clicking the main button will toggle the dropdown instead of emitting primary-click
+  // Nếu true, chuyển đổi menu thả xuống thay vì phát ra lệnh nhấp chuột chính
   primaryToggles: { type: Boolean, default: false },
-  // Hide the chevron toggle button to make the control look like a single-button menu
+  // Ẩn nút chuyển đổi chevron để làm cho điều khiển trông giống như một menu nút đơn
   hideToggle: { type: Boolean, default: false },
 })
 
@@ -50,8 +50,8 @@ function close() {
 function onPrimaryClick(e) {
   if (props.disabled) return
   if (props.primaryToggles) {
-    // Prevent the global window click handler from immediately closing the dropdown
-    // when primary acts as a toggle.
+    // Ngăn chặn trình xử lý nhấp chuột cửa sổ toàn cầu đóng ngay lập tức menu thả xuống
+    // khi nút chính hoạt động như một công tắc.
     e?.stopPropagation?.()
     toggle()
   } else {

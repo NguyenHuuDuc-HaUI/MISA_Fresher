@@ -47,6 +47,8 @@ namespace MISA.Salary.Fresher.Core.Interfaces.Repository
         /// <returns></returns>
         Task<int> Delete(Guid id);
 
+
+
         /// <summary>
         /// Phân trang, lọc, sắp xếp bản ghi 
         /// </summary>

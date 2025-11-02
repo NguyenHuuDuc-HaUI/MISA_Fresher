@@ -7,6 +7,10 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.Interfaces.Repository
 {
+    /// <summary>
+    /// Interface Repository cho đơn vị công tác (PaOrganization)
+    /// Created By: NHDUC (28/10/2025)
+    /// </summary>
     public interface IPaOrganizationRepository : IBaseRepository<PaOrganization>
     {
     }

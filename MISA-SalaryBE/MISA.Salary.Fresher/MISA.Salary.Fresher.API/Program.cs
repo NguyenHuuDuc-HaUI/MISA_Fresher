@@ -20,7 +20,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowVueApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5174") // địa chỉ frontend
+            policy.WithOrigins("http://localhost:5173") // địa chỉ frontend
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials();
@@ -42,6 +42,8 @@ builder.Services.AddScoped<IPaSalaryCompositionSystemRepository, PaSalaryComposi
 builder.Services.AddScoped<IPaSalaryCompositionSystemService, PaSalaryCompositionSystemService>();
 builder.Services.AddScoped<IPaSalaryOrganizationRepository, PaSalaryOrganizationRepository>();
 builder.Services.AddScoped<IPaSalaryOrganizationService, PaSalaryOrganizationService>();
+builder.Services.AddScoped<IOrganizationTreeRepository, OrganizationTreeRepository>();
+builder.Services.AddScoped<IOrganizationTreeService, OrganizationTreeService>();
 
 
 var app = builder.Build();

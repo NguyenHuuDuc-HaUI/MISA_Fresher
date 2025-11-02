@@ -4,6 +4,9 @@ using MISA.Salary.Fresher.Core.Interfaces.Service;
 
 namespace MISA.Salary.Fresher.API.Controllers
 {
+    /// <summary>
+    /// Controller cho hệ thống thành phần lương
+    /// </summary>
     [Route("api/[controller]")]
     [ApiController]
     public class PaSalaryCompositionSystemsController : ControllerBase
@@ -13,6 +16,10 @@ namespace MISA.Salary.Fresher.API.Controllers
         {
             _paSalaryCompositionSystemService = paSalaryCompositionSystemService;
         }
+        /// <summary>
+        /// Phương thức lấy tất cả hệ thống thành phần lương GETALL
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> Get()
         {
@@ -32,6 +39,12 @@ namespace MISA.Salary.Fresher.API.Controllers
                 });
             }
         }
+
+        /// <summary>
+        /// Phương thức lấy hệ thống thành phần lương theo Id
+        /// </summary>
+        /// <param name="salary_composition_system_id"></param>
+        /// <returns></returns>
         [HttpGet("{salary_composition_system_id}")]
         public async Task<IActionResult> GetById(Guid salary_composition_system_id)
         {
@@ -51,6 +64,12 @@ namespace MISA.Salary.Fresher.API.Controllers
                 });
             }
         }
+
+        /// <summary>
+        /// Phương thức thêm mới hệ thống thành phần lương POST
+        /// </summary>
+        /// <param name="paSalaryCompositionSystem"></param>
+        /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Core.Entities.PaSalaryCompositionSystem paSalaryCompositionSystem)
         {
@@ -80,6 +99,13 @@ namespace MISA.Salary.Fresher.API.Controllers
                 });
             }
         }
+
+        /// <summary>
+        /// Phương thức cập nhật hệ thống thành phần lương PUT
+        /// </summary>
+        /// <param name="salary_composition_system_id"></param>
+        /// <param name="paSalaryCompositionSystem"></param>
+        /// <returns></returns>
         [HttpPut("{salary_composition_system_id}")]
         public async Task<IActionResult> Put(Guid salary_composition_system_id, [FromBody] Core.Entities.PaSalaryCompositionSystem paSalaryCompositionSystem)
         {
@@ -120,6 +146,12 @@ namespace MISA.Salary.Fresher.API.Controllers
                 });
             }
         }
+
+        /// <summary>
+        /// Phương thức xóa hệ thống thành phần lương DELETE
+        /// </summary>
+        /// <param name="salary_composition_system_id"></param>
+        /// <returns></returns>
         [HttpDelete("{salary_composition_system_id}")]
         public async Task<IActionResult> Delete(Guid salary_composition_system_id)
         {

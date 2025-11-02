@@ -11,12 +11,21 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Infrastructure.Repositories
 {
+    /// <summary>
+    /// Repository cho bảng trung gian pa_salary_organization
+    /// Created By: NHDUC (28/10/2025)
+    /// </summary>
     public class PaSalaryOrganizationRepository : BaseRepository<PaSalaryOrganization>, IPaSalaryOrganizationRepository
     {
         public PaSalaryOrganizationRepository(IConfiguration configuration) : base(configuration)
         {
         }
 
+        /// <summary>
+        /// Hàm lấy danh sách đơn vị công tác theo Id thành phần lương 
+        /// </summary>
+        /// <param name="salaryCompositionId"></param>
+        /// <returns></returns>
         public async Task<IEnumerable<PaOrganization>> GetOrganizationsBySalaryId(Guid salaryCompositionId)
         {
             var sqlCommand = @"

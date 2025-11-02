@@ -12,10 +12,10 @@
         @split-click="onSplitMain"
         @split-select="onSplitSelect"
       />
-
-      <div class="main-content">
-        <ActionSalary @change-active="onActiveChange" />
-        <BaseTable
+  <div class="main-content with-filter" ref="mainContentRef">
+        <div class="content-left" ref="contentLeftRef">
+          <ActionSalary @change-active="onActiveChange" @filter="toggleFilterPanel" />
+          <BaseTable
           :value="filteredRows"
           :columns="apiColumns"
           v-model:selection="selectedRows"
@@ -71,14 +71,31 @@
             <span class="icon icon-pencil row-action-btn" title="Sửa" @click.stop="onEdit(data)"></span>
             <span class="icon icon-delete stt-danger row-action-btn" title="Xóa" @click.stop="onDelete(data)"></span>
           </template>
-        </BaseTable>
+          </BaseTable>
+        </div>
+        <FilterPanel
+          v-if="filterPanelVisible"
+          :columns="filterableColumns"
+          v-model="selectedFilterFields"
+          :height="filterHeight"
+          @close="filterPanelVisible = false"
+          @clear="onFilterClear"
+          @apply="onFilterApply"
+          class="content-right"
+        />
         
       </div>
     </template>
 
     <!-- Editor mode -->
     <template v-else>
-      <EditSalary embedded @close="handleCloseEditor" @saved="handleSaved" @saved-add="handleSavedAdd" />
+      <EditSalary
+        embedded
+        :initialValues="editorInitialValues"
+        @close="handleCloseEditor"
+        @saved="handleSaved"
+        @saved-add="handleSavedAdd"
+      />
     </template>
 
     <!-- Delete confirmation modal -->
@@ -100,31 +117,92 @@
         <MsButton class="btn-danger" style="margin-left: 8px" @click="confirmDelete">Xóa</MsButton>
       </template>
     </MsModal>
+
+    <!-- Toggle follow/unfollow confirmation modal -->
+    <MsModal
+      :show="confirmToggleVisible"
+      title="Thông báo"
+      width="520px"
+      @close="cancelToggle"
+    >
+      <template #body>
+        <span>
+          Bạn có chắc chắn muốn chuyển trạng thái thành phần lương
+          <strong>{{ rowPendingToggle?.salaryCompositionName }}</strong>
+          sang
+          <strong>{{ !rowPendingToggle?.salaryCompositionIsActive ? 'đang theo dõi' : 'ngừng theo dõi' }}</strong>
+          không?
+        </span>
+      </template>
+      <template #footer>
+        <MsButton class="btn-white" @click="cancelToggle">Hủy bỏ</MsButton>
+        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmToggle">Đồng ý</MsButton>
+      </template>
+    </MsModal>
+
+    <!-- System catalog selection modal -->
+    <MsModal
+      :show="systemModalVisible"
+      width="1140px"
+      @close="closeSystemModal"
+    >
+      <template #header>
+        <h2 class="modal-title small">Thêm từ danh mục của hệ thống</h2>
+      </template>
+      <template #body>
+        <ActionSalary
+          :showOrganizationSelect="false"
+          :showFilterButtons="false"
+          :inlineActiveSelect="true"
+          :activesOptions="systemActives"
+        />
+        <BaseTable
+          :value="systemRows"
+          :columns="systemColumns"
+          v-model:selection="systemSelectedRows"
+          v-model:filters="systemTableFilters"
+          dataKey="salarySystemId"
+          :paginator="true"
+          :rows="15"
+          :rowsPerPageOptions="[25, 50, 100]"
+          :selectable="true"
+          :emptyMessage="systemEmptyMessage"
+          currentPageReportTemplate=""
+          explicitHeight="360px"
+        >
+          <template #body-salarySystemType="{ data }">
+            {{ typeLabels[data.salarySystemType] ?? data.salarySystemType ?? '' }}
+          </template>
+          <template #body-salarySystemNature="{ data }">
+            {{ natureLabels[data.salarySystemNature] ?? data.salarySystemNature ?? '' }}
+          </template>
+          <template #body-systemNatureTaxType="{ data }">
+            {{ natureTaxTypes[data.systemNatureTaxType] ?? data.systemNatureTaxType ?? '--' }}
+          </template>
+        </BaseTable>
+      </template>
+      <template #footer>
+        <MsButton class="btn-white" @click="closeSystemModal">Hủy bỏ</MsButton>
+        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmSystemSelect">Đồng ý</MsButton>
+      </template>
+    </MsModal>
   </div>
 </template>
 <script setup>
-import { reactive, ref, computed, onMounted, nextTick } from 'vue'
+import { reactive, ref, computed, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import HeaderMain from './HeaderMain.vue'
 // import ActionSalary from './ActionSalary.vue'
-import MsForm from '@/components/bases/ms-form/MsForm.vue'
 import MsButton from '@/components/bases/ms-button/MsButton.vue'
 import ActionSalary from './ActionSalary.vue'
 import EditSalary from './EditSalary.vue'
-import MsTable from '@/components/bases/ms-table/MsTable.vue'
 import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
 import MsModal from '@/components/bases/ms-modal/MsModal.vue'
-import { createSalaryComposition, getAllSalaryCompositions, deleteSalaryCompositionById } from '@/assets/js/services/salaryCompositionService.js'
+import { getAllSalaryCompositions, deleteSalaryCompositionById, updateSalaryCompositionActive } from '@/assets/js/services/salaryCompositionService.js'
+import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
+import FilterPanel from './FilterPanel.vue'
 
-// Form state bound to MsForm
-const form = reactive({
-  SalaryCompositionCode: '',
-  SalaryCompositionName: '',
-  SalaryCompositionNature: '',
-  SalaryCompositionType: '',
-  SalaryCompositionValueType: '',
-  SalaryCompositionDescription: ''
-})
+
 // Columns to map API fields onto BaseTable (show all columns; null displays empty)
 const apiColumns = [
   { field: 'salaryCompositionCode', header: 'Mã thành phần', sortable: true, minWidth: '16rem' },
@@ -144,14 +222,21 @@ const apiColumns = [
 const apiRows = ref([])
 const selectedRows = ref([])
 const tableFilters = ref()
-const total = ref(0)
-const page = ref(1)
-const pageSize = ref(20)
 const loading = ref(false)
 const loadError = ref('')
 const showEditor = ref(false)
+const editorInitialValues = ref(null)
 const confirmDeleteVisible = ref(false)
 const rowPendingDelete = ref(null)
+const confirmToggleVisible = ref(false)
+const rowPendingToggle = ref(null)
+// Modal chọn từ danh mục hệ thống
+const systemModalVisible = ref(false)
+const systemRows = ref([])
+const systemSelectedRows = ref([])
+const systemTableFilters = ref()
+const systemLoading = ref(false)
+const systemLoadError = ref('')
 // Active status filter: 'ALL' | 'ACTIVE' | 'INACTIVE'
 const activeFilter = ref('ALL')
 const filteredRows = computed(() => {
@@ -235,6 +320,43 @@ const emptyMessage = computed(() => {
   if (loadError.value) return `Lỗi tải dữ liệu: ${loadError.value}`
   return 'Không có bản ghi'
 })
+
+// Filter panel state and bindings
+const filterPanelVisible = ref(false)
+const selectedFilterFields = ref([])
+const contentLeftRef = ref(null)
+const mainContentRef = ref(null)
+const filterHeight = ref(0)
+let ro = null
+const filterFieldsOrder = [
+  'salaryCompositionCode',
+  'salaryCompositionName',
+  'salaryCompositionType',
+  'salaryCompositionNature',
+  'natureTaxType',
+  'natureIsDeductible',
+  'salaryCompositionStandard',
+  'salaryCompositionValueType',
+  'salaryCompositionValue',
+  'salaryCompositionDescription',
+  'salaryCompositionSource',
+  'salaryCompositionDisplayPayslip',
+]
+const filterableColumns = computed(() =>
+  filterFieldsOrder
+    .map((f) => apiColumns.find((c) => c.field === f))
+    .filter(Boolean)
+)
+function toggleFilterPanel() {
+  filterPanelVisible.value = !filterPanelVisible.value
+}
+function onFilterClear() {
+  selectedFilterFields.value = []
+}
+function onFilterApply(fields) {
+  // TODO: integrate into table filtering logic
+  filterPanelVisible.value = false
+}
 onMounted(async () => {
   try {
     loading.value = true
@@ -246,18 +368,41 @@ onMounted(async () => {
     loadError.value = e?.message || 'Không xác định'
   } finally {
     loading.value = false
+    // measure after DOM update
+    nextTick(() => {
+      measureLeftHeight()
+    })
+  }
+  // Observe size changes of left content to keep filter height in sync
+  if (window && 'ResizeObserver' in window) {
+    ro = new ResizeObserver(() => measureLeftHeight())
+    if (contentLeftRef.value) ro.observe(contentLeftRef.value)
+  } else {
+    // fallback: update on window resize
+    window.addEventListener('resize', measureLeftHeight)
   }
 })
 
-async function addSalaryComposition() {
-  try {
-    const res = await createSalaryComposition(form)
-    alert('Thêm thành công!')
-    console.log('Kết quả:', res.data)
-  } catch (err) {
-    console.error('Lỗi:', err)
-    alert('Có lỗi khi thêm!')
+onBeforeUnmount(() => {
+  if (ro) {
+    try { ro.disconnect() } catch {}
+  } else {
+    window.removeEventListener('resize', measureLeftHeight)
   }
+})
+
+function measureLeftHeight() {
+  const el = contentLeftRef.value
+  if (!el) return
+  let leftHeight = el.offsetHeight || 0
+  // Limit to available viewport height so footer of panel is always visible
+  const host = mainContentRef.value
+  if (host && typeof window !== 'undefined') {
+    const rect = host.getBoundingClientRect()
+    const viewportAvail = Math.max(0, window.innerHeight - rect.top - 16) // 16px bottom padding buffer
+    leftHeight = Math.min(leftHeight, viewportAvail)
+  }
+  filterHeight.value = leftHeight
 }
 
 //Hàm khai báo mảng các nút hành động ở header
@@ -270,7 +415,7 @@ const splitConfig = {
   label: 'Thêm mới',
   curClass: 'btn-success',
   icon: 'icon-plus',
-  items: [{ label: 'Chọn từ danh mục của hệ thống', value: 'manual' }],
+  items: [{ label: 'Chọn từ danh mục của hệ thống', value: 'system' }],
 }
 
 const router = useRouter()
@@ -287,11 +432,17 @@ function onAction(btn) {
 }
 
 function onSplitMain() {
+  // Open empty add form
+  editorInitialValues.value = null
   showEditor.value = true
 }
 
 function onSplitSelect(item) {
-  // handle dropdown selection
+  if (!item) return
+  if (item.value === 'system') {
+    loadSystemRows()
+    systemModalVisible.value = true
+  }
 }
 
 function onActiveChange(code) {
@@ -328,21 +479,29 @@ async function handleSavedAdd() {
 
 // row action handlers
 function onEdit(row) {
-  // open editor pre-filled if needed (future: pass id)
-  showEditor.value = true
+  if (!row || !row.salaryCompositionId) return
+  // Navigate to detail in edit mode (same UX as pressing 'Sửa' on ViewSalary)
+  router.push({ name: 'ViewSalary', params: { id: row.salaryCompositionId }, query: { mode: 'edit' } })
 }
 function onDelete(row) {
   rowPendingDelete.value = row
   confirmDeleteVisible.value = true
 }
 function onClone(row) {
-  // TODO: implement clone logic (pre-fill form with row data)
-  console.log('Clone row', row)
+  if (!row) return
+  // Prefill all fields from the selected row but clear name/code for a new record
+  editorInitialValues.value = {
+    ...row,
+    salaryCompositionName: '',
+    SalaryCompositionName: '',
+    salaryCompositionCode: '',
+    SalaryCompositionCode: '',
+  }
+  showEditor.value = true
 }
 function onToggleFollow(row) {
-  // TODO: implement follow/unfollow toggle depending on current state
-  const next = !row?.salaryCompositionIsActive
-  console.log('Toggle follow state to', next ? 'Đang theo dõi' : 'Ngừng theo dõi', row)
+  rowPendingToggle.value = row
+  confirmToggleVisible.value = true
 }
 
 function handleRowClick(evt) {
@@ -359,8 +518,15 @@ async function confirmDelete() {
   try {
     await deleteSalaryCompositionById(rowPendingDelete.value.salaryCompositionId)
     await reloadList()
+    // Global success toast
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'success', message: 'Xóa thành công' } }),
+    )
   } catch (e) {
     console.error('Xóa thất bại:', e)
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'error', message: 'Xóa thất bại' } }),
+    )
   } finally {
     confirmDeleteVisible.value = false
     rowPendingDelete.value = null
@@ -370,6 +536,94 @@ async function confirmDelete() {
 function cancelDelete() {
   confirmDeleteVisible.value = false
   rowPendingDelete.value = null
+}
+
+// Confirm toggle active status
+async function confirmToggle() {
+  if (!rowPendingToggle.value?.salaryCompositionId) {
+    confirmToggleVisible.value = false
+    return
+  }
+  const id = rowPendingToggle.value.salaryCompositionId
+  const nextActive = !Boolean(rowPendingToggle.value.salaryCompositionIsActive)
+  try {
+    await updateSalaryCompositionActive(id, nextActive)
+    await reloadList()
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'success', message: 'Cập nhật trạng thái thành công' } }),
+    )
+  } catch (e) {
+    console.error('Cập nhật trạng thái thất bại:', e)
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'error', message: 'Cập nhật trạng thái thất bại' } }),
+    )
+  } finally {
+    confirmToggleVisible.value = false
+    rowPendingToggle.value = null
+  }
+}
+
+function cancelToggle() {
+  confirmToggleVisible.value = false
+  rowPendingToggle.value = null
+}
+
+// Danh mục hệ thống: lấy từ API PaSalaryCompositionSystems
+async function loadSystemRows() {
+  try {
+    systemLoading.value = true
+    systemLoadError.value = ''
+    const res = await getAllSalarySystems()
+    const arr = Array.isArray(res.data) ? res.data : res.data ? [res.data] : []
+    systemRows.value = arr
+  } catch (e) {
+    console.error('Lỗi tải danh mục hệ thống:', e)
+    systemLoadError.value = e?.message || 'Không xác định'
+  } finally {
+    systemLoading.value = false
+  }
+}
+
+const systemColumns = [
+  { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
+  { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
+  { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '8rem' },
+  { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '8rem' },
+  { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '10rem' },
+  { field: 'systemNatureIsDeductible', header: 'Giảm trừ khi tính thuế', sortable: true, minWidth: '10rem' },
+  { field: 'salarySystemStandard', header: 'Định mức', sortable: true, minWidth: '16rem' },
+  { field: 'salarySystemValueType', header: 'Kiểu giá trị', sortable: true, minWidth: '10rem' },
+  { field: 'salarySystemValue', header: 'Giá trị', sortable: true, minWidth: '10rem' },
+  { field: 'salarySystemDescription', header: 'Mô tả', sortable: false, minWidth: '20rem' },
+  { field: 'salarySystemDisplayPayslip', header: 'Hiển thị phiếu lương', sortable: true, minWidth: '12rem' },
+]
+
+const systemEmptyMessage = computed(() => {
+  if (systemLoading.value) return 'Đang tải dữ liệu...'
+  if (systemLoadError.value) return `Lỗi tải dữ liệu: ${systemLoadError.value}`
+  return 'Không có bản ghi'
+})
+
+// Options for ActionSalary in system modal (aligned with SystemSalary.vue)
+const systemActives = [
+  { name: 'Tất cả thành phần', code: 'all' },
+  { name: 'Thông tin nhân viên', code: 'employeeinfo' },
+  { name: 'Chấm công', code: 'timekeeping' },
+  { name: 'Doanh số', code: 'sales' },
+  { name: 'KPI', code: 'kpi' },
+  { name: 'Sản phẩm', code: 'product' },
+  { name: 'Lương', code: 'salary' },
+  { name: 'Thuế TNCN', code: 'Tax' },
+  { name: 'Bảo hiểm - Công đoàn', code: 'insurance' },
+  { name: 'Khác', code: 'other' },
+]
+
+function closeSystemModal() {
+  systemModalVisible.value = false
+}
+function confirmSystemSelect() {
+  // TODO: xử lý thêm các bản ghi được chọn
+  systemModalVisible.value = false
 }
 </script>
 <style scoped>
@@ -383,16 +637,21 @@ function cancelDelete() {
   background-color: #F2F2F2;
 }
 
-.dashboard {
-  padding: 30px;
-  overflow-x: auto;
-}
-
-.header-cell {
+/* Layout for inline filter panel */
+.with-filter {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
+  gap: 16px;
+  align-items: stretch;
+  overflow: hidden; /* keep children within main-content height */
+  min-height: 0;    /* allow flex children to shrink vertically */
+}
+.content-left {
+  flex: 1 1 auto;
+  min-width: 0; /* allow table to shrink within flex container */
+}
+.content-right {
+  flex: 0 0 320px;
+  display: flex;     /* let FilterPanel stretch to full column height */
 }
 
 /* row action icons */
@@ -404,5 +663,10 @@ function cancelDelete() {
 /* Make rows clearly clickable when opening ViewSalary on row hover/click */
 :deep(.p-datatable .p-datatable-tbody > tr) {
   cursor: pointer;
+}
+
+/* System modal specific tweaks */
+:deep(.modal .modal-title.small) {
+  font-size: 20px;
 }
 </style>

@@ -1,8 +1,11 @@
 <template>
   <!-- Sử dụng v-bind để truyền toàn bộ thuộc tính động -->
   <button :id="id" :type="type" class="btn" :class="class" @click="onClick" :disabled="disabled">
-    <!-- Có thể dùng props label hoặc slot để linh hoạt -->
-    <slot>{{ label }}</slot>
+    <!-- Nếu có nội dung slot tùy chỉnh (ví dụ icon + text), hiển thị nguyên vẹn để không che icon -->
+    <!-- Nếu không có slot, dùng nhãn mặc định có ellipsis -->
+    <slot>
+      <span class="btn__label">{{ label }}</span>
+    </slot>
   </button>
 </template>
 
@@ -52,6 +55,23 @@ function onClick(event) {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   color: #ffffff;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0; /* allow shrink inside flex parents */
+  overflow: hidden; /* prevent text spill on small screens */
+  white-space: nowrap; /* keep content on one line */
+}
+/* Đảm bảo nội dung không tràn và co giãn mượt mà */
+.btn__label {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn i {
+  flex: 0 0 auto; /* icon không co lại khi hẹp */
 }
 .btn-primary {
   background-color: #007aff;

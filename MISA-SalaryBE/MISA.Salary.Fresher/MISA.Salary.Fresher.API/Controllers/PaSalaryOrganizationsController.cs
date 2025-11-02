@@ -4,6 +4,9 @@ using MISA.Salary.Fresher.Core.Interfaces.Service;
 
 namespace MISA.Salary.Fresher.API.Controllers
 {
+    /// <summary>
+    /// Controller cho tổ chức áp dụng cấu thành lương
+    /// </summary>
     [Route("api/[controller]")]
     [ApiController]
     public class PaSalaryOrganizationsController : ControllerBase
@@ -13,6 +16,12 @@ namespace MISA.Salary.Fresher.API.Controllers
         {
             _paSalaryOrganizationService = paSalaryOrganizationService;
         }
+
+        /// <summary>
+        /// Phương thức lấy tổ chức theo cấu thành lương
+        /// </summary>
+        /// <param name="salaryCompositionId"></param>
+        /// <returns></returns>
         [HttpGet("by-salary/{salaryCompositionId}")]
         public async Task<IActionResult> GetOrganizationsBySalaryCompositionId(Guid salaryCompositionId)
         {

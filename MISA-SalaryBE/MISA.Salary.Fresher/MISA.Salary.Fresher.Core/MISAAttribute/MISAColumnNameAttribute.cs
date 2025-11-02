@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.MISAAttribute
 {
+    /// <summary>
+    /// Lớp map thuộc tính tên cột trong database
+    /// Created By: NHDUC (28/10/2025)
+    /// </summary>
     [AttributeUsage(AttributeTargets.Property)]
     public class MISAColumnNameAttribute : Attribute
     {

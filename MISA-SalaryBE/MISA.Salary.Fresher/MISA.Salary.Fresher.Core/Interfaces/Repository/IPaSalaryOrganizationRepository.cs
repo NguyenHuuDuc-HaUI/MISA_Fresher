@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.Interfaces.Repository
 {
+    /// <summary>
+    /// Interface Repository cho đơn vị áp dụng thành phần lương
+    /// </summary>
     public interface IPaSalaryOrganizationRepository : IBaseRepository<PaSalaryOrganization>
     {
         /// <summary>

@@ -121,6 +121,8 @@ const props = defineProps({
   actionsHover: { type: Boolean, default: true },
   // keep actions column visible at the right edge on horizontal scroll
   actionsSticky: { type: Boolean, default: true },
+  // If provided, overrides automatic viewport-based height (e.g., use inside modals)
+  explicitHeight: { type: String, default: null },
 })
 
 const emit = defineEmits(['update:selection', 'update:filters', 'page-change', 'row-click'])
@@ -185,6 +187,10 @@ let tableHeaderEl = null
 let syncing = false
 
 const updateHeight = () => {
+  if (props.explicitHeight) {
+    containerHeight.value = props.explicitHeight
+    return
+  }
   if (!wrapper.value) return
   const rect = wrapper.value.getBoundingClientRect()
   const top = rect.top < 0 ? 0 : rect.top
@@ -472,5 +478,11 @@ onBeforeUnmount(() => {
 :deep(.p-paginator) {
   background-color: #F2F2F2 !important;
   border: 0 !important;
+}
+
+:deep(.p-checkbox-box) {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid #848484 !important;
 }
 </style>

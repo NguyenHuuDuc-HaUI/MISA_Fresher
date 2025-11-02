@@ -93,3 +93,41 @@ export async function getSalaryCompositionById(id) {
 export function deleteSalaryCompositionById(id) {
   return SalaryCompositionAPI.delete(id)
 }
+
+export function updateSalaryComposition(id, form) {
+  const payload = normalizeSalaryCompositionForm(form)
+  console.debug('PUT PaSalaryCompositions payload:', id, payload)
+  return SalaryCompositionAPI.put(id, payload)
+}
+
+// Update only the active status flag for a salary composition by id
+// Whitelist fields we send back on full PUT to avoid server rejecting unknown props
+function buildPutPayloadFromApiData(data = {}) {
+  return {
+    salaryCompositionCode: data.salaryCompositionCode ?? null,
+    salaryCompositionName: data.salaryCompositionName ?? null,
+    salaryCompositionNature: data.salaryCompositionNature ?? null,
+    salaryCompositionType: data.salaryCompositionType ?? null,
+    salaryCompositionValueType: data.salaryCompositionValueType ?? null,
+    salaryCompositionDescription: data.salaryCompositionDescription ?? null,
+    salaryCompositionIsActive: data.salaryCompositionIsActive ?? true,
+    natureTaxType: data.natureTaxType ?? null,
+    salaryCompositionIsStandard: data.salaryCompositionIsStandard ?? false,
+    salaryCompositionStandard: data.salaryCompositionStandard ?? null,
+    valueFormula: data.valueFormula ?? null,
+    structureType: data.structureType ?? null,
+    structureLevel: data.structureLevel ?? null,
+    valueSourceId: data.valueSourceId ?? null,
+    salaryCompositionDisplayPayslip: data.salaryCompositionDisplayPayslip ?? null,
+    salaryCompositionSource: data.salaryCompositionSource ?? 1,
+  }
+}
+
+export async function updateSalaryCompositionActive(id, isActive) {
+  // Fetch current record to construct a full payload, only toggling the active flag
+  const res = await SalaryCompositionAPI.getById(id)
+  const current = res?.data || {}
+  const payload = buildPutPayloadFromApiData({ ...current, salaryCompositionIsActive: !!isActive })
+  console.debug('PUT PaSalaryCompositions active(full) payload:', id, payload)
+  return SalaryCompositionAPI.put(id, payload)
+}

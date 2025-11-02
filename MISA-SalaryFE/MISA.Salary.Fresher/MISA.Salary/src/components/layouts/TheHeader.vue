@@ -54,12 +54,14 @@ import MsInput from '../bases/ms-input/MsInput.vue'
 </script>
 <style scoped>
 .header {
-  height: 48px;
+  height: 56px;
   padding: 0 20px;
   border-bottom: 1px solid #E0E0E0;
+  background-color: #F6F6F6;
 }
 .header-left {
   gap: 18px;
+  margin: 8px 0;
 }
 .text-header {
   font-size: 20px;
@@ -82,6 +84,7 @@ import MsInput from '../bases/ms-input/MsInput.vue'
 }
 .header-right {
   gap: 20px;
+  margin-right: 8px 0;
 }
 .icon-title {
   position: relative;

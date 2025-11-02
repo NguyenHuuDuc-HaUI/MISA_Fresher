@@ -13,3 +13,4 @@ E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.
 E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Infrastructure\obj\Debug\net8.0\refint\MISA.Salary.Fresher.Infrastructure.dll
 E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Infrastructure\obj\Debug\net8.0\MISA.Salary.Fresher.Infrastructure.pdb
 E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Infrastructure\obj\Debug\net8.0\ref\MISA.Salary.Fresher.Infrastructure.dll
+E:\MISA\ProjectSalary\MISA_Salary\MISA-SalaryBE\MISA.Salary.Fresher\MISA.Salary.Fresher.Infrastructure\obj\Debug\net8.0\MISA.Salary.Fresher.Infrastructure.sourcelink.json

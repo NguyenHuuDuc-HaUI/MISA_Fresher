@@ -211,24 +211,36 @@
 
 .icon-success-circle {
     mask-position: -182px -42px;
-	width: 16px;
-	height: 16px;
+    width: 16px;
+    height: 16px;
 }
 
 .icon-error-circle {
     mask-position: -182px -42px;
-	width: 16px;
-	height: 16px;
+    width: 16px;
+    height: 16px;
 }
 
 .icon-warning-circle {
     mask-position: -262px -42px;
-	width: 16px;
-	height: 16px;
+    width: 16px;
+    height: 16px;
 }
 
-.icon-pin{
+.icon-pin {
     mask-position: -183px -83px;
-	width: 15px;
-	height: 15px;
+    width: 15px;
+    height: 15px;
+}
+
+.icon-plus-square {
+    mask-position: -122px -42px;
+    width: 16px;
+    height: 16px;
+}
+
+.icon-minus-square {
+    mask-position: -102px -42px;
+    width: 16px;
+    height: 16px;
 }

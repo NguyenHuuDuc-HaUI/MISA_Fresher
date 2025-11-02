@@ -1,5 +1,15 @@
 [
   {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.OrganizationTreesController",
+    "Method": "GetOrganizationTree",
+    "RelativePath": "api/OrganizationTrees",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "MISA.Salary.Fresher.API.Controllers.PaOrganizationsController",
     "Method": "Get",
     "RelativePath": "api/PaOrganizations",

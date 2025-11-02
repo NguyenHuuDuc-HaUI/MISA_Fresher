@@ -159,7 +159,16 @@ namespace MISA.Salary.Fresher.Infrastructure.Repositories
             return affectedRows;
         }
 
-
+        /// <summary>
+        /// Hàm phân trang, lọc, sắp xếp chung 
+        /// </summary>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="keyword"></param>
+        /// <param name="isActive"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDesc"></param>
+        /// <returns></returns>
         public async Task<(IEnumerable<T> Items, int TotalCount)> GetPagedAsync(
             int pageNumber,
             int pageSize,
