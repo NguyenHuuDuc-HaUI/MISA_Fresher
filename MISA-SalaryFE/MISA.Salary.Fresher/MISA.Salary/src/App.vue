@@ -1,12 +1,12 @@
 <script setup>
-import { RouterView } from 'vue-router';
-import { onMounted, onBeforeUnmount, ref } from 'vue';
-import TheHeader from './components/layouts/TheHeader.vue';
-import TheSidebar from './components/layouts/TheSidebar.vue';
-import MsToast from '@/components/bases/ms-toast/MsToast.vue';
+import { RouterView } from 'vue-router'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import TheHeader from './components/layouts/TheHeader.vue'
+import TheSidebar from './components/layouts/TheSidebar.vue'
+import MsToast from '@/components/bases/ms-toast/MsToast.vue'
 
 const globalToastRef = ref(null)
-
+// Hàm xử lý sự kiện toast toàn cục
 function onToastEvent(e) {
   try {
     const detail = e?.detail || {}
@@ -32,24 +32,23 @@ onBeforeUnmount(() => {
     </div>
     <MsToast ref="globalToastRef" />
   </div>
-
 </template>
 
 <style scoped>
 .container {
-  height: 100vh;            
-  overflow: hidden;         
+  height: 100vh;
+  overflow: hidden;
 }
 .main-content {
   flex: 1 1 auto;
-  min-height: 0;            
-  overflow: hidden;         
+  min-height: 0;
+  overflow: hidden;
 }
 .content-area {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;         
-  background-color: #F2F2F2;
+  overflow: hidden;
+  background-color: #f2f2f2;
 }
 </style>

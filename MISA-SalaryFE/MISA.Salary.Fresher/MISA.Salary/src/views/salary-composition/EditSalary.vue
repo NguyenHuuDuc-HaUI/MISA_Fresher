@@ -11,8 +11,10 @@
       @split-select="onSplitSelect"
     />
 
-    <div class="main-content" ref="contentRef" :style="{ height: containerHeight }">
-      <MsForm ref="msFormRef" />
+    <div class="main-content">
+      <div class="content-card" ref="contentRef" :style="{ height: containerHeight }">
+        <MsForm ref="msFormRef" />
+      </div>
     </div>
   </div>
 </template>
@@ -49,13 +51,27 @@ const contentRef = ref(null)
 const containerHeight = ref('auto')
 
 function updateHeight() {
-  // Calculate available viewport height from the top of the scroll area
+  // Tính toán chiều cao khung từ đầu vùng cuộn
   if (!contentRef.value) return
   const rect = contentRef.value.getBoundingClientRect()
   const top = rect.top < 0 ? 0 : rect.top
-  // small bottom padding (16px) to avoid cutting off box shadow/spacing
-  containerHeight.value = `calc(100vh - ${Math.ceil(top)}px - 95px)`
+  // Trừ phần padding-bottom của phần tử cha (giống ViewSalary) để chiều cao khớp nhau
+  let padBottom = 0
+  let marginTop = 0
+  const parent = contentRef.value.parentElement
+  if (parent && window.getComputedStyle) {
+    const cs = window.getComputedStyle(parent)
+    padBottom = parseFloat(cs.paddingBottom || '0') || 0
+  }
+  // Ngoài ra trừ thêm margin-top thực tế của chính vùng cuộn nếu có (đảm bảo khớp ViewSalary)
+  if (window.getComputedStyle) {
+    const selfStyle = window.getComputedStyle(contentRef.value)
+    marginTop = parseFloat(selfStyle.marginTop || '0') || 0
+  }
+  const subtract = Math.ceil(padBottom + marginTop)
+  containerHeight.value = `calc(100vh - ${Math.ceil(top)}px - ${subtract}px)`
 }
+// Hàm xử lý sự kiện button hành động  
 async function onAction(btn) {
   if ((btn.key === 'save' || btn.key === 'save-add') && msFormRef?.value?.submit) {
     try {
@@ -65,7 +81,7 @@ async function onAction(btn) {
         if (props.embedded) emit('saved')
         else router.push({ name: 'MainSalary' })
       } else if (btn.key === 'save-add') {
-        // notify parent to refresh list but keep editor open for next entry
+        // thông báo cho lớp cha để làm mới danh sách nhưng vẫn giữ màn hình nhập tiếp theo
         if (props.embedded) emit('saved-add')
         // stay on form and focus first input for next entry
         msFormRef.value?.focusFirst?.()
@@ -75,7 +91,7 @@ async function onAction(btn) {
     }
   }
   if (btn.key === 'cancel') {
-    // When embedded, cancel should behave like back/close
+    // Khi được nhúng, lệnh hủy sẽ hoạt động giống như lệnh quay lại/đóng
     if (props.embedded) emit('close')
     else router.push({ name: 'MainSalary' })
   }
@@ -83,14 +99,15 @@ async function onAction(btn) {
 function onSplitMain() {}
 function onSplitSelect() {}
 
+// Hàm xử lý khi component được gắn vào DOM
 onMounted(async () => {
-  // focus first field when opening
+  // focus vào trường đầu tiên khi mở
   nextTick(() => msFormRef.value?.focusFirst?.())
-  // If cloning, prefill values (name/code might be blanked by parent)
+  // Nếu sao chép, hãy điền trước các giá trị (tên/mã có thể bị xóa bởi cha mẹ)
   if (props.initialValues && msFormRef.value?.setValues) {
     nextTick(() => msFormRef.value.setValues(props.initialValues))
   }
-  // Also support navigation via route query ?cloneFrom=<id> (e.g., ViewSalary three-dots clone)
+  // Khai báo hỗ trợ điều hướng thông qua truy vấn route ?cloneFrom=<id>
   const cloneId = route?.query?.cloneFrom
   if (!props.initialValues && cloneId) {
     try {
@@ -105,7 +122,6 @@ onMounted(async () => {
       }
       nextTick(() => msFormRef.value?.setValues?.(init))
     } catch (e) {
-      // silent fail; user can input manually
       console.error('Clone prefill failed:', e)
     }
   }
@@ -122,20 +138,34 @@ onBeforeUnmount(() => {
 </script>
 <style scoped>
 .main-salary {
-  /* Fill available space and allow inner scroll area to work */
   display: flex;
   flex-direction: column;
   padding: 16px 24px;
   height: 100%;
   flex: 1 1 auto;
-  min-height: 0; /* critical for nested flex scrolling */
+  min-height: 0; 
+}
+.main-content {
+  /* Container holds the scroll card and provides the bottom gap */
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: #F2F2F2;
+  padding-bottom: 20px; /* bottom gap under the white card */
 }
 .main-salary > .main-content {
   flex: 1 1 auto;
-  min-height: 0; /* enable scrolling container */
-  overflow-y: auto; /* only this area scrolls vertically */
-  overflow-x: hidden;
+  min-height: 0;
   background-color: #F2F2F2;
+  padding-bottom: 20px;
+}
+/* Scrollable white card, same behavior as ViewSalary */
+.content-card {
+  background: #fff;
+  border-radius: 4px;
+  position: relative;
+  min-height: 0; /* allow internal scroll */
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 .form-row {
   margin-bottom: 16px;

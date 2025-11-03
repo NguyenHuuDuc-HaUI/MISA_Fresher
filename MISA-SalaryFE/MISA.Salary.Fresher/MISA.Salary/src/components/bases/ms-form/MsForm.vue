@@ -889,8 +889,11 @@ defineExpose({ submit, focusFirst, setValues, getValues, validate })
   padding-bottom: 0;
 }
 :deep(.ms-tree-form .dx-texteditor-input-container) {
-  display: flex;
+  display: flex !important; /* override any global hidden state */
   align-items: center;
+  gap: 6px; /* space between chips */
+  padding: 0 6px; /* small horizontal padding */
+  overflow: hidden; /* prevent spill */
 }
 :deep(.ms-tree-form .placeholder) {
   line-height: 36px; 
@@ -898,6 +901,25 @@ defineExpose({ submit, focusFirst, setValues, getValues, validate })
 :deep(.ms-tree-form .dx-dropdowneditor-button) {
   height: 36px;
   line-height: 36px;
+}
+
+/* In the MsTree field template, hide the auxiliary DxTextBox so labels start from the left */
+:deep(.ms-tree-form .custom-item .dx-texteditor) {
+  display: none !important;
+}
+/* Ensure label container aligns to the left and stays compact */
+:deep(.ms-tree-form .custom-item) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+:deep(.ms-tree-form .custom-item-label) {
+  margin: 0;
+  padding: 2px 8px;
+  background-color: #F2F2F2;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
 /* Extra-compact on very small screens */

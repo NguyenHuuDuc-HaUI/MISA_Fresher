@@ -45,9 +45,10 @@ function onClick(event) {
 /* Có thể thêm style riêng nếu muốn */
 .btn {
   display: inline-flex;
-  padding: 8px 16px;
+  padding: 8px 10px;
   height: 36px;
-  border: none;
+  /* Keep a consistent border width to prevent layout shift on hover */
+  border: 1px solid transparent;
   border-radius: 4px;
   align-items: center;
   gap: 8px;
@@ -60,6 +61,8 @@ function onClick(event) {
   min-width: 0; /* allow shrink inside flex parents */
   overflow: hidden; /* prevent text spill on small screens */
   white-space: nowrap; /* keep content on one line */
+  /* Smooth visual changes without affecting layout */
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 /* Đảm bảo nội dung không tràn và co giãn mượt mà */
 .btn__label {
@@ -111,11 +114,12 @@ function onClick(event) {
 .btn-white {
   background-color: #ffffff;
   color: #212121;
+  border-color: #e0e0e0;
 }
 .btn-white:hover {
   background-color: #ffffff;
   cursor: pointer;
-  border: 1px solid #02b936;
+  border-color: #02b936;
   color: #02b936;
 }
 .btn.disable,

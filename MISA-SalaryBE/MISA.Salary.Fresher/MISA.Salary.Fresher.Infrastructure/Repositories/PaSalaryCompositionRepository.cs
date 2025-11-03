@@ -83,5 +83,29 @@ namespace MISA.Salary.Fresher.Infrastructure.Repositories
             var result = await connection.QueryAsync<PaSalaryComposition>(sql, new { isActive });
             return result;
         }
+
+        /// <summary>
+        /// Hàm kiểm tra trùng mã thành phần lương (không phân biệt hoa/thường), có thể loại trừ 1 Id khi update
+        /// UpdatedBy: NHDUC (04/11/2025)
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="excludeId"></param>
+        /// <returns></returns>
+        public async Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null)
+        {
+            const string sql = @"
+                SELECT 1
+                FROM pa_salary_composition
+                WHERE LOWER(salary_composition_code) = LOWER(@code)
+                  AND (@excludeId IS NULL OR salary_composition_id <> @excludeId)
+                LIMIT 1;";
+            using var connection = new MySqlConnection(_connectionString);
+            var result = await connection.ExecuteScalarAsync<int?>(sql, new
+            {
+                code = code?.Trim(),
+                excludeId
+            });
+            return result.HasValue;
+        }
     }
 }

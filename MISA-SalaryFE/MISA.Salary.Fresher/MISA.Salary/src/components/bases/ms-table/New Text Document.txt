@@ -1,0 +1,193 @@
+<template>
+    <div class="dashboard">
+        <h2>Danh sách nhân viên (ghim cột “sticky” khi scroll ngang)</h2>
+
+        <DxDataGrid
+            id="grid"
+            ref="dataGridRef"
+            :data-source="users"
+            key-expr="id"
+            show-borders="true"
+            :row-alternation-enabled="true"
+            :allow-column-reordering="true"
+            :column-auto-width="true"
+            height="600"
+        >
+            <!-- Bật column fixing -->
+            <DxColumnFixing :enabled="true" />
+
+            <!-- Cho phép chọn nhiều hàng -->
+            <DxSelection mode="multiple" show-check-boxes-mode="always" />
+
+            <!-- Các cột động -->
+            <DxColumn
+                v-for="col in columns"
+                :key="col.dataField"
+                :data-field="col.dataField"
+                :caption="col.caption"
+                :format="col.format"
+                :fixed="isPinned(col.dataField)"
+                fixed-position="left"
+                header-cell-template="headerTemplate"
+            />
+
+            <!-- Template header với pin icon -->
+            <template #headerTemplate="{ data }">
+                <div
+                    class="header-cell"
+                    @mouseenter="hoveredColumn = data.column.dataField"
+                    @mouseleave="hoveredColumn = null"
+                >
+                    <span>{{ data.column.caption }}</span>
+
+                    <!-- chỉ hiện icon ở cột chính được ghim hoặc khi hover -->
+                    <span
+                        v-if="
+                            isMainPinned(data.column.dataField) ||
+                            hoveredColumn === data.column.dataField
+                        "
+                        class="pin-icon"
+                        :class="{
+                            active: pinnedColumn === data.column.dataField,
+                        }"
+                        @click.stop="togglePin(data.column.dataField)"
+                        title="Ghim / Bỏ ghim"
+                    >
+                        📌
+                    </span>
+                </div>
+            </template>
+
+            <!-- Phân trang -->
+            <DxPaging :page-size="10" />
+            <DxPager :show-page-size-selector="true" />
+        </DxDataGrid>
+    </div>
+</template>
+
+<script setup>
+import {
+    DxDataGrid,
+    DxColumn,
+    DxColumnFixing,
+    DxPaging,
+    DxPager,
+    DxSelection,
+} from "devextreme-vue/data-grid";
+import { ref, watch, onMounted } from "vue";
+
+const dataGridRef = ref(null);
+const hoveredColumn = ref(null);
+const pinnedColumn = ref(null); // sẽ tự động set về cột đầu tiên nếu null
+
+// Dữ liệu mẫu
+const users = Array.from({ length: 20 }, (_, i) => ({
+    id: i + 1,
+    name: `Nhân viên ${i + 1}`,
+    email: `user${i + 1}@example.com`,
+    role: ["Admin", "Nhân viên", "Kế toán", "Quản lý"][i % 4],
+    department: ["IT", "Kế toán", "Nhân sự", "Kinh doanh"][i % 4],
+    status: i % 2 ? "Hoạt động" : "Tạm nghỉ",
+    phone: `090${i}12345`,
+    address: ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ"][i % 4],
+    joinDate: `2023-${((i % 12) + 1).toString().padStart(2, "0")}-10`,
+    salary: 15000000 + i * 500000,
+    manager: ["Nguyễn Văn A", "Trần Thị B", "Phạm Văn C"][i % 3],
+    position: ["Nhân viên", "Trưởng nhóm", "Giám sát"][i % 3],
+    contractType: ["Full-time", "Part-time", "Thử việc"][i % 3],
+    workShift: ["Sáng", "Chiều", "Đêm"][i % 3],
+    notes: "Ghi chú ví dụ",
+}));
+
+// Danh sách cột
+const columns = [
+    { dataField: "id", caption: "ID" },
+    { dataField: "name", caption: "Họ tên" },
+    { dataField: "email", caption: "Email" },
+    { dataField: "role", caption: "Vai trò" },
+    { dataField: "department", caption: "Phòng ban" },
+    { dataField: "status", caption: "Trạng thái" },
+    { dataField: "phone", caption: "Số điện thoại" },
+    { dataField: "address", caption: "Địa chỉ" },
+    { dataField: "joinDate", caption: "Ngày vào làm" },
+    { dataField: "salary", caption: "Lương", format: "currency" },
+    { dataField: "manager", caption: "Quản lý trực tiếp" },
+    { dataField: "position", caption: "Chức vụ" },
+    { dataField: "contractType", caption: "Loại hợp đồng" },
+    { dataField: "workShift", caption: "Ca làm việc" },
+    { dataField: "notes", caption: "Ghi chú" },
+];
+
+// ✅ Kiểm tra cột có nằm trong vùng được ghim không
+const isPinned = (field) => {
+    if (!pinnedColumn.value) return field === columns[0].dataField; // mặc định ghim cột đầu tiên
+    const pinnedIndex = columns.findIndex(
+        (c) => c.dataField === pinnedColumn.value
+    );
+    const colIndex = columns.findIndex((c) => c.dataField === field);
+    return colIndex <= pinnedIndex;
+};
+
+// ✅ Cột chính được ghim (hiện icon)
+const isMainPinned = (field) => {
+    if (!pinnedColumn.value) return field === columns[0].dataField;
+    return pinnedColumn.value === field;
+};
+
+// ✅ Bấm để ghim / bỏ ghim
+const togglePin = (field) => {
+    if (pinnedColumn.value === field) {
+        pinnedColumn.value = null; // bỏ ghim
+    } else {
+        pinnedColumn.value = field; // ghim cột mới
+    }
+};
+
+// ✅ Nếu không có cột nào ghim → tự động ghim lại cột đầu tiên
+watch(pinnedColumn, (val) => {
+    if (!val) {
+        pinnedColumn.value = columns[0].dataField;
+    }
+});
+
+// ✅ Mặc định ghim cột đầu tiên
+onMounted(() => {
+    pinnedColumn.value = columns[0].dataField;
+});
+</script>
+
+<style scoped>
+.dashboard {
+    padding: 30px;
+    overflow-x: auto;
+}
+
+.header-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.pin-icon {
+    font-size: 16px;
+    opacity: 0;
+    margin-left: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header-cell:hover .pin-icon {
+    opacity: 0.6;
+}
+
+.pin-icon.active {
+    opacity: 1 !important;
+    color: #007bff;
+}
+
+.pin-icon:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+</style>

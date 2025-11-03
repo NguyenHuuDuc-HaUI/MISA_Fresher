@@ -3,7 +3,12 @@
     <div class="left-action d-flex align-items-center">
       <div class="searchSalary d-flex align-items-center">
         <i class="icon icon-search"></i>
-        <MsInput id="searchSalary" :placeholder="searchPlaceholder" class="search-header" />
+        <MsInput
+          id="searchSalary"
+          v-model="searchText"
+          :placeholder="searchPlaceholder"
+          class="search-header"
+        />
       </div>
       <Select
         v-if="inlineActiveSelect && showActiveSelect"
@@ -12,7 +17,16 @@
         optionLabel="name"
         class="custom-select-right active-select"
         
-      />
+      >
+        <template #option="{ option }">
+          <span>{{ option.name }}</span>
+          <i
+            v-if="showActiveTick && selectedActive && option?.code === selectedActive?.code"
+            class="icon icon-tick"
+            style="color:#34b057"
+          ></i>
+        </template>
+      </Select>
     </div>
     <div class="right-action d-flex align-items-center" v-if="!inlineActiveSelect || showOrganizationSelect || showFilterButtons">
       <Select
@@ -22,7 +36,16 @@
         optionLabel="name"
         class="custom-select-right active-select"
         
-      />
+      >
+        <template #option="{ option }">
+          <span>{{ option.name }}</span>
+          <i
+            v-if="showActiveTick && selectedActive && option?.code === selectedActive?.code"
+            class="icon icon-tick"
+            style="color:#34b057; margin-left: 20px;"
+          ></i>
+        </template>
+      </Select>
       <MsTree
         v-if="showOrganizationSelect"
         inline
@@ -54,6 +77,8 @@ const props = defineProps({
   showOrganizationSelect: { type: Boolean, default: true },
   showFilterButtons: { type: Boolean, default: true },
   inlineActiveSelect: { type: Boolean, default: false },
+  // Control showing the tick icon in the active Select's option template
+  showActiveTick: { type: Boolean, default: true },
   activesOptions: {
     type: Array,
     default: () => [
@@ -73,12 +98,13 @@ const props = defineProps({
   searchPlaceholder: { type: String, default: 'Tìm kiếm' },
 })
 
-const emit = defineEmits(['filter', 'settings', 'change-active'])
+const emit = defineEmits(['filter', 'settings', 'change-active', 'search'])
 
 const selectedActive = ref(props.activesOptions[0] || null)
-// Provide null so MsTree fetches its own data (fallback mode)
+const searchText = ref('')
+// Cung cấp null để MsTree tự tìm nạp dữ liệu của chính nó (chế độ dự phòng)
 const organizationData = ref(null)
-
+// emit sự kiện khi tùy chọn trạng thái hoạt động thay đổi 
 watch(
   () => props.activesOptions,
   (opts) => {
@@ -88,7 +114,7 @@ watch(
   },
   { deep: true },
 )
-// Emit when active status selection changes
+// emit sự kiện khi trạng thái hoạt động được thay đổi
 watch(
   () => selectedActive.value,
   (val) => {
@@ -97,7 +123,15 @@ watch(
   },
   { immediate: true },
 )
-// Note: organization selection is now handled inside MsTree
+
+// emit sự kiện khi nội dung tìm kiếm thay đổi
+watch(
+  () => searchText.value,
+  (val) => {
+    emit('search', (val ?? '').toString())
+  },
+  { immediate: true },
+)
 </script>
 <style scoped>
 .main-action {
@@ -129,29 +163,26 @@ watch(
 .right-action {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;            /* no wrapping inside group */
-  flex: 0 0 auto;               /* keep intrinsic width */
+  gap: 4px;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 .gap-12 { gap: 12px; }
 
-/* layout behavior for left/right blocks */
 .left-action {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: nowrap;            /* no wrapping inside group */
-  flex: 0 0 auto;               /* keep intrinsic width */
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 
-/* default select sizing, override via media queries for responsiveness */
 .custom-select-right {
-  width: 220px;
+  width: 180px;
 }
 
-/* PrimeVue root element of Select/Dropdown picks up class from component */
 :deep(.custom-select-right) {
   min-height: 36px;
 }
@@ -160,15 +191,26 @@ watch(
   min-height: 36px;
 }
 
-/* Align option label left and checkmark icon to the right in PrimeVue Select/Dropdown */
 :deep(.p-select-panel .p-select-option),
 :deep(.p-dropdown-panel .p-dropdown-item) {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* label left, icon right */
+  justify-content: space-between;
+}
+/* PrimeVue 3/4 uses data-pc-section attributes; add resilient selectors */
+:deep(.p-select-panel [data-pc-section="option"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%; /* ensure full row width so space-between pushes icon to the far right */
+}
+:deep(.p-dropdown-panel [data-pc-section="item"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%;
 }
 
-/* Push any check icon to the far right */
 :deep(.p-select-panel .p-select-option .p-icon),
 :deep(.p-select-panel .p-select-option .p-select-option-icon),
 :deep(.p-dropdown-panel .p-dropdown-item .p-icon),
@@ -176,14 +218,19 @@ watch(
   margin-left: auto;
 }
 
-/* Ensure label takes remaining space and truncates nicely */
 :deep(.p-select-panel .p-select-option > span),
 :deep(.p-dropdown-panel .p-dropdown-item > span) {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-/* Exact 36px height for selects */
+/* Also cover attribute-based structure to push tick icon to the far right */
+:deep(.p-select-panel [data-pc-section="option"] .icon-tick),
+:deep(.p-dropdown-panel [data-pc-section="item"] .icon-tick) {
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
 :deep(.custom-select-right),
 :deep(.active-select),
 :deep(.org-select) {
@@ -200,11 +247,10 @@ watch(
 }
 :deep(.p-select .p-select-label),
 :deep(.p-dropdown .p-dropdown-label) {
-  line-height: 34px; /* visually center text in 36px */
+  line-height: 34px;
   font-size: 14px;
 }
 
-/* Remove border for the Active status select only */
 :deep(.active-select) {
   border: none !important;
   box-shadow: none !important;
@@ -217,7 +263,6 @@ watch(
   box-shadow: none !important;
 }
 
-/* Responsive breakpoints */
 @media (max-width: 1200px) {
   .custom-select-right { width: 200px; }
   .searchSalary .search-header { width: clamp(160px, 24vw, 200px); }

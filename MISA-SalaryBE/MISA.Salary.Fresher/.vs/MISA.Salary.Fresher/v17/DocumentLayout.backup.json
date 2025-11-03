@@ -3,16 +3,36 @@
   "WorkspaceRootPath": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\pasalarycompositionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\pasalarycompositionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\baseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\baseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\paorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\paorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\pasalaryorganizationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\pasalaryorganizationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionsystemrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionsystemrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\pasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\paorganizationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,10 +43,6 @@
       "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\organizationtreerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{71D8C7E7-331F-48DC-8768-7FC3D757226D}|MISA.Salary.Fresher.Infrastructure\\MISA.Salary.Fresher.Infrastructure.csproj|solutionrelative:misa.salary.fresher.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\pasalaryorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\pasalaryorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -35,20 +51,8 @@
       "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\pasalarycompositionsystemservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\pasalarycompositionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\pasalarycompositionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\paorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\paorganizationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\organizationtreeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\organizationtreeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\services\\baseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\services\\baseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\misaattribute\\misacolumnnameattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -89,10 +93,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionsystemrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionsystemrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|solutionrelative:misa.salary.fresher.core\\interfaces\\repository\\ipasalarycompositionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7DD079D5-2158-4197-8751-557ED61F7FB6}|MISA.Salary.Fresher.Core\\MISA.Salary.Fresher.Core.csproj|e:\\misa\\projectsalary\\misa_salary\\misa-salarybe\\misa.salary.fresher\\misa.salary.fresher.core\\interfaces\\repository\\ipaorganizationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -190,7 +190,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -218,124 +218,84 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "OrganizationTreeRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs*",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACkAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:26:41.287Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PaOrganizationRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:39:12.168Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "IPaSalaryCompositionRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T10:37:19.699Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "PaSalaryCompositionRepository.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs*",
-              "ViewState": "AgIAAAEAAAAAAAAAAIAwwA4AAAAmAAAAAAAAAA==",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAYwFgAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-28T10:38:31.187Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PaSalaryCompositionSystemRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "BaseService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAgwE4AAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:55:24.529Z",
+              "WhenOpened": "2025-11-02T17:34:14.025Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "PaSalaryOrganizationRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAiwCQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:00:42.344Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "BaseRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs*",
-              "ViewState": "AgIAAFUAAAAAAAAAAAAmwAIBAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T04:00:00.623Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "PaSalaryOrganizationService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:12:22.956Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "PaSalaryCompositionSystemService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:58:03.425Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
               "Title": "PaSalaryCompositionService.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionService.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionService.cs",
               "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionService.cs*",
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionService.cs*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAwwFIAAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-28T10:40:37.544Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 6,
+              "Title": "PaSalaryOrganizationRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryOrganizationRepository.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAQwBsAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T16:00:42.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PaSalaryCompositionSystemRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T16:55:24.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "PaOrganizationService.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaOrganizationService.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaOrganizationService.cs",
@@ -348,124 +308,164 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BaseRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwC8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T04:00:00.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PaOrganizationRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaOrganizationRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T10:39:12.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OrganizationTreeRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\OrganizationTreeRepository.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACkAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T04:26:41.287Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "OrganizationTreeService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs*",
+              "Title": "PaSalaryOrganizationService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryOrganizationService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:28:35.39Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T16:12:22.956Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
-              "Title": "BaseService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\BaseService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "PaSalaryCompositionSystemService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionSystemService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T17:34:14.025Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T16:58:03.425Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "MISAColumnNameAttribute.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Title": "OrganizationTreeService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\OrganizationTreeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T06:00:02.915Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T04:28:35.39Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "MISATableNameAttribute.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs*",
+              "Title": "MISAColumnNameAttribute.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISAColumnNameAttribute.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T17:34:03.337Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "IPaSalaryCompositionSystemService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T17:02:13.68Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "IPaSalaryCompositionService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:39:53.452Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "IPaOrganizationService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:40:15.192Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T06:00:02.915Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 14,
-              "Title": "IPaSalaryOrganizationService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs*",
+              "Title": "MISATableNameAttribute.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\MISAAttribute\\MISATableNameAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T17:34:03.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IPaSalaryCompositionSystemService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionSystemService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:11:11.523Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T17:02:13.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IPaSalaryCompositionService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T10:39:53.452Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 18,
-              "Title": "IOrganizationTreeService.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Title": "IPaOrganizationService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaOrganizationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:27:55.565Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:40:15.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IPaSalaryOrganizationService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryOrganizationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T16:11:11.523Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 19,
+              "Title": "IOrganizationTreeService.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IOrganizationTreeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T04:27:55.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "IBaseService.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Service\\IBaseService.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IBaseService.cs",
@@ -473,47 +473,31 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IBaseService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T03:33:57.632Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "IPaSalaryOrganizationRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T15:58:37.422Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T03:33:57.632Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 21,
-              "Title": "IPaSalaryCompositionSystemRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA5AAAAAAAAAA==",
+              "Title": "IPaSalaryOrganizationRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryOrganizationRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T14:58:54.712Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T15:58:37.422Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 22,
-              "Title": "IPaSalaryCompositionRepository.cs",
-              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
-              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Title": "IPaSalaryCompositionSystemRepository.cs",
+              "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
+              "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:37:19.699Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T14:58:54.712Z"
             },
             {
               "$type": "Document",
@@ -521,12 +505,11 @@
               "Title": "IPaOrganizationRepository.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaOrganizationRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:37:59.396Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:37:59.396Z"
             },
             {
               "$type": "Document",
@@ -534,12 +517,11 @@
               "Title": "IOrganizationTreeRepository.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IOrganizationTreeRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:25:36.126Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T04:25:36.126Z"
             },
             {
               "$type": "Document",
@@ -551,8 +533,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IBaseRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T03:26:13.9Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T03:26:13.9Z"
             },
             {
               "$type": "Document",
@@ -560,12 +541,11 @@
               "Title": "OrganizationTree.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\OrganizationTree.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:19:43.948Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T04:19:43.948Z"
             },
             {
               "$type": "Document",
@@ -573,12 +553,11 @@
               "Title": "PagedResult.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\PagedResult.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T15:15:04.476Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T15:15:04.476Z"
             },
             {
               "$type": "Document",
@@ -586,12 +565,11 @@
               "Title": "PaSalaryCompositionValueSourceDto.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\PaSalaryCompositionValueSourceDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T14:11:32.731Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T14:11:32.731Z"
             },
             {
               "$type": "Document",
@@ -603,8 +581,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Entities\\PaOrganization.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAQwCkAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T09:31:16.335Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T09:31:16.335Z"
             },
             {
               "$type": "Document",
@@ -616,8 +593,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Entities\\PaSalaryCompositionSystem.cs",
               "ViewState": "AgIAAFAAAAAAAAAAAAAUwBsAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:33:37.816Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:33:37.816Z"
             },
             {
               "$type": "Document",
@@ -629,8 +605,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Entities\\PaSalaryComposition.cs",
               "ViewState": "AgIAAI8AAAAAAAAAAAAgwBQAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T08:50:02.561Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T08:50:02.561Z"
             },
             {
               "$type": "Document",
@@ -642,8 +617,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\Program.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAACkAAABfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T11:01:01.651Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T11:01:01.651Z"
             },
             {
               "$type": "Document",
@@ -655,8 +629,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\WeatherForecastController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T17:25:14.058Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T17:25:14.058Z"
             },
             {
               "$type": "Document",
@@ -664,12 +637,11 @@
               "Title": "PaSalaryCompositionSystemsController.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionSystemsController.cs",
               "ViewState": "AgIAAK0AAAAAAAAAAAAswJMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T17:08:08.957Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T17:08:08.957Z"
             },
             {
               "$type": "Document",
@@ -681,8 +653,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryCompositionsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:44:48.885Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:44:48.885Z"
             },
             {
               "$type": "Document",
@@ -694,8 +665,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaOrganizationsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAANQAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T09:04:52.919Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T09:04:52.919Z"
             },
             {
               "$type": "Document",
@@ -703,12 +673,11 @@
               "Title": "OrganizationTreesController.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\OrganizationTreesController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:29:44.979Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T04:29:44.979Z"
             },
             {
               "$type": "Document",
@@ -716,12 +685,11 @@
               "Title": "PaSalaryOrganizationsController.cs",
               "DocumentMoniker": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs",
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs",
-              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs*",
-              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs*",
+              "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs",
+              "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\PaSalaryOrganizationsController.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAAwBQAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:20:55.096Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T16:20:55.096Z"
             },
             {
               "$type": "Document",
@@ -733,8 +701,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-11-02T11:44:00.44Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T11:44:00.44Z"
             },
             {
               "$type": "Document",
@@ -746,8 +713,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\WeatherForecast.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-02T04:30:51.164Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T04:30:51.164Z"
             },
             {
               "$type": "Document",
@@ -759,8 +725,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Entities\\PaSalaryOrganization.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:36:35.552Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:36:35.552Z"
             },
             {
               "$type": "Document",

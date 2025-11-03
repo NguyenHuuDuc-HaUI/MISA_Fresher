@@ -82,7 +82,6 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin-left: 16px; /* match MsButton spacing */
 }
 
 /* base button look, mimicking MsButton */

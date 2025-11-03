@@ -12,19 +12,40 @@
     <div class="main-content">
       <ActionSalary
         :showOrganizationSelect="false"
+        :showActiveTick="false"
         :activesOptions="systemActives"
+        @change-active="onChangeActive"
         @filter="onFilter"
         @settings="onSettings"
+        @search="onSearch"
       />
-      <BaseTable
-        :value="rows"
-        :columns="columns"
-        dataKey="salarySystemId"
-        :paginator="true"
-        :rows="15"
-        :rowsPerPageOptions="[15, 25, 50, 100]"
-        :emptyMessage="emptyMessage"
-      >
+        <BaseTable
+          :value="filteredRows"
+          :columns="columns"
+          dataKey="salarySystemId"
+          :paginator="true"
+          :rows="15"
+          :rowsPerPageOptions="[15, 25, 50, 100]"
+          :emptyMessage="emptyMessage"
+        >
+          <template #body-salarySystemType="{ data }">
+            {{ typeLabels[data.salarySystemType] ?? data.salarySystemType ?? '' }}
+          </template>
+          <template #body-salarySystemNature="{ data }">
+            {{ natureLabels[data.salarySystemNature] ?? data.salarySystemNature ?? '' }}
+          </template>
+          <template #body-salarySystemValueType="{ data }">
+            {{ valueTypeLabels[data.salarySystemValueType] ?? data.salarySystemValueType ?? '' }}
+          </template>
+          <template #body-systemNatureTaxType="{ data }">
+            {{ natureTaxTypes[data.systemNatureTaxType] ?? data.systemNatureTaxType ?? '' }}
+          </template>
+          <template #body-systemNatureIsDeductible="{ data }">
+            {{ natureIsDeductibleLabels[data.systemNatureIsDeductible] ?? (data.systemNatureIsDeductible ?? '') }}
+          </template>
+          <template #body-salarySystemDisplayPayslip="{ data }">
+            {{ salaryCompositionDisplayPayslips[data.salarySystemDisplayPayslip] ?? data.salarySystemDisplayPayslip ?? '' }}
+          </template>
         <template #body-createdDate="{ data }">{{ formatDate(data.createdDate) }}</template>
         <template #body-modifiedDate="{ data }">{{ formatDate(data.modifiedDate) }}</template>
         <template #actions="{ data }">
@@ -47,7 +68,6 @@ import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
 import { formatDate } from '@/assets/js/common.js'
 
-// Header buttons (optional here; only back is needed)
 const headerActions = []
 
 const router = useRouter()
@@ -57,22 +77,87 @@ function onBack() {
 }
 
 function onAction(btn) {
-  // Reserved for future actions
+  // Dành riêng cho các action mở rộng 
 }
 
 // Right-header actions
 function onFilter() {
-  // TODO: open filter panel for SystemSalary if needed
-}
-function onSettings() {
-  // TODO: open column settings for SystemSalary if needed
+  // TODO: mở bảng lọc cho SystemSalary nếu cần
 }
 
-// Table state and columns mapping all fields from API
+const activeFilter = ref('all')
+const searchText = ref('')
+
+// Map option code -> numeric type used in API rows
+const typeCodeMap = {
+  employeeinfo: 0,
+  timekeeping: 1,
+  sales: 2,
+  kpi: 3,
+  product: 4,
+  salary: 5,
+  tax: 6,
+  insurance: 7,
+  other: 8,
+}
+
+// Ánh xạ hiển thị
+const typeLabels = {
+  0: 'Thông tin nhân viên',
+  1: 'Chấm công',
+  2: 'Doanh số',
+  3: 'KPI',
+  4: 'Sản phẩm',
+  5: 'Lương',
+  6: 'Thuế TNCN',
+  7: 'Bảo hiểm - Công đoàn',
+  8: 'Khác',
+}
+const natureLabels = {
+  0: 'Thu nhập',
+  1: 'Chi phí',
+  2: 'Khác',
+}
+const valueTypeLabels = {
+  0: 'Số tiền',
+  1: 'Tiền tệ',
+  2: 'Phần trăm',
+  3: 'Chữ',
+  4: 'Ngày',
+}
+const natureTaxTypes = {
+  0: 'Chịu thuế',
+  1: 'Miễn thuế toàn phần',
+  2: 'Miễn thuế một phần',
+}
+const natureIsDeductibleLabels = {
+  true: 'Có',
+  false: 'Không',
+}
+const salaryCompositionDisplayPayslips = {
+  0: 'Không',
+  1: 'Có',
+  2: 'Chỉ hiển thị nếu giá trị khác 0',
+}
+const salaryCompositionSources = {
+  0: 'Mặc định',
+  1: 'Tự thêm',
+}
+
+function onChangeActive(code) {
+  activeFilter.value = (code || 'all').toString().toLowerCase()
+}
+function onSearch(text) {
+  searchText.value = (text || '').toString()
+}
+function onSettings() {
+  // TODO: mở cài đặt cột cho SystemSalary nếu cần
+}
+
+// Trạng thái bảng và các cột ánh xạ tất cả các trường từ API
 const rows = ref([])
 const loading = ref(false)
 const loadError = ref('')
-// Options for the left selects in ActionSalary (rename first item)
 const systemActives = [
   { name: 'Tất cả thành phần', code: 'all' },
   { name: 'Thông tin nhân viên', code: 'employeeinfo' },
@@ -88,14 +173,14 @@ const systemActives = [
 const columns = [
   { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
   { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
-  { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '8rem' },
-  { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '8rem' },
+  { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '12rem' },
+  { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '12rem' },
   { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '10rem' },
   {
     field: 'systemNatureIsDeductible',
     header: 'Giảm trừ khi tính thuế',
     sortable: true,
-    minWidth: '8rem',
+    minWidth: '16rem',
   },
   { field: 'salarySystemStandard', header: 'Định mức', sortable: true, minWidth: '16rem' },
   { field: 'salarySystemValueType', header: 'Kiểu giá trị', sortable: true, minWidth: '10rem' },
@@ -105,12 +190,11 @@ const columns = [
     field: 'salarySystemDisplayPayslip',
     header: 'Hiển thị phiếu lương',
     sortable: true,
-    minWidth: '12rem',
+    minWidth: '16rem',
   },
 ]
 
 function onAddFromSystem(row) {
-  // TODO: implement logic to add this system composition to user's catalog
   console.log('Add from system:', row)
 }
 
@@ -132,6 +216,24 @@ const emptyMessage = computed(() => {
   if (loadError.value) return `Lỗi tải dữ liệu: ${loadError.value}`
   return 'Không có bản ghi'
 })
+
+// Filtered rows according to the selected component type
+const filteredRows = computed(() => {
+  const all = rows.value || []
+  const key = activeFilter.value
+  let list = all
+  if (key && key !== 'all') {
+    const typeVal = typeCodeMap[key]
+    if (typeVal !== undefined) list = list.filter((r) => r?.salarySystemType === typeVal)
+  }
+  const q = (searchText.value || '').trim().toLowerCase()
+  if (!q) return list
+  return list.filter((r) => {
+    const code = (r?.salarySystemCode ?? '').toString().toLowerCase()
+    const name = (r?.salarySystemName ?? '').toString().toLowerCase()
+    return code.includes(q) || name.includes(q)
+  })
+})
 </script>
 <style scoped>
 .main-salary {
@@ -141,7 +243,7 @@ const emptyMessage = computed(() => {
 
 .main-content {
   flex: 1;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
 }
 
 .dashboard {
@@ -156,8 +258,28 @@ const emptyMessage = computed(() => {
   font-weight: 600;
 }
 
-/* row action icon styling consistent with MainSalary */
 .row-action-btn {
   cursor: pointer;
 }
+
+/* Ensure Select option rows are spaced with label left and tick right */
+:deep(.p-select-panel .p-select-option),
+:deep(.p-dropdown-panel .p-dropdown-item) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* PrimeVue attribute-based selectors for robustness */
+:deep(.p-select-panel [data-pc-section="option"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:deep(.p-dropdown-panel [data-pc-section="item"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Hide the tick icon specifically on this page's Select (handled via prop too) */
+/* Kept empty to avoid global overrides; visibility controlled by :showActiveTick prop */
 </style>

@@ -38,19 +38,27 @@ namespace MISA.Salary.Fresher.Core.Services
         /// <returns></returns>
         public override async Task<int> Add(PaSalaryComposition entity)
         {
+            await ValidateUniqueCodeAsync(entity);
             await ValidateValueSourceAsync(entity);
             return await base.Add(entity);
         }
 
+        /// <summary>
+        /// Hàm cập nhật thành phần lương
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        /// <exception cref="ValidateException"></exception>
         public override async Task<int> Update(Guid id, PaSalaryComposition entity)
         {
-            // Đồng bộ Id từ route vào entity, kiểm tra mismatch nếu cần
             if (entity.SalaryCompositionId.HasValue && entity.SalaryCompositionId.Value != id)
             {
                 throw new ValidateException("Id trên route không khớp với Id trong dữ liệu.");
             }
             entity.SalaryCompositionId = id;
 
+            await ValidateUniqueCodeAsync(entity);
             await ValidateValueSourceAsync(entity);
             return await base.Update(id, entity);
         }
@@ -71,7 +79,11 @@ namespace MISA.Salary.Fresher.Core.Services
             return await base.Delete(id);
         }
 
-        //Hàm lọc thành phần lương theo trạng thái
+        /// <summary>
+        /// Hàm lọc thành phần lương theo trạng thái hoạt động
+        /// </summary>
+        /// <param name="isActive"></param>
+        /// <returns></returns>
         public async Task<IEnumerable<PaSalaryComposition>> FilterByStatusAsync(bool isActive)
         {
             return await _paSalaryCompositionRepository.FilterByStatusAsync(isActive);
@@ -96,6 +108,28 @@ namespace MISA.Salary.Fresher.Core.Services
                 if (!exists)
                     throw new ValidateException("ValueSourceId không tồn tại.");
             }
+        }
+
+        /// <summary>
+        /// Hàm validate mã thành phần lương là duy nhất
+        /// Update By: NHDUC (04/11/2025)
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        /// <exception cref="ValidateException"></exception>
+        private async Task ValidateUniqueCodeAsync(PaSalaryComposition entity)
+        {
+            var code = entity.SalaryCompositionCode?.Trim();
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                // [Required] trong BaseService sẽ xử lý rỗng/null, ở đây chỉ xử lý trùng
+                return;
+            }
+
+            var excludeId = entity.SalaryCompositionId;
+            var exists = await _paSalaryCompositionRepository.ExistsByCodeAsync(code, excludeId);
+            if (exists)
+                throw new ValidateException("Mã thành phần lương đã tồn tại.");
         }
     }
 }

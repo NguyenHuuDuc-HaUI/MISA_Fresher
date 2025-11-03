@@ -1,7 +1,7 @@
 <template>
   <aside class="filter-panel" role="complementary" aria-label="Bộ lọc" :style="panelStyle">
     <header class="filter-header">
-      <h3 class="title">Bộ lọc</h3>
+      <h2 class="title">Bộ lọc</h2>
       <button class="close-btn" @click="$emit('close')">×</button>
     </header>
 
@@ -100,9 +100,9 @@ const panelStyle = computed(() => {
   border: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
-  height: 100%;               /* match parent column height */
-  max-height: 100%;           /* never exceed parent */
-  overflow: hidden;           /* internal areas manage their own scroll */
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
 }
 .filter-header {
   display: flex;
@@ -113,7 +113,7 @@ const panelStyle = computed(() => {
 }
 .title {
   margin: 0;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   color: #212121;
 }
@@ -126,10 +126,10 @@ const panelStyle = computed(() => {
 }
 .filter-body {
   padding: 12px 12px 0 12px;
-  overflow: hidden;            /* contain internal scroll */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;              /* fill available height between header and footer */
+  flex: 1 1 auto;
 }
 .search-box {
   position: relative;
@@ -151,9 +151,9 @@ const panelStyle = computed(() => {
 }
 .checkbox-list {
   margin-top: 8px;
-  padding-right: 8px; /* space for scrollbar */
-  overflow-y: auto;             /* vertical scroll when long */
-  flex: 1 1 auto;               /* take remaining height for scrolling */
+  padding-right: 8px;
+  overflow-y: auto;
+  flex: 1 1 auto;
 }
 .checkbox-item {
   display: flex;
@@ -177,7 +177,6 @@ const panelStyle = computed(() => {
   justify-content: space-between;
 }
 
-/* Responsive: on very narrow screens, shrink width */
 @media (max-width: 576px) {
   .filter-panel {
     width: 280px;

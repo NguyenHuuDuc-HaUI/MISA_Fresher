@@ -11,16 +11,21 @@
       @split-select="onSplitSelect"
     />
 
-    <div class="content-card" :class="{ 'view-only': isViewOnly }" ref="contentRef" :style="{ height: containerHeight }">
-      <!-- Reuse MsForm to render fields; interactions disabled via CSS below -->
+    <div
+      class="content-card"
+      :class="{ 'view-only': isViewOnly }"
+      ref="contentRef"
+      :style="{ height: containerHeight }"
+    >
+      <!-- Sử dụng lại MsForm để hiển thị các trường; tương tác bị vô hiệu hóa thông qua CSS bên dưới -->
       <MsForm ref="msFormRef" :autoFocus="false" :showStatus="true" />
     </div>
-    <!-- Delete confirmation modal -->
+    <!-- Modal xác nhận xóa -->
     <MsModal :show="confirmDeleteVisible" title="Thông báo" width="520px" @close="cancelDelete">
       <template #body>
         <p>
           Bạn có chắc chắn muốn xóa thành phần lương
-          <strong>{{ detail?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold;">{{ detail?.salaryCompositionName }}</strong>
           không?
         </p>
       </template>
@@ -55,6 +60,7 @@ const error = ref('')
 
 const headerTitle = computed(() => detail.value?.salaryCompositionName || 'Xem thành phần lương')
 const isViewOnly = ref(true)
+// Khai báo cấu hình các action trong tiêu đề
 const headerActions = computed(() => {
   return isViewOnly.value
     ? [{ key: 'edit', label: 'Sửa', curClass: 'btn-success' }]
@@ -63,6 +69,7 @@ const headerActions = computed(() => {
         { key: 'save', label: 'Lưu', curClass: 'btn-success' },
       ]
 })
+// Khai báo cấu hình cho nút "..." trong tiêu đề
 const splitConfig = {
   label: ' ',
   curClass: 'btn-white',
@@ -79,15 +86,15 @@ function onBack() {
   router.back()
 }
 
-const payslipVal = computed(() => {
-  const v = detail.value?.salaryCompositionDisplayPayslip
-  if (v === 0 || v === 1 || v === 2) return v
-  return 1
-})
-const activeVal = computed(() => {
-  const v = detail.value?.salaryCompositionIsActive
-  return !!v
-})
+// const payslipVal = computed(() => {
+//   const v = detail.value?.salaryCompositionDisplayPayslip
+//   if (v === 0 || v === 1 || v === 2) return v
+//   return 1
+// })
+// const activeVal = computed(() => {
+//   const v = detail.value?.salaryCompositionIsActive
+//   return !!v
+// })
 
 const msFormRef = ref(null)
 const confirmDeleteVisible = ref(false)
@@ -98,7 +105,7 @@ function updateHeight() {
   if (!contentRef.value) return
   const rect = contentRef.value.getBoundingClientRect()
   const top = rect.top < 0 ? 0 : rect.top
-  // subtract the parent's bottom padding so the scroll area ends flush without extra space
+  // trừ đi phần padding dưới cùng của phần tử cha để vùng cuộn kết thúc phẳng mà không có khoảng trống thừa
   let padBottom = 0
   const parent = contentRef.value.parentElement
   if (parent && window.getComputedStyle) {
@@ -117,7 +124,7 @@ async function fetchDetail() {
     // Populate MsForm with fetched data
     nextTick(() => {
       msFormRef.value?.setValues?.(detail.value)
-      // If navigated with ?mode=edit or ?edit=true, enter edit mode automatically
+      // Nếu điều hướng ?mode=edit hoặc ?edit=true, sẽ tự động vào chế độ chỉnh sửa
       const q = route.query || {}
       const autoEdit = q.mode === 'edit' || q.edit === 'true' || q.edit === true
       if (autoEdit) {
@@ -145,7 +152,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('resize', updateHeight)
 })
-
+// Hàm xử lý các hành động từ header
 function onHeaderAction(btn) {
   if (!btn?.key) return
   if (btn.key === 'edit') {
@@ -154,13 +161,11 @@ function onHeaderAction(btn) {
     return
   }
   if (btn.key === 'cancel') {
-    // revert form to original detail data and exit edit mode
     nextTick(() => msFormRef.value?.setValues?.(detail.value))
     isViewOnly.value = true
     return
   }
   if (btn.key === 'save') {
-    // validate via MsForm then call PUT
     ;(async () => {
       try {
         const valid = await msFormRef.value?.validate?.()
@@ -172,7 +177,6 @@ function onHeaderAction(btn) {
             detail: { type: 'success', message: 'Cập nhật thành phần lương thành công' },
           }),
         )
-        // Navigate back to list after successful update
         router.push({ name: 'MainSalary' })
       } catch (e) {
         console.error('Cập nhật thất bại:', e)
@@ -187,12 +191,10 @@ function onHeaderAction(btn) {
 }
 
 function onSplitMain() {
-  // no-op for now
 }
 function onSplitSelect(item) {
   if (!item) return
   if (item.value === 'clone') {
-    // Navigate to add form indicating clone source; EditSalary will fetch and prefill
     router.push({ name: 'EditSalary', query: { cloneFrom: id.value } })
   }
   if (item.value === 'delete') {
@@ -207,7 +209,6 @@ async function confirmDelete() {
   if (!id.value) return
   try {
     await deleteSalaryCompositionById(id.value)
-    // Global success toast to persist across navigation
     window.dispatchEvent(
       new CustomEvent('ms-toast', { detail: { type: 'success', message: 'Xóa thành công' } }),
     )
@@ -231,7 +232,7 @@ async function confirmDelete() {
   flex-direction: column;
   height: 100%;
   flex: 1 1 auto;
-  min-height: 0; /* allow inner container to scroll */
+  min-height: 0;
 }
 /* Ensure the top header section never shrinks */
 .view-salary > *:first-child {
@@ -243,13 +244,12 @@ async function confirmDelete() {
   /* padding: 16px 20px; */
   border-radius: 4px;
   position: relative;
-  /* make the content area scroll vertically when overflowing */
-  min-height: 0; /* enable scrolling inside when height is set */
+  min-height: 0; 
   overflow-y: auto;
   overflow-x: hidden;
 }
 
-/* Responsive spacing to match MainSalary aesthetics */
+/* Responsive to match MainSalary */
 @media (max-width: 768px) {
   .view-salary {
     padding: 12px 16px;
@@ -258,7 +258,6 @@ async function confirmDelete() {
     padding: 12px 14px;
   }
 }
-/* Disable interactions for inputs only (keep container scrollable) when in view-only mode */
 .view-only :deep(.form-wrap .p-inputtext,
 			.form-wrap .p-inputtextarea,
 			.form-wrap .p-dropdown,
@@ -272,14 +271,12 @@ async function confirmDelete() {
 			.form-wrap .ms-radio,
 			.form-wrap .ms-radio__label,
 			.form-wrap .ms-radio__input,
-			/* other PrimeVue inputs if present */
 			.form-wrap .p-multiselect,
 			.form-wrap .p-calendar,
 			.form-wrap .p-inputnumber) {
   pointer-events: none;
 }
 
-/* Final safeguard in view-only mode: disable entire form area interactions (scrolling stays on parent) */
 .view-only :deep(.form-wrap) {
   pointer-events: none;
 }

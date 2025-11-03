@@ -16,5 +16,8 @@ namespace MISA.Salary.Fresher.Core.Interfaces.Repository
         Task<int> CountDependentsAsync(Guid id);
         Task<IEnumerable<PaSalaryCompositionValueSourceDto>> GetValueSourcesAsync();
         Task<IEnumerable<PaSalaryComposition>> FilterByStatusAsync(bool isActive);
+
+        // Thêm: kiểm tra trùng mã (không phân biệt hoa/thường), có thể loại trừ 1 Id khi update
+        Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null);
     }
 }

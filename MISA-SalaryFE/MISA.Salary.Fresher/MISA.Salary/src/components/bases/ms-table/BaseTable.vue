@@ -59,13 +59,13 @@
       </div>
     </div>
 
-    <!-- Sticky footer + external horizontal scrollbar + paginator -->
+    <!-- Sticky footer + external horizontal scrollbar + compact paginator controls -->
     <div class="base-table-footer">
       <div class="footer-left">
-        Tổng số bản ghi: <b>{{ totalRecords }}</b>
+        Tổng số bản ghi: <b style="font-weight: bold">{{ totalRecords }}</b>
       </div>
 
-      <!-- external horizontal scrollbar area + paginator -->
+      <!-- external horizontal scrollbar area + compact controls -->
       <div class="footer-right-area">
         <!-- external horizontal scrollbar (synchronized with table body) -->
         <div class="external-scroll-wrapper" ref="hScroll" @scroll="onHScroll">
@@ -73,18 +73,26 @@
           <div class="external-scroll-inner" ref="hScrollInner"></div>
         </div>
 
-        <!-- paginator placed to the right -->
-        <div class="footer-paginator" style="background-color: #F2F2F2;">
-          <Paginator
-            :rows="internalRows"
-            :totalRecords="totalRecords"
-            :rowsPerPageOptions="rowsPerPageOptions"
-            :template="paginatorTemplate"
-            :currentPageReportTemplate="currentPageReportTemplate"
-            :first="(currentPage - 1) * internalRows"
-            @page="onPageChange"
-            style="background-color: #F2F2F2;"
+        <!-- compact controls placed to the right -->
+        <div class="footer-controls">
+          <span class="rows-label">Số bản ghi/trang</span>
+          <Select
+            v-model="internalRows"
+            :options="rowsPerPageOptions"
+            class="rows-select"
+            :pt="{ root: { class: 'rows-select-root' } }"
           />
+
+          <span class="page-report" style="font-weight: bold"
+            >{{ displayStart }} - {{ displayEnd }} <span>bản ghi</span></span
+          >
+
+          <button class="nav-btn" :disabled="isFirstPage" @click="goPrev" aria-label="Trang trước">
+            <i class="icon icon-chevron-left"></i>
+          </button>
+          <button class="nav-btn" :disabled="isLastPage" @click="goNext" aria-label="Trang sau">
+            <i class="icon icon-chevron-right"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -95,7 +103,7 @@
 import { ref, watch, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-import Paginator from 'primevue/paginator'
+import Select from 'primevue/select'
 import { FilterMatchMode } from '@primevue/core/api'
 
 const props = defineProps({
@@ -154,6 +162,17 @@ watch(
   (v) => (internalRows.value = v),
 )
 
+// When rows-per-page changes via the compact control, clamp page and emit
+watch(
+  () => internalRows.value,
+  (v) => {
+    if (typeof v !== 'number' || v <= 0) return
+    const maxPage = Math.max(1, Math.ceil((totalRecords.value || 0) / v))
+    if (currentPage.value > maxPage) currentPage.value = maxPage
+    emit('page-change', { page: currentPage.value, rows: v })
+  },
+)
+
 // paging compute
 const totalRecords = computed(() => props.value?.length ?? 0)
 const startIndex = computed(() => (currentPage.value - 1) * internalRows.value)
@@ -173,6 +192,28 @@ function onPageChange(event) {
     if (currentPage.value > maxPage) currentPage.value = maxPage
   }
   emit('page-change', { page: currentPage.value, rows: internalRows.value })
+}
+
+// Compact controls helpers
+const maxPage = computed(() =>
+  Math.max(1, Math.ceil((totalRecords.value || 0) / (internalRows.value || 1))),
+)
+const isFirstPage = computed(() => currentPage.value <= 1)
+const isLastPage = computed(() => currentPage.value >= maxPage.value)
+const displayStart = computed(() => (totalRecords.value === 0 ? 0 : startIndex.value + 1))
+const displayEnd = computed(() => endIndex.value)
+
+function goPrev() {
+  if (currentPage.value > 1) {
+    currentPage.value -= 1
+    emit('page-change', { page: currentPage.value, rows: internalRows.value })
+  }
+}
+function goNext() {
+  if (currentPage.value < maxPage.value) {
+    currentPage.value += 1
+    emit('page-change', { page: currentPage.value, rows: internalRows.value })
+  }
 }
 
 // Refs for syncing scroll
@@ -349,12 +390,11 @@ onBeforeUnmount(() => {
   position: sticky;
   bottom: 0;
   z-index: 30;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
   border-top: 1px solid #e6e6e6;
-  padding: 0 12px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  height: auto;
 }
 
 /* Footer left text */
@@ -371,7 +411,7 @@ onBeforeUnmount(() => {
   gap: 12px;
   width: 100%;
   justify-content: flex-end;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
 }
 
 /* external scrollbar wrapper: visible scrollbar that controls horizontal scroll */
@@ -381,7 +421,7 @@ onBeforeUnmount(() => {
   overflow-y: hidden;
   flex: 1 1 auto;
   scrollbar-gutter: stable;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
 }
 
 /* inner element sets width to table content width */
@@ -391,9 +431,78 @@ onBeforeUnmount(() => {
 }
 
 /* paginator area */
-.footer-paginator {
+.footer-controls {
   flex: 0 0 auto;
-  background-color: #F2F2F2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.rows-label {
+  font-size: 14px;
+  color: #212121;
+  white-space: nowrap;
+}
+.rows-select {
+  width: 80px; /* exact width */
+}
+:deep(.rows-select-root),
+:deep(.p-select.rows-select),
+:deep(.p-dropdown.rows-select) {
+  height: 36px; /* exact height */
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center; /* center label and dropdown icon vertically */
+  width: 80px; /* exact width */
+  padding: 0; /* remove extra padding to fit content */
+}
+:deep(.p-select.rows-select .p-select-label),
+:deep(.p-dropdown.rows-select .p-dropdown-label) {
+  line-height: 36px; /* vertical centering with 36px height */
+  font-size: 16px; /* requested font size */
+  padding-left: 8px; /* tight left padding */
+  padding-right: 18px; /* reduced space before trigger to avoid truncation */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip; /* ensure "100" doesn't become ellipsis */
+}
+/* Reduce trigger width and spacing to free more room for the number */
+:deep(.p-select.rows-select [data-pc-section='trigger']),
+:deep(.p-dropdown.rows-select [data-pc-section='trigger']),
+:deep(.p-select.rows-select .p-select-trigger),
+:deep(.p-dropdown.rows-select .p-dropdown-trigger) {
+  width: 16px;
+  min-width: 16px;
+  margin-left: 2px;
+}
+/* Slightly smaller dropdown icon for compact fit */
+:deep(.p-select.rows-select .p-select-trigger-icon),
+:deep(.p-dropdown.rows-select .p-dropdown-trigger-icon) {
+  font-size: 12px;
+}
+.page-report {
+  font-size: 14px;
+  color: #212121;
+  white-space: nowrap;
+}
+.nav-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #6e737a;
+}
+.nav-btn:hover:not(:disabled) {
+  background: #eee;
+}
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* Visual tweaks */
@@ -418,11 +527,14 @@ onBeforeUnmount(() => {
   background-color: #eaf7ee !important;
 }
 
-/* Set row height to 32px by controlling cell padding and line-height */
+/* Target ~32px body row height: tighten padding and enforce row height */
+:deep(.p-datatable .p-datatable-tbody > tr) {
+  height: 32px; /* enforce target row height */
+}
 :deep(.p-datatable .p-datatable-tbody > tr > td) {
-  padding-top: 6px !important;
-  padding-bottom: 6px !important;
-  line-height: 20px; /* 6 + 20 + 6 = 32px total row height */
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  line-height: 20px;
   vertical-align: middle;
 }
 
@@ -475,14 +587,24 @@ onBeforeUnmount(() => {
   background: transparent;
 }
 
-:deep(.p-paginator) {
-  background-color: #F2F2F2 !important;
-  border: 0 !important;
-}
+/* removed built-in paginator styling */
 
 :deep(.p-checkbox-box) {
   width: 16px !important;
   height: 16px !important;
   border: 2px solid #848484 !important;
 }
+/* Show white tick when checked and keep green background */
+:deep(.p-checkbox .p-checkbox-box.p-highlight) {
+  background-color: #34b057 !important;
+  border-color: #34b057 !important;
+}
+/* PrimeVue renders check as an element (often svg) with currentColor; force white */
+:deep(.p-checkbox .p-checkbox-box .p-checkbox-icon),
+:deep(.p-checkbox .p-checkbox-box [data-pc-section='icon']) {
+  color: #ffffff !important;
+  width: 12px;
+  height: 12px;
+}
+
 </style>

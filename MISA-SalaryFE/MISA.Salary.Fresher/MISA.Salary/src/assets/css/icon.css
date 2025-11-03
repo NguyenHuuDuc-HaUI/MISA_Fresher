@@ -244,3 +244,9 @@
     width: 16px;
     height: 16px;
 }
+
+.icon-tick {
+    mask-position: -122px -65px;
+    width: 16px;
+    height: 11px;
+}

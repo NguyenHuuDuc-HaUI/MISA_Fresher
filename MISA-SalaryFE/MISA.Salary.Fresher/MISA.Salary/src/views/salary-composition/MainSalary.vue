@@ -12,65 +12,111 @@
         @split-click="onSplitMain"
         @split-select="onSplitSelect"
       />
-  <div class="main-content with-filter" ref="mainContentRef">
+      <div class="main-content with-filter" ref="mainContentRef">
         <div class="content-left" ref="contentLeftRef">
-          <ActionSalary @change-active="onActiveChange" @filter="toggleFilterPanel" />
+          <ActionSalary @change-active="onActiveChange" @filter="toggleFilterPanel" @search="onSearch" />
           <BaseTable
-          :value="filteredRows"
-          :columns="apiColumns"
-          v-model:selection="selectedRows"
-          v-model:filters="tableFilters"
-          dataKey="salaryCompositionId"
-          :paginator="true"
-          :rows="15"
-          :rowsPerPageOptions="[15, 25, 50, 100]"
-          currentPageReportTemplate="Hiển thị {first} đến {last} trên {totalRecords} bản ghi"
-          :selectable="true"
-          :emptyMessage="emptyMessage"
-          @row-click="handleRowClick"
-        >
-          <template #body-salaryCompositionId="{ data }">
-            {{ display(data.salaryCompositionId) }}
-          </template>
-          <template #body-salaryCompositionType="{ data }">
-            {{ typeLabels[data.salaryCompositionType] ?? data.salaryCompositionType ?? '' }}
-          </template>
-          <template #body-salaryCompositionNature="{ data }">
-            {{ natureLabels[data.salaryCompositionNature] ?? data.salaryCompositionNature ?? '' }}
-          </template>
-          <template #body-salaryCompositionValueType="{ data }">
-            {{ valueTypeLabels[data.salaryCompositionValueType] ?? data.salaryCompositionValueType ?? '' }}
-          </template>
-          <template #body-createdDate="{ data }">
-            {{ formatDate(data.createdDate) }}
-          </template>
-          <template #body-modifiedDate="{ data }">
-            {{ formatDate(data.modifiedDate) }}
-          </template>
-          <template #body-natureTaxType="{ data }">{{ natureTaxTypes[data.natureTaxType] ?? data.natureTaxType ?? '--' }}</template>
-          <template #body-natureIsDeductible="{ data }">{{ natureIsDeductibleLabels[data.natureIsDeductible] ?? data.natureIsDeductible ?? '--' }}</template>
-          <template #body-salaryCompositionStandard="{ data }">{{ display(data.salaryCompositionStandard) }}</template>
-          <template #body-salaryCompositionIsStandard="{ data }">{{ display(data.salaryCompositionIsStandard) }}</template>
-          <template #body-salaryCompositionValue="{ data }">{{ display(data.salaryCompositionValue) }}</template>
-          <template #body-valueFormula="{ data }">{{ display(data.valueFormula) }}</template>
-          <template #body-structureType="{ data }">{{ display(data.structureType) }}</template>
-          <template #body-structureLevel="{ data }">{{ display(data.structureLevel) }}</template>
-          <template #body-valueSourceId="{ data }">{{ display(data.valueSourceId) }}</template>
-          <template #body-salaryCompositionDescription="{ data }">{{ display(data.salaryCompositionDescription) }}</template>
-          <template #body-salaryCompositionDisplayPayslip="{ data }">{{ salaryCompositionDisplayPayslips[data.salaryCompositionDisplayPayslip] ?? data.salaryCompositionDisplayPayslip ?? '--' }}</template>
-          <template #body-salaryCompositionSource="{ data }">{{ salaryCompositionSources[data.salaryCompositionSource] ?? data.salaryCompositionSource ?? '--' }}</template>
-          <template #body-salaryCompositionIsActive="{ data }">{{ salaryCompositionIsActives[data.salaryCompositionIsActive] ?? data.salaryCompositionIsActive ?? '--' }}</template>
+            :value="filteredRows"
+            :columns="apiColumns"
+            v-model:selection="selectedRows"
+            v-model:filters="tableFilters"
+            dataKey="salaryCompositionId"
+            :paginator="true"
+            :rows="15"
+            :rowsPerPageOptions="[15, 25, 50, 100]"
+            currentPageReportTemplate="Hiển thị {first} đến {last} trên {totalRecords} bản ghi"
+            :selectable="true"
+            :emptyMessage="emptyMessage"
+            @row-click="handleRowClick"
+          >
+            <template #body-salaryCompositionId="{ data }">
+              {{ display(data.salaryCompositionId) }}
+            </template>
+            <template #body-salaryCompositionType="{ data }">
+              {{ typeLabels[data.salaryCompositionType] ?? data.salaryCompositionType ?? '' }}
+            </template>
+            <template #body-salaryCompositionNature="{ data }">
+              {{ natureLabels[data.salaryCompositionNature] ?? data.salaryCompositionNature ?? '' }}
+            </template>
+            <template #body-salaryCompositionValueType="{ data }">
+              {{
+                valueTypeLabels[data.salaryCompositionValueType] ??
+                data.salaryCompositionValueType ??
+                ''
+              }}
+            </template>
+            <template #body-createdDate="{ data }">
+              {{ formatDate(data.createdDate) }}
+            </template>
+            <template #body-modifiedDate="{ data }">
+              {{ formatDate(data.modifiedDate) }}
+            </template>
+            <template #body-natureTaxType="{ data }">{{
+              natureTaxTypes[data.natureTaxType] ?? data.natureTaxType ?? '--'
+            }}</template>
+            <template #body-natureIsDeductible="{ data }">{{
+              natureIsDeductibleLabels[data.natureIsDeductible] ?? data.natureIsDeductible ?? '--'
+            }}</template>
+            <template #body-salaryCompositionStandard="{ data }">{{
+              display(data.salaryCompositionStandard)
+            }}</template>
+            <template #body-salaryCompositionIsStandard="{ data }">{{
+              display(data.salaryCompositionIsStandard)
+            }}</template>
+            <template #body-salaryCompositionValue="{ data }">{{
+              display(data.salaryCompositionValue)
+            }}</template>
+            <template #body-valueFormula="{ data }">{{ display(data.valueFormula) }}</template>
+            <template #body-structureType="{ data }">{{ display(data.structureType) }}</template>
+            <template #body-structureLevel="{ data }">{{ display(data.structureLevel) }}</template>
+            <template #body-valueSourceId="{ data }">{{ display(data.valueSourceId) }}</template>
+            <template #body-salaryCompositionDescription="{ data }">{{
+              display(data.salaryCompositionDescription)
+            }}</template>
+            <template #body-salaryCompositionDisplayPayslip="{ data }">{{
+              salaryCompositionDisplayPayslips[data.salaryCompositionDisplayPayslip] ??
+              data.salaryCompositionDisplayPayslip ??
+              '--'
+            }}</template>
+            <template #body-salaryCompositionSource="{ data }">{{
+              salaryCompositionSources[data.salaryCompositionSource] ??
+              data.salaryCompositionSource ??
+              '--'
+            }}</template>
+            <template #body-salaryCompositionIsActive="{ data }">{{
+              salaryCompositionIsActives[data.salaryCompositionIsActive] ??
+              data.salaryCompositionIsActive ??
+              '--'
+            }}</template>
 
-          <template #actions="{ data }">
-            <span
-              :class="['icon', data.salaryCompositionIsActive ? 'icon-closefollow stt-warning' : 'icon-follow stt-success', 'row-action-btn']"
-              :title="data.salaryCompositionIsActive ? 'Ngừng theo dõi' : 'Đang theo dõi'"
-              @click.stop="onToggleFollow(data)"
-            ></span>
-            <span class="icon icon-clone row-action-btn" title="Nhân bản" @click.stop="onClone(data)"></span>
-            <span class="icon icon-pencil row-action-btn" title="Sửa" @click.stop="onEdit(data)"></span>
-            <span class="icon icon-delete stt-danger row-action-btn" title="Xóa" @click.stop="onDelete(data)"></span>
-          </template>
+            <template #actions="{ data }">
+              <span
+                :class="[
+                  'icon',
+                  data.salaryCompositionIsActive
+                    ? 'icon-closefollow stt-warning'
+                    : 'icon-follow stt-success',
+                  'row-action-btn',
+                ]"
+                :title="data.salaryCompositionIsActive ? 'Ngừng theo dõi' : 'Đang theo dõi'"
+                @click.stop="onToggleFollow(data)"
+              ></span>
+              <span
+                class="icon icon-clone row-action-btn"
+                title="Nhân bản"
+                @click.stop="onClone(data)"
+              ></span>
+              <span
+                class="icon icon-pencil row-action-btn"
+                title="Sửa"
+                @click.stop="onEdit(data)"
+              ></span>
+              <span
+                class="icon icon-delete stt-danger row-action-btn"
+                title="Xóa"
+                @click.stop="onDelete(data)"
+              ></span>
+            </template>
           </BaseTable>
         </div>
         <FilterPanel
@@ -83,7 +129,6 @@
           @apply="onFilterApply"
           class="content-right"
         />
-        
       </div>
     </template>
 
@@ -98,17 +143,12 @@
       />
     </template>
 
-    <!-- Delete confirmation modal -->
-    <MsModal
-      :show="confirmDeleteVisible"
-      title="Thông báo"
-      width="520px"
-      @close="cancelDelete"
-    >
+    <!-- Modal xác nhận xóa -->
+    <MsModal :show="confirmDeleteVisible" title="Thông báo" width="520px" @close="cancelDelete">
       <template #body>
         <span>
           Bạn có chắc chắn muốn xóa thành phần lương
-          <strong>{{ rowPendingDelete?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold;">{{ rowPendingDelete?.salaryCompositionName }}</strong>
           không?
         </span>
       </template>
@@ -118,34 +158,29 @@
       </template>
     </MsModal>
 
-    <!-- Toggle follow/unfollow confirmation modal -->
-    <MsModal
-      :show="confirmToggleVisible"
-      title="Thông báo"
-      width="520px"
-      @close="cancelToggle"
-    >
+    <!-- Chuyển đổi chế độ xác nhận theo dõi/bỏ theo dõi -->
+    <MsModal :show="confirmToggleVisible" title="Thông báo" width="520px" @close="cancelToggle">
       <template #body>
         <span>
           Bạn có chắc chắn muốn chuyển trạng thái thành phần lương
           <strong>{{ rowPendingToggle?.salaryCompositionName }}</strong>
           sang
-          <strong>{{ !rowPendingToggle?.salaryCompositionIsActive ? 'đang theo dõi' : 'ngừng theo dõi' }}</strong>
+          <strong>{{
+            !rowPendingToggle?.salaryCompositionIsActive ? 'đang theo dõi' : 'ngừng theo dõi'
+          }}</strong>
           không?
         </span>
       </template>
       <template #footer>
         <MsButton class="btn-white" @click="cancelToggle">Hủy bỏ</MsButton>
-        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmToggle">Đồng ý</MsButton>
+        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmToggle"
+          >Đồng ý</MsButton
+        >
       </template>
     </MsModal>
 
-    <!-- System catalog selection modal -->
-    <MsModal
-      :show="systemModalVisible"
-      width="1140px"
-      @close="closeSystemModal"
-    >
+    <!-- Modal chọn danh mục hệ thống -->
+    <MsModal :show="systemModalVisible" width="1140px" @close="closeSystemModal">
       <template #header>
         <h2 class="modal-title small">Thêm từ danh mục của hệ thống</h2>
       </template>
@@ -155,6 +190,7 @@
           :showFilterButtons="false"
           :inlineActiveSelect="true"
           :activesOptions="systemActives"
+          :showActiveTick="false"
         />
         <BaseTable
           :value="systemRows"
@@ -164,7 +200,7 @@
           dataKey="salarySystemId"
           :paginator="true"
           :rows="15"
-          :rowsPerPageOptions="[25, 50, 100]"
+          :rowsPerPageOptions="[15, 25, 50, 100]"
           :selectable="true"
           :emptyMessage="systemEmptyMessage"
           currentPageReportTemplate=""
@@ -183,7 +219,9 @@
       </template>
       <template #footer>
         <MsButton class="btn-white" @click="closeSystemModal">Hủy bỏ</MsButton>
-        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmSystemSelect">Đồng ý</MsButton>
+        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmSystemSelect"
+          >Đồng ý</MsButton
+        >
       </template>
     </MsModal>
   </div>
@@ -192,33 +230,52 @@
 import { reactive, ref, computed, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import HeaderMain from './HeaderMain.vue'
-// import ActionSalary from './ActionSalary.vue'
 import MsButton from '@/components/bases/ms-button/MsButton.vue'
-import ActionSalary from './ActionSalary.vue'
 import EditSalary from './EditSalary.vue'
 import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
 import MsModal from '@/components/bases/ms-modal/MsModal.vue'
-import { getAllSalaryCompositions, deleteSalaryCompositionById, updateSalaryCompositionActive } from '@/assets/js/services/salaryCompositionService.js'
+import ActionSalary from './ActionSalary.vue'
+import {
+  getAllSalaryCompositions,
+  deleteSalaryCompositionById,
+  updateSalaryCompositionActive,
+} from '@/assets/js/services/salaryCompositionService.js'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
 import FilterPanel from './FilterPanel.vue'
+import { formatDate } from '@/assets/js/common.js'
 
-
-// Columns to map API fields onto BaseTable (show all columns; null displays empty)
+// Các cột bảng ánh xạ API vào BaseTable
 const apiColumns = [
   { field: 'salaryCompositionCode', header: 'Mã thành phần', sortable: true, minWidth: '16rem' },
   { field: 'salaryCompositionName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
   { field: 'salaryCompositionType', header: 'Loại thành phần', sortable: true, minWidth: '16rem' },
   { field: 'salaryCompositionNature', header: 'Tính chất', sortable: true, minWidth: '16rem' },
   { field: 'natureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '16rem' },
-  { field: 'natureIsDeductible', header: 'Giảm trừ khi tính thuế', sortable: true, minWidth: '16rem' },
+  {
+    field: 'natureIsDeductible',
+    header: 'Giảm trừ khi tính thuế',
+    sortable: true,
+    minWidth: '16rem',
+  },
   { field: 'salaryCompositionStandard', header: 'Định mức', sortable: true, minWidth: '16rem' },
-  { field: 'salaryCompositionValueType', header: 'Kiểu giá trị', sortable: true, minWidth: '10rem' },
+  {
+    field: 'salaryCompositionValueType',
+    header: 'Kiểu giá trị',
+    sortable: true,
+    minWidth: '10rem',
+  },
   { field: 'salaryCompositionValue', header: 'Giá trị', sortable: true, minWidth: '10rem' },
   { field: 'salaryCompositionDescription', header: 'Mô tả', sortable: false, minWidth: '20rem' },
-  { field: 'salaryCompositionDisplayPayslip', header: 'Hiển thị phiếu lương', sortable: true, minWidth: '16rem' },
+  {
+    field: 'salaryCompositionDisplayPayslip',
+    header: 'Hiển thị phiếu lương',
+    sortable: true,
+    minWidth: '16rem',
+  },
   { field: 'salaryCompositionSource', header: 'Nguồn tạo', sortable: true, minWidth: '16rem' },
   { field: 'salaryCompositionIsActive', header: 'Trạng thái', sortable: true, minWidth: '12rem' },
 ]
+// Trạng thái bảng và dữ liệu
 const apiRows = ref([])
 const selectedRows = ref([])
 const tableFilters = ref()
@@ -239,19 +296,26 @@ const systemLoading = ref(false)
 const systemLoadError = ref('')
 // Active status filter: 'ALL' | 'ACTIVE' | 'INACTIVE'
 const activeFilter = ref('ALL')
+const searchText = ref('')
 const filteredRows = computed(() => {
   const rows = apiRows.value || []
   const mode = activeFilter.value
+  let list = rows
   if (mode === 'ACTIVE') {
-    return rows.filter((r) => Boolean(r?.salaryCompositionIsActive) === true)
+    list = rows.filter((r) => Boolean(r?.salaryCompositionIsActive) === true)
+  } else if (mode === 'INACTIVE') {
+    list = rows.filter((r) => Boolean(r?.salaryCompositionIsActive) === false)
   }
-  if (mode === 'INACTIVE') {
-    return rows.filter((r) => Boolean(r?.salaryCompositionIsActive) === false)
-  }
-  return rows
+  const q = (searchText.value || '').trim().toLowerCase()
+  if (!q) return list
+  return list.filter((r) => {
+    const code = (r?.salaryCompositionCode ?? '').toString().toLowerCase()
+    const name = (r?.salaryCompositionName ?? '').toString().toLowerCase()
+    return code.includes(q) || name.includes(q)
+  })
 })
 
-// dictionaries for display mapping (assumptions; fallback to raw value)
+// Ánh xạ hiển thị
 const typeLabels = {
   0: 'Thông tin nhân viên',
   1: 'Chấm công',
@@ -297,19 +361,20 @@ const salaryCompositionIsActives = {
   true: 'Đang theo dõi',
   false: 'Ngừng theo dõi',
 }
-function formatDate(val) {
-  if (!val) return ''
-  const d = new Date(val)
-  if (isNaN(d.getTime())) return ''
-  try {
-    return d.toLocaleDateString('vi-VN')
-  } catch {
-    const dd = String(d.getDate()).padStart(2, '0')
-    const mm = String(d.getMonth() + 1).padStart(2, '0')
-    const yyyy = d.getFullYear()
-    return `${dd}/${mm}/${yyyy}`
-  }
-}
+// Hàm định dạng ngày tháng
+// function formatDate(val) {
+//   if (!val) return ''
+//   const d = new Date(val)
+//   if (isNaN(d.getTime())) return ''
+//   try {
+//     return d.toLocaleDateString('vi-VN')
+//   } catch {
+//     const dd = String(d.getDate()).padStart(2, '0')
+//     const mm = String(d.getMonth() + 1).padStart(2, '0')
+//     const yyyy = d.getFullYear()
+//     return `${dd}/${mm}/${yyyy}`
+//   }
+// }
 
 function display(val) {
   return val === null || val === undefined ? '' : val
@@ -321,7 +386,7 @@ const emptyMessage = computed(() => {
   return 'Không có bản ghi'
 })
 
-// Filter panel state and bindings
+// Trạng thái và ràng buộc bộ lọc
 const filterPanelVisible = ref(false)
 const selectedFilterFields = ref([])
 const contentLeftRef = ref(null)
@@ -342,26 +407,30 @@ const filterFieldsOrder = [
   'salaryCompositionSource',
   'salaryCompositionDisplayPayslip',
 ]
+// Các cột có thể lọc
 const filterableColumns = computed(() =>
-  filterFieldsOrder
-    .map((f) => apiColumns.find((c) => c.field === f))
-    .filter(Boolean)
+  filterFieldsOrder.map((f) => apiColumns.find((c) => c.field === f)).filter(Boolean),
 )
+// Hàm mở/đóng panel bộ lọc
 function toggleFilterPanel() {
   filterPanelVisible.value = !filterPanelVisible.value
 }
+// Hàm xóa bộ lọc
 function onFilterClear() {
   selectedFilterFields.value = []
 }
+// Hàm áp dụng bộ lọc
 function onFilterApply(fields) {
-  // TODO: integrate into table filtering logic
+  // Tích hợp vào logic bảng
   filterPanelVisible.value = false
 }
+
+//Hàm tải danh mục hệ thống
 onMounted(async () => {
   try {
     loading.value = true
     const res = await getAllSalaryCompositions()
-    const arr = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : [])
+    const arr = Array.isArray(res.data) ? res.data : res.data ? [res.data] : []
     apiRows.value = arr
   } catch (e) {
     console.error('Lỗi tải danh sách thành phần lương:', e)
@@ -373,19 +442,19 @@ onMounted(async () => {
       measureLeftHeight()
     })
   }
-  // Observe size changes of left content to keep filter height in sync
   if (window && 'ResizeObserver' in window) {
     ro = new ResizeObserver(() => measureLeftHeight())
     if (contentLeftRef.value) ro.observe(contentLeftRef.value)
   } else {
-    // fallback: update on window resize
     window.addEventListener('resize', measureLeftHeight)
   }
 })
 
 onBeforeUnmount(() => {
   if (ro) {
-    try { ro.disconnect() } catch {}
+    try {
+      ro.disconnect()
+    } catch {}
   } else {
     window.removeEventListener('resize', measureLeftHeight)
   }
@@ -448,12 +517,15 @@ function onSplitSelect(item) {
 function onActiveChange(code) {
   activeFilter.value = code || 'ALL'
 }
+function onSearch(text) {
+  searchText.value = (text || '').toString()
+}
 
 async function reloadList() {
   try {
     loading.value = true
     const res = await getAllSalaryCompositions()
-    const arr = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : [])
+    const arr = Array.isArray(res.data) ? res.data : res.data ? [res.data] : []
     apiRows.value = arr
   } catch (e) {
     loadError.value = e?.message || 'Không xác định'
@@ -473,15 +545,17 @@ async function handleSaved() {
 }
 
 async function handleSavedAdd() {
-  // reload listing but keep editor open for next add
   await reloadList()
 }
 
 // row action handlers
 function onEdit(row) {
   if (!row || !row.salaryCompositionId) return
-  // Navigate to detail in edit mode (same UX as pressing 'Sửa' on ViewSalary)
-  router.push({ name: 'ViewSalary', params: { id: row.salaryCompositionId }, query: { mode: 'edit' } })
+  router.push({
+    name: 'ViewSalary',
+    params: { id: row.salaryCompositionId },
+    query: { mode: 'edit' },
+  })
 }
 function onDelete(row) {
   rowPendingDelete.value = row
@@ -489,7 +563,7 @@ function onDelete(row) {
 }
 function onClone(row) {
   if (!row) return
-  // Prefill all fields from the selected row but clear name/code for a new record
+  // Điền trước tất cả các trường từ hàng đã chọn nhưng xóa tên/mã cho bản ghi mới
   editorInitialValues.value = {
     ...row,
     salaryCompositionName: '',
@@ -550,12 +624,16 @@ async function confirmToggle() {
     await updateSalaryCompositionActive(id, nextActive)
     await reloadList()
     window.dispatchEvent(
-      new CustomEvent('ms-toast', { detail: { type: 'success', message: 'Cập nhật trạng thái thành công' } }),
+      new CustomEvent('ms-toast', {
+        detail: { type: 'success', message: 'Cập nhật trạng thái thành công' },
+      }),
     )
   } catch (e) {
     console.error('Cập nhật trạng thái thất bại:', e)
     window.dispatchEvent(
-      new CustomEvent('ms-toast', { detail: { type: 'error', message: 'Cập nhật trạng thái thất bại' } }),
+      new CustomEvent('ms-toast', {
+        detail: { type: 'error', message: 'Cập nhật trạng thái thất bại' },
+      }),
     )
   } finally {
     confirmToggleVisible.value = false
@@ -587,15 +665,25 @@ async function loadSystemRows() {
 const systemColumns = [
   { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
   { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
-  { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '8rem' },
-  { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '8rem' },
+  { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '12rem' },
+  { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '12rem' },
   { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '10rem' },
-  { field: 'systemNatureIsDeductible', header: 'Giảm trừ khi tính thuế', sortable: true, minWidth: '10rem' },
+  {
+    field: 'systemNatureIsDeductible',
+    header: 'Giảm trừ khi tính thuế',
+    sortable: true,
+    minWidth: '16rem',
+  },
   { field: 'salarySystemStandard', header: 'Định mức', sortable: true, minWidth: '16rem' },
-  { field: 'salarySystemValueType', header: 'Kiểu giá trị', sortable: true, minWidth: '10rem' },
-  { field: 'salarySystemValue', header: 'Giá trị', sortable: true, minWidth: '10rem' },
+  { field: 'salarySystemValueType', header: 'Kiểu giá trị', sortable: true, minWidth: '12rem' },
+  { field: 'salarySystemValue', header: 'Giá trị', sortable: true, minWidth: '12rem' },
   { field: 'salarySystemDescription', header: 'Mô tả', sortable: false, minWidth: '20rem' },
-  { field: 'salarySystemDisplayPayslip', header: 'Hiển thị phiếu lương', sortable: true, minWidth: '12rem' },
+  {
+    field: 'salarySystemDisplayPayslip',
+    header: 'Hiển thị phiếu lương',
+    sortable: true,
+    minWidth: '12rem',
+  },
 ]
 
 const systemEmptyMessage = computed(() => {
@@ -604,7 +692,6 @@ const systemEmptyMessage = computed(() => {
   return 'Không có bản ghi'
 })
 
-// Options for ActionSalary in system modal (aligned with SystemSalary.vue)
 const systemActives = [
   { name: 'Tất cả thành phần', code: 'all' },
   { name: 'Thông tin nhân viên', code: 'employeeinfo' },
@@ -634,39 +721,36 @@ function confirmSystemSelect() {
 
 .main-content {
   flex: 1;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
 }
 
-/* Layout for inline filter panel */
 .with-filter {
   display: flex;
   gap: 16px;
   align-items: stretch;
-  overflow: hidden; /* keep children within main-content height */
-  min-height: 0;    /* allow flex children to shrink vertically */
+  overflow: hidden; 
+  min-height: 0; 
 }
 .content-left {
   flex: 1 1 auto;
-  min-width: 0; /* allow table to shrink within flex container */
+  min-width: 0; 
 }
 .content-right {
   flex: 0 0 320px;
-  display: flex;     /* let FilterPanel stretch to full column height */
+  display: flex; 
 }
 
-/* row action icons */
 .row-action-btn {
   cursor: pointer;
   margin: 4px;
 }
 
-/* Make rows clearly clickable when opening ViewSalary on row hover/click */
-:deep(.p-datatable .p-datatable-tbody > tr) {
+:deep(.dx-datagrid-rowsview .dx-data-row) {
   cursor: pointer;
 }
 
-/* System modal specific tweaks */
 :deep(.modal .modal-title.small) {
   font-size: 20px;
+  font-weight: bold;
 }
 </style>
