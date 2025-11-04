@@ -78,13 +78,17 @@ defineExpose({ show, hide })
 /* Phần nội dung bên phải */
 .ms-toast__body {
   flex: 1; 
-  background-color: #9CD5B3; 
+  background-color: #CCE4FF; /* default (info/other) */
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 100%;
   padding: 0 8px 0 12px;
 }
+/* Variant-specific body background colors */
+.ms-toast.is-success .ms-toast__body { background-color: #9CD5B3; }
+.ms-toast.is-error .ms-toast__body { background-color: #FACCCC; }
+.ms-toast.is-warning .ms-toast__body { background-color: #FFEACC; }
 
 /* Text message */
 .ms-toast__content {
@@ -119,7 +123,7 @@ defineExpose({ show, hide })
 .is-error {
   background: #feecec;
   border-color: #ef4444;
-  color: #7f1d1d;
+  color: #ffffff;
 }
 .ms-toast__icon.is-error {
   background: #ef4444;
@@ -128,7 +132,7 @@ defineExpose({ show, hide })
 .is-warning {
   background: #fef9e6;
   border-color: #eab308;
-  color: #713f12;
+  color: #ffffff;
 }
 .ms-toast__icon.is-warning {
   background: #eab308;
@@ -137,7 +141,7 @@ defineExpose({ show, hide })
 .is-info {
   background: #e7f5ff;
   border-color: #0ea5e9;
-  color: #0c4a6e;
+  color: #ffffff;
 }
 .ms-toast__icon.is-info {
   background: #0ea5e9;

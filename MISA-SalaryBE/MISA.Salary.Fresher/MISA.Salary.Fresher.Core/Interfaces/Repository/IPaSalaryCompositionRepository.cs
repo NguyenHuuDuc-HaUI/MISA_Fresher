@@ -2,6 +2,7 @@
 using MISA.Salary.Fresher.Core.Entities;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace MISA.Salary.Fresher.Core.Interfaces.Repository
@@ -16,8 +17,16 @@ namespace MISA.Salary.Fresher.Core.Interfaces.Repository
         Task<int> CountDependentsAsync(Guid id);
         Task<IEnumerable<PaSalaryCompositionValueSourceDto>> GetValueSourcesAsync();
         Task<IEnumerable<PaSalaryComposition>> FilterByStatusAsync(bool isActive);
-
-        // Thêm: kiểm tra trùng mã (không phân biệt hoa/thường), có thể loại trừ 1 Id khi update
         Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null);
+
+        /// <summary>
+        /// Thêm: các hàm hỗ trợ transaction
+        /// UpdateBy: NHDUC (04/11/2025)
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="transaction"></param>
+        /// <returns></returns>
+        Task<PaSalaryComposition?> GetByIdAsync(Guid id, IDbTransaction? transaction = null);
+        Task<int> InsertAsync(PaSalaryComposition entity, IDbTransaction? transaction = null);
     }
 }

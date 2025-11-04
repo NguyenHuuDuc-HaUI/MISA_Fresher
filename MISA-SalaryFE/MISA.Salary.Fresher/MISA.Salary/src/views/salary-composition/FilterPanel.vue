@@ -18,19 +18,13 @@
       </div>
 
       <div class="checkbox-list">
-        <label
+        <div
           v-for="col in filteredColumns"
           :key="col.field"
           class="checkbox-item"
         >
-          <input
-            class="checkbox"
-            type="checkbox"
-            :value="col.field"
-            v-model="localSelected"
-          />
-          <span class="label">{{ col.header }}</span>
-        </label>
+          <MsCheckbox v-model="localSelected" :value="col.field">{{ col.header }}</MsCheckbox>
+        </div>
       </div>
     </div>
 
@@ -44,6 +38,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import MsButton from '@/components/bases/ms-button/MsButton.vue'
+import MsCheckbox from '@/components/bases/ms-checkbox/MsCheckbox.vue'
 
 const props = defineProps({
   columns: { type: Array, default: () => [] }, // [{ field, header }]

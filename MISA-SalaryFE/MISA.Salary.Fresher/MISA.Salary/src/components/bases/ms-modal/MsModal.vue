@@ -74,7 +74,7 @@ const emits = defineEmits(['close'])
 
 .modal-header {
   padding: 16px;
-  border-bottom: 1px solid #eee;
+  border-bottom: none;
   display: flex;
   justify-content: space-between;
   align-items: center;

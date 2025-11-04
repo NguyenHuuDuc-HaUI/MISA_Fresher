@@ -67,6 +67,7 @@ import ActionSalary from './ActionSalary.vue'
 import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
 import { formatDate } from '@/assets/js/common.js'
+import { createSalaryCompositionFromSystem } from '@/assets/js/services/salaryCompositionService.js'
 
 const headerActions = []
 
@@ -171,11 +172,11 @@ const systemActives = [
   { name: 'Khác', code: 'other' },
 ]
 const columns = [
-  { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
-  { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
+  { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '20rem' },
+  { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '20rem' },
   { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '12rem' },
   { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '12rem' },
-  { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '10rem' },
+  { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '16rem' },
   {
     field: 'systemNatureIsDeductible',
     header: 'Giảm trừ khi tính thuế',
@@ -194,8 +195,21 @@ const columns = [
   },
 ]
 
-function onAddFromSystem(row) {
-  console.log('Add from system:', row)
+async function onAddFromSystem(row) {
+  if (!row || !row.salarySystemId) return
+  try {
+    await createSalaryCompositionFromSystem(row.salarySystemId)
+    // Optional: toast success
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'success', message: 'Thêm thành công từ danh mục hệ thống' } }),
+    )
+  } catch (e) {
+    console.error('Thêm từ danh mục hệ thống thất bại:', e)
+    const msg = e?.response?.data?.devMsg || e?.message || 'Thêm thất bại'
+    window.dispatchEvent(
+      new CustomEvent('ms-toast', { detail: { type: 'error', message: msg } }),
+    )
+  }
 }
 
 onMounted(async () => {

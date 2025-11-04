@@ -4,7 +4,6 @@
       <div class="table-scroll-wrapper" ref="tableWrapper">
         <DataTable
           ref="dt"
-          v-model:selection="internalSelection"
           :value="pagedValue"
           :dataKey="dataKey"
           :filters="internalFilters"
@@ -17,13 +16,26 @@
           :emptyMessage="emptyMessage"
           @row-click="onRowClick"
         >
-          <!-- selection checkbox column -->
-          <Column
-            v-if="selectable"
-            selectionMode="multiple"
-            style="width: 3rem"
-            :exportable="false"
-          />
+          <!-- selection checkbox column using MsCheckbox -->
+          <Column v-if="selectable" :exportable="false" style="width: 3rem">
+            <template #header>
+              <span @click.stop>
+                <MsCheckbox
+                  :modelValue="allSelectedOnPage"
+                  :indeterminate="someSelectedOnPage"
+                  @change="onToggleAll"
+                />
+              </span>
+            </template>
+            <template #body="{ data }">
+              <span @click.stop>
+                <MsCheckbox
+                  :modelValue="isSelected(data)"
+                  @change="(val) => onToggleRow(data, val === true)"
+                />
+              </span>
+            </template>
+          </Column>
 
           <!-- dynamic columns -->
           <Column
@@ -105,6 +117,7 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import Select from 'primevue/select'
 import { FilterMatchMode } from '@primevue/core/api'
+import MsCheckbox from '@/components/bases/ms-checkbox/MsCheckbox.vue'
 
 const props = defineProps({
   value: { type: Array, default: () => [] },
@@ -131,9 +144,18 @@ const props = defineProps({
   actionsSticky: { type: Boolean, default: true },
   // If provided, overrides automatic viewport-based height (e.g., use inside modals)
   explicitHeight: { type: String, default: null },
+  // Optional guard callback to allow/deny selecting a row. Signature: (row) => boolean
+  selectionGuard: { type: Function, default: null },
 })
 
-const emit = defineEmits(['update:selection', 'update:filters', 'page-change', 'row-click'])
+const emit = defineEmits([
+  'update:selection',
+  'update:filters',
+  'page-change',
+  'row-click',
+  // Emitted when a selection action is prevented by selectionGuard
+  'selection-blocked',
+])
 
 // selection handling
 const internalSelection = ref(props.selection)
@@ -183,6 +205,82 @@ const pagedValue = computed(() => {
   if (!props.paginator) return props.value
   return (props.value || []).slice(startIndex.value, endIndex.value)
 })
+
+// Selection helpers for custom MsCheckbox column
+const keyOf = (row) => (row && props.dataKey ? row[props.dataKey] : row)
+const selectionKeySet = computed(() => {
+  const arr = Array.isArray(internalSelection.value) ? internalSelection.value : []
+  return new Set(arr.map((r) => keyOf(r)))
+})
+function isSelected(row) {
+  const key = keyOf(row)
+  return selectionKeySet.value.has(key)
+}
+const allSelectedOnPage = computed(() => {
+  const list = pagedValue.value || []
+  if (list.length === 0) return false
+  return list.every((r) => isSelected(r))
+})
+const someSelectedOnPage = computed(() => {
+  const list = pagedValue.value || []
+  const any = list.some((r) => isSelected(r))
+  return any && !allSelectedOnPage.value
+})
+function onToggleRow(row, checked) {
+  // If trying to select and guard denies, block and notify
+  if (checked && typeof props.selectionGuard === 'function') {
+    try {
+      const ok = props.selectionGuard(row)
+      if (!ok) {
+        emit('selection-blocked', { row })
+        return
+      }
+    } catch (e) {
+      // if guard throws, treat as blocked just in case
+      emit('selection-blocked', { row, error: e })
+      return
+    }
+  }
+  const current = Array.isArray(internalSelection.value) ? [...internalSelection.value] : []
+  const key = keyOf(row)
+  const idx = current.findIndex((r) => keyOf(r) === key)
+  if (checked && idx === -1) current.push(row)
+  if (!checked && idx !== -1) current.splice(idx, 1)
+  internalSelection.value = current
+}
+function onToggleAll(checked) {
+  const page = pagedValue.value || []
+  if (!checked) {
+    // deselect all rows on current page
+    const toRemove = new Set(page.map((r) => keyOf(r)))
+    const current = Array.isArray(internalSelection.value) ? [...internalSelection.value] : []
+    internalSelection.value = current.filter((r) => !toRemove.has(keyOf(r)))
+  } else {
+    // select all rows on current page (respect selectionGuard)
+    const current = Array.isArray(internalSelection.value) ? [...internalSelection.value] : []
+    const present = new Set(current.map((r) => keyOf(r)))
+    let blocked = false
+    page.forEach((r) => {
+      const k = keyOf(r)
+      if (present.has(k)) return
+      if (typeof props.selectionGuard === 'function') {
+        let ok = true
+        try {
+          ok = props.selectionGuard(r)
+        } catch (e) {
+          ok = false
+        }
+        if (!ok) {
+          blocked = true
+          return
+        }
+      }
+      current.push(r)
+    })
+    internalSelection.value = current
+    if (blocked) emit('selection-blocked', { scope: 'page' })
+  }
+}
 
 function onPageChange(event) {
   if (typeof event.page === 'number') currentPage.value = event.page + 1
@@ -606,5 +704,7 @@ onBeforeUnmount(() => {
   width: 12px;
   height: 12px;
 }
-
+:deep(.p-datatable-sort-icon){
+  display: none !important;
+}
 </style>

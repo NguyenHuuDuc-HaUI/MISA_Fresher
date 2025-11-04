@@ -1,5 +1,35 @@
 <template>
-  <div class="main-action d-flex justify-content-between align-items-center">
+  <!-- Selection actions bar -->
+  <div
+    v-if="enableSelectionActions && Number(selectedCount) > 0"
+    class="selection-action d-flex align-items-center"
+  >
+    <div class="left d-flex align-items-center">
+      <span class="selected-text"
+        >Đã chọn <strong style="font-weight: bold;">{{ selectedCount }}</strong></span
+      >
+      <button class="link-clear" type="button" @click="$emit('clear-selection')">
+        Bỏ chọn
+      </button>
+    </div>
+    <div class="actions-group d-flex align-items-center">
+      <MsButton class="btn-plain-warning" @click="$emit('bulk-deactivate')">
+        <i class="icon icon-closefollow"></i>
+        <span>Ngừng theo dõi</span>
+      </MsButton>
+      <MsButton class="btn-plain-success" @click="$emit('bulk-activate')">
+        <i class="icon icon-follow"></i>
+        <span>Đang theo dõi</span>
+      </MsButton>
+      <MsButton class="btn-plain-danger" @click="$emit('bulk-delete')">
+        <i class="icon icon-delete"></i>
+        <span>Xóa</span>
+      </MsButton>
+    </div>
+  </div>
+
+  <!-- Default actions bar -->
+  <div v-else class="main-action d-flex justify-content-between align-items-center">
     <div class="left-action d-flex align-items-center">
       <div class="searchSalary d-flex align-items-center">
         <i class="icon icon-search"></i>
@@ -79,6 +109,9 @@ const props = defineProps({
   inlineActiveSelect: { type: Boolean, default: false },
   // Control showing the tick icon in the active Select's option template
   showActiveTick: { type: Boolean, default: true },
+  // Selection actions control
+  selectedCount: { type: Number, default: 0 },
+  enableSelectionActions: { type: Boolean, default: true },
   activesOptions: {
     type: Array,
     default: () => [
@@ -98,7 +131,16 @@ const props = defineProps({
   searchPlaceholder: { type: String, default: 'Tìm kiếm' },
 })
 
-const emit = defineEmits(['filter', 'settings', 'change-active', 'search'])
+const emit = defineEmits([
+  'filter',
+  'settings',
+  'change-active',
+  'search',
+  'clear-selection',
+  'bulk-deactivate',
+  'bulk-activate',
+  'bulk-delete',
+])
 
 const selectedActive = ref(props.activesOptions[0] || null)
 const searchText = ref('')
@@ -134,6 +176,77 @@ watch(
 )
 </script>
 <style scoped>
+.selection-action {
+  padding: 12px 20px; /* match main-action */
+  background-color: #ffffff;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 10px; /* match main-action */
+}
+.selection-action .actions-group {
+  margin-left: 12px;
+  gap: 8px;
+}
+.selection-action :deep(.btn) {
+  height: 36px; /* match main-action buttons height */
+}
+.selection-action :deep(.btn i.icon) {
+  font-size: 16px;
+}
+/* Plain warning (white background, yellow label/icon) */
+:deep(.btn.btn-plain-success) {
+  background-color: #ffffff !important;
+  color: #34b057 !important; /* match warning tone */
+  border-color: #e0e0e0 !important;
+}
+:deep(.btn.btn-plain-success:hover),
+:deep(.btn.btn-plain-success:focus) {
+  background-color: #ffffff !important;
+  color: #34b057 !important;
+  border-color: #a3d9a3 !important; 
+  cursor: pointer;
+}
+:deep(.btn.btn-plain-warning) {
+  background-color: #ffffff !important;
+  color: #ff9900 !important; 
+  border-color: #e0e0e0 !important;
+}
+:deep(.btn.btn-plain-warning:hover),
+:deep(.btn.btn-plain-warning:focus) {
+  background-color: #ffffff !important;
+  color: #ff9900 !important;
+  border-color: #ffc266 !important; 
+  cursor: pointer;
+}
+:deep(.btn.btn-plain-danger) {
+  background-color: #ffffff !important;
+  color: #e54848 !important;
+  border-color: #e0e0e0 !important;
+}
+:deep(.btn.btn-plain-danger:hover),
+:deep(.btn.btn-plain-danger:focus) {
+  background-color: #FACCCC !important;
+  color: #e54848 !important;
+  border-color: #ff9a9a !important;
+  cursor: pointer;
+}
+.selection-action .selected-text {
+  color: #111827;
+}
+.selection-action .link-clear {
+  margin-left: 12px;
+  color: #34b057;
+  font-weight: bold;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
 .main-action {
   padding: 12px 20px;
   background-color: #ffffff;

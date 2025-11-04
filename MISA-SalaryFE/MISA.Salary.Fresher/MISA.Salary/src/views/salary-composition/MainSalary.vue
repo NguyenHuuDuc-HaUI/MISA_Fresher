@@ -14,7 +14,16 @@
       />
       <div class="main-content with-filter" ref="mainContentRef">
         <div class="content-left" ref="contentLeftRef">
-          <ActionSalary @change-active="onActiveChange" @filter="toggleFilterPanel" @search="onSearch" />
+          <ActionSalary
+            :selectedCount="selectedRows.length"
+            @clear-selection="onClearSelection"
+            @bulk-deactivate="onBulkDeactivate"
+            @bulk-activate="onBulkActivate"
+            @bulk-delete="onBulkDelete"
+            @change-active="onActiveChange"
+            @filter="toggleFilterPanel"
+            @search="onSearch"
+          />
           <BaseTable
             :value="filteredRows"
             :columns="apiColumns"
@@ -83,11 +92,16 @@
               data.salaryCompositionSource ??
               '--'
             }}</template>
-            <template #body-salaryCompositionIsActive="{ data }">{{
-              salaryCompositionIsActives[data.salaryCompositionIsActive] ??
-              data.salaryCompositionIsActive ??
-              '--'
-            }}</template>
+            <template #body-salaryCompositionIsActive="{ data }">
+              <span
+                :class="[
+                  'status-text',
+                  data.salaryCompositionIsActive ? 'stt-active' : 'stt-inactive',
+                ]"
+              >
+                • {{ data.salaryCompositionIsActive ? 'Đang theo dõi' : 'Ngừng theo dõi' }}
+              </span>
+            </template>
 
             <template #actions="{ data }">
               <span
@@ -143,7 +157,7 @@
       />
     </template>
 
-    <!-- Modal xác nhận xóa -->
+  <!-- Modal xác nhận xóa một bản ghi (từ nút xóa trên từng dòng) -->
     <MsModal :show="confirmDeleteVisible" title="Thông báo" width="520px" @close="cancelDelete">
       <template #body>
         <span>
@@ -158,12 +172,31 @@
       </template>
     </MsModal>
 
+    <!-- Modal xác nhận xóa nhiều bản ghi (từ thanh hành động khi đã chọn) -->
+    <MsModal :show="bulkDeleteVisible" title="Thông báo" width="520px" @close="cancelBulkDelete">
+      <template #body>
+        <span>
+          {{
+            (selectedRows.length || 0) <= 1
+              ? 'Bạn có chắc chắn muốn xóa thành phần lương đã chọn không?'
+              : 'Bạn có chắc chắn muốn xóa các thành phần lương đã chọn không?'
+          }}
+        </span>
+      </template>
+      <template #footer>
+        <MsButton class="btn-white" @click="cancelBulkDelete">Hủy</MsButton>
+        <MsButton class="btn-danger" style="margin-left: 8px" @click="confirmBulkDelete"
+          >Xóa</MsButton
+        >
+      </template>
+    </MsModal>
+
     <!-- Chuyển đổi chế độ xác nhận theo dõi/bỏ theo dõi -->
     <MsModal :show="confirmToggleVisible" title="Thông báo" width="520px" @close="cancelToggle">
       <template #body>
         <span>
           Bạn có chắc chắn muốn chuyển trạng thái thành phần lương
-          <strong>{{ rowPendingToggle?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold;">{{ rowPendingToggle?.salaryCompositionName }}</strong>
           sang
           <strong>{{
             !rowPendingToggle?.salaryCompositionIsActive ? 'đang theo dõi' : 'ngừng theo dõi'
@@ -191,9 +224,10 @@
           :inlineActiveSelect="true"
           :activesOptions="systemActives"
           :showActiveTick="false"
+          @change-active="onSystemActiveChange"
         />
         <BaseTable
-          :value="systemRows"
+          :value="systemFilteredRows"
           :columns="systemColumns"
           v-model:selection="systemSelectedRows"
           v-model:filters="systemTableFilters"
@@ -219,9 +253,26 @@
       </template>
       <template #footer>
         <MsButton class="btn-white" @click="closeSystemModal">Hủy bỏ</MsButton>
-        <MsButton class="btn-success" style="margin-left: 8px" @click="confirmSystemSelect"
-          >Đồng ý</MsButton
+        <MsButton
+          class="btn-success"
+          style="margin-left: 8px"
+          :disabled="isAddingFromSystem || (systemSelectedRows?.length || 0) === 0"
+          @click="confirmSystemSelect"
         >
+          Đồng ý
+        </MsButton>
+      </template>
+    </MsModal>
+
+    <!-- Modal cảnh báo không thể xóa bản ghi mặc định -->
+    <MsModal :show="defaultBlockedVisible" title="Thông báo" width="520px" @close="closeDefaultBlocked">
+      <template #body>
+        <span>
+          Đây là các thành phần lương mặc định của hệ thống nên không thể xóa. Vui lòng kiểm tra lại.
+        </span>
+      </template>
+      <template #footer>
+        <MsButton class="btn-success" @click="closeDefaultBlocked">Đóng</MsButton>
       </template>
     </MsModal>
   </div>
@@ -240,17 +291,18 @@ import {
   deleteSalaryCompositionById,
   updateSalaryCompositionActive,
 } from '@/assets/js/services/salaryCompositionService.js'
+import { createSalaryCompositionFromSystem } from '@/assets/js/services/salaryCompositionService.js'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
 import FilterPanel from './FilterPanel.vue'
 import { formatDate } from '@/assets/js/common.js'
 
 // Các cột bảng ánh xạ API vào BaseTable
 const apiColumns = [
-  { field: 'salaryCompositionCode', header: 'Mã thành phần', sortable: true, minWidth: '16rem' },
-  { field: 'salaryCompositionName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
+  { field: 'salaryCompositionCode', header: 'Mã thành phần', sortable: true, minWidth: '20rem' },
+  { field: 'salaryCompositionName', header: 'Tên thành phần', sortable: true, minWidth: '20rem' },
   { field: 'salaryCompositionType', header: 'Loại thành phần', sortable: true, minWidth: '16rem' },
   { field: 'salaryCompositionNature', header: 'Tính chất', sortable: true, minWidth: '16rem' },
-  { field: 'natureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '16rem' },
+  { field: 'natureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '20rem' },
   {
     field: 'natureIsDeductible',
     header: 'Giảm trừ khi tính thuế',
@@ -287,6 +339,10 @@ const confirmDeleteVisible = ref(false)
 const rowPendingDelete = ref(null)
 const confirmToggleVisible = ref(false)
 const rowPendingToggle = ref(null)
+// Bulk delete modal
+const bulkDeleteVisible = ref(false)
+// Modal cảnh báo chặn xóa bản ghi mặc định
+const defaultBlockedVisible = ref(false)
 // Modal chọn từ danh mục hệ thống
 const systemModalVisible = ref(false)
 const systemRows = ref([])
@@ -294,6 +350,28 @@ const systemSelectedRows = ref([])
 const systemTableFilters = ref()
 const systemLoading = ref(false)
 const systemLoadError = ref('')
+const isAddingFromSystem = ref(false)
+// Lọc theo Select "Tất cả thành phần" trong modal danh mục hệ thống
+const systemActiveCode = ref('all')
+const systemTypeCodeMap = {
+  employeeinfo: 0,
+  timekeeping: 1,
+  sales: 2,
+  kpi: 3,
+  product: 4,
+  salary: 5,
+  tax: 6, // hỗ trợ cả 'Tax'/'tax'
+  insurance: 7,
+  other: 8,
+}
+const systemFilteredRows = computed(() => {
+  const key = (systemActiveCode.value || 'all').toString().toLowerCase()
+  if (key === 'all') return systemRows.value || []
+  const typeVal = systemTypeCodeMap[key]
+  if (typeVal === undefined) return systemRows.value || []
+  const rows = Array.isArray(systemRows.value) ? systemRows.value : []
+  return rows.filter((r) => Number(r?.salarySystemType) === Number(typeVal))
+})
 // Active status filter: 'ALL' | 'ACTIVE' | 'INACTIVE'
 const activeFilter = ref('ALL')
 const searchText = ref('')
@@ -521,6 +599,88 @@ function onSearch(text) {
   searchText.value = (text || '').toString()
 }
 
+// Selection actions handlers
+function onClearSelection() {
+  selectedRows.value = []
+}
+
+async function onBulkSetActive(active) {
+  const rows = Array.isArray(selectedRows.value) ? selectedRows.value : []
+  if (!rows.length) return
+  let errors = 0
+  for (const r of rows) {
+    try {
+      await updateSalaryCompositionActive(r.salaryCompositionId, active)
+    } catch (e) {
+      console.error('Cập nhật trạng thái thất bại cho', r?.salaryCompositionId, e)
+      errors++
+    }
+  }
+  await reloadList()
+  selectedRows.value = []
+  const ok = errors === 0
+  window.dispatchEvent(
+    new CustomEvent('ms-toast', {
+      detail: {
+        type: ok ? 'success' : 'warning',
+        message: ok
+          ? 'Cập nhật trạng thái thành công'
+          : `Cập nhật trạng thái hoàn tất với ${errors} lỗi`,
+      },
+    }),
+  )
+}
+
+function onBulkActivate() {
+  return onBulkSetActive(true)
+}
+function onBulkDeactivate() {
+  return onBulkSetActive(false)
+}
+
+function onBulkDelete() {
+  const rows = Array.isArray(selectedRows.value) ? selectedRows.value : []
+  const count = rows.length
+  if (count <= 0) return
+  // Nếu có bất kỳ bản ghi mặc định, hiển thị cảnh báo và không mở xác nhận xóa
+  const hasDefault = rows.some((r) => Number(r?.salaryCompositionSource) === 0)
+  if (hasDefault) {
+    defaultBlockedVisible.value = true
+    return
+  }
+  bulkDeleteVisible.value = true
+}
+
+async function confirmBulkDelete() {
+  const rows = Array.isArray(selectedRows.value) ? selectedRows.value : []
+  bulkDeleteVisible.value = false
+  if (!rows.length) return
+  let errors = 0
+  for (const r of rows) {
+    try {
+      await deleteSalaryCompositionById(r.salaryCompositionId)
+    } catch (e) {
+      console.error('Xóa thất bại cho', r?.salaryCompositionId, e)
+      errors++
+    }
+  }
+  await reloadList()
+  selectedRows.value = []
+  const ok = errors === 0
+  window.dispatchEvent(
+    new CustomEvent('ms-toast', {
+      detail: {
+        type: ok ? 'success' : 'warning',
+        message: ok ? 'Xóa thành công' : `Xóa hoàn tất với ${errors} lỗi`,
+      },
+    }),
+  )
+}
+
+function cancelBulkDelete() {
+  bulkDeleteVisible.value = false
+}
+
 async function reloadList() {
   try {
     loading.value = true
@@ -558,6 +718,11 @@ function onEdit(row) {
   })
 }
 function onDelete(row) {
+  // Chặn xóa nếu là bản ghi mặc định của hệ thống
+  if (Number(row?.salaryCompositionSource) === 0) {
+    defaultBlockedVisible.value = true
+    return
+  }
   rowPendingDelete.value = row
   confirmDeleteVisible.value = true
 }
@@ -663,11 +828,11 @@ async function loadSystemRows() {
 }
 
 const systemColumns = [
-  { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '12rem' },
-  { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '16rem' },
+  { field: 'salarySystemCode', header: 'Mã thành phần', sortable: true, minWidth: '20rem' },
+  { field: 'salarySystemName', header: 'Tên thành phần', sortable: true, minWidth: '20rem' },
   { field: 'salarySystemType', header: 'Loại thành phần', sortable: true, minWidth: '12rem' },
   { field: 'salarySystemNature', header: 'Tính chất', sortable: true, minWidth: '12rem' },
-  { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '10rem' },
+  { field: 'systemNatureTaxType', header: 'Chịu thuế', sortable: true, minWidth: '16rem' },
   {
     field: 'systemNatureIsDeductible',
     header: 'Giảm trừ khi tính thuế',
@@ -705,12 +870,47 @@ const systemActives = [
   { name: 'Khác', code: 'other' },
 ]
 
+function onSystemActiveChange(code) {
+  // lưu code lựa chọn để computed systemFilteredRows áp dụng lọc
+  systemActiveCode.value = (code ?? 'all').toString()
+}
+
 function closeSystemModal() {
   systemModalVisible.value = false
 }
-function confirmSystemSelect() {
-  // TODO: xử lý thêm các bản ghi được chọn
+async function confirmSystemSelect() {
+  const rows = Array.isArray(systemSelectedRows.value) ? systemSelectedRows.value : []
+  if (!rows.length || isAddingFromSystem.value) return
+  isAddingFromSystem.value = true
+  let errors = 0
+  for (const r of rows) {
+    try {
+      await createSalaryCompositionFromSystem(r.salarySystemId)
+    } catch (e) {
+      console.error('Thêm từ danh mục hệ thống thất bại:', r?.salarySystemId, e)
+      errors++
+    }
+  }
+  await reloadList()
+  isAddingFromSystem.value = false
+  // Clear selection and close modal
+  systemSelectedRows.value = []
   systemModalVisible.value = false
+  const ok = errors === 0
+  window.dispatchEvent(
+    new CustomEvent('ms-toast', {
+      detail: {
+        type: ok ? 'success' : 'warning',
+        message: ok
+          ? 'Thêm thành công từ danh mục hệ thống'
+          : `Thêm hoàn tất với ${errors} lỗi`,
+      },
+    }),
+  )
+}
+
+function closeDefaultBlocked() {
+  defaultBlockedVisible.value = false
 }
 </script>
 <style scoped>
@@ -743,6 +943,17 @@ function confirmSystemSelect() {
 .row-action-btn {
   cursor: pointer;
   margin: 4px;
+}
+
+/* Status text colors for Trạng thái column */
+.status-text {
+  font-weight: 500;
+}
+.status-text.stt-active {
+  color: #34b057;
+}
+.status-text.stt-inactive {
+  color: #ff9900;
 }
 
 :deep(.dx-datagrid-rowsview .dx-data-row) {

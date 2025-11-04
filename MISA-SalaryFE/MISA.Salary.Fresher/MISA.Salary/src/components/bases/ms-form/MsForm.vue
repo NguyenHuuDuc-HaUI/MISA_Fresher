@@ -106,7 +106,7 @@
           v-else-if="form.SalaryCompositionNature === 2"
           class="nature-deduct d-flex align-items-center"
         >
-          <Checkbox v-model="form.natureIsTaxDeducted" :binary="true" inputId="deductTax" />
+          <MsCheckbox v-model="form.natureIsTaxDeducted" id="deductTax" />
           <label class="lblNature" for="deductTax">Giảm trừ khi tính thuế</label>
         </div>
         <!-- Khác: không hiển thị gì thêm -->
@@ -129,7 +129,7 @@
     <div v-if="form.SalaryCompositionNature !== 3" class="form-row d-flex align-items-center">
       <label class="form-label"></label>
       <div class="d-flex align-items-center gap-8">
-        <Checkbox v-model="form.salaryCompositionIsStandard" :binary="true" inputId="allowExceed" />
+        <MsCheckbox v-model="form.salaryCompositionIsStandard" id="allowExceed" />
         <label for="allowExceed">Cho phép giá trị tính vượt quá định mức</label>
       </div>
     </div>
@@ -163,17 +163,30 @@
             :options="valueScopes"
             optionLabel="name"
             class="input-select align-items-center ml-12"
+            :disabled="form.salaryCompositionValue === 'formula'"
           />
           <span class="info-icon" title="Chọn phạm vi áp dụng">i</span>
         </div>
         <Select
+          v-if="form.salaryCompositionValue === 'autoSum'"
           v-model="form.valueSourceId"
           :options="valueSources"
           optionLabel="name"
           optionValue="id"
           class="input-select align-items-center ml-12"
           style="margin-bottom: 16px; width: 600px"
-        />
+        >
+          <template #option="{ option }">
+            <span style="font-weight: bold;">{{ option.name }} </span>
+            <span v-if="option.code" class="muted"> ({{ option.code }})</span>
+          </template>
+          <template #value="{ value, placeholder }">
+            <span v-if="value !== undefined && value !== null && value !== ''">
+              {{ valueSourceNameById(value) || placeholder }}
+            </span>
+            <span v-else>{{ placeholder }}</span>
+          </template>
+        </Select>
 
         <div class="d-flex align-items-center value-line">
           <MsRadioButton
@@ -186,6 +199,7 @@
         </div>
 
         <Textarea
+          v-if="form.salaryCompositionValue === 'formula'"
           v-model="form.valueFormula"
           autoResize
           rows="3"
@@ -250,7 +264,7 @@
     <!-- Nguồn tạo -->
     <div class="form-row d-flex align-items-center">
       <label class="form-label">Nguồn tạo</label>
-      <span class="muted">Tự thêm</span>
+      <span class="muted">{{ sourceLabel(form.salaryCompositionSource) || '—' }}</span>
     </div>
 
     <!-- Trạng thái (chỉ hiển thị trong ViewSalary) -->
@@ -283,9 +297,9 @@ import MsButton from '@/components/bases/ms-button/MsButton.vue'
 import { ref, reactive, onMounted, nextTick } from 'vue'
 import InputText from 'primevue/inputtext'
 import Textarea from 'primevue/textarea'
-import Checkbox from 'primevue/checkbox'
+import MsCheckbox from '@/components/bases/ms-checkbox/MsCheckbox.vue'
 import MsRadioButton from '@/components/bases/ms-radiobutton/MsRadioButton.vue'
-import { createSalaryComposition } from '@/assets/js/services/salaryCompositionService.js'
+import { createSalaryComposition, getValueSources } from '@/assets/js/services/salaryCompositionService.js'
 import MsToast from '@/components/bases/ms-toast/MsToast.vue'
 import MsTree from '@/components/bases/ms-tree/MsTree.vue'
 
@@ -304,6 +318,8 @@ const form = reactive({
   SalaryCompositionValueType: null,
   SalaryCompositionDescription: '',
   salaryCompositionIsActive: true,
+  // 0: Mặc định, 1: Tự thêm (default for new manual items)
+  salaryCompositionSource: 1,
   // Thu nhập: dùng natureTaxType (1,2,3). Khấu trừ: dùng natureIsTaxDeducted (boolean)
   natureTaxType: '1',
   natureIsTaxDeducted: false,
@@ -352,11 +368,8 @@ const valueScopes = ref([
   { id: 2, name: 'Dưới quyền' },
   { id: 3, name: 'Thuộc cơ cấu tổ chức' },
 ])
-// minimal sources to avoid undefined in edit mode; replace with real data when wired
-const valueSources = ref([
-  { id: 1, name: 'Mặc định' },
-  { id: 2, name: 'Nguồn khác' },
-])
+// value sources loaded from API
+const valueSources = ref([])
 
 const taxNature = ref(1)
 const quota = ref('')
@@ -395,6 +408,7 @@ const structureTypeDict = {
   2: 'Dưới quyền',
   3: 'Thuộc cơ cấu tổ chức',
 }
+const sourceLabels = { 0: 'Mặc định', 1: 'Tự thêm' }
 function dictLabel(dict, v) {
   if (v === undefined || v === null || v === '') return ''
   const n = Number(v)
@@ -406,16 +420,28 @@ function resolveTypeName(v) {
 
 const firstInputRef = ref(null)
 
+// Helpers for value source display
+function valueSourceNameById(id) {
+  const o = valueSources.value?.find((x) => x.id === id)
+  return o ? o.name : ''
+}
+
+function sourceLabel(v) {
+  if (v === undefined || v === null || v === '') return ''
+  const n = Number(v)
+  return Object.prototype.hasOwnProperty.call(sourceLabels, n) ? sourceLabels[n] : ''
+}
+
 async function submit() {
   // Validate required fields
   errors.name = form.SalaryCompositionName?.trim() ? '' : 'Không được để trống'
   errors.code = form.SalaryCompositionCode?.trim() ? '' : 'Không được để trống'
   errors.type =
-    form.SalaryCompositionType !== null &&
-    form.SalaryCompositionType !== undefined &&
-    form.SalaryCompositionType !== ''
-      ? ''
-      : 'Không được để trống'
+      form.SalaryCompositionType !== null &&
+      form.SalaryCompositionType !== undefined &&
+      form.SalaryCompositionType !== ''
+        ? ''
+        : 'Không được để trống'
   errors.nature =
     form.SalaryCompositionNature !== null &&
     form.SalaryCompositionNature !== undefined &&
@@ -440,9 +466,16 @@ async function submit() {
   } catch (e) {
     // Log detailed backend error for debugging
     console.error('Thêm thất bại:', e?.response?.data || e)
-    const payload = { type: 'error', message: 'Thêm thất bại' }
+    // Prefer backend-provided message (devMsg), fall back to userMsg, then generic
+    const apiMsg = e?.response?.data?.devMsg || e?.response?.data?.userMsg
+    const message = apiMsg || 'Thêm thất bại'
+    const payload = { type: 'error', message }
     toastRef.value?.show(payload)
     window.dispatchEvent(new CustomEvent('ms-toast', { detail: payload }))
+    // Optionally mark the code field error if duplicate code scenario is detected
+    if (typeof message === 'string' && message.includes('Mã thành phần đã tồn tại')) {
+      errors.code = message
+    }
     throw e
   }
 
@@ -542,6 +575,25 @@ onMounted(() => {
   if (props.autoFocus) {
     focusFirst()
   }
+  // Load value sources for the Select
+  ;(async () => {
+    try {
+      const list = await getValueSources()
+      valueSources.value = list
+      // If prefilled selection exists but not in list, prepend it
+      if (form.valueSourceId != null) {
+        const exists = valueSources.value.some((v) => v.id === form.valueSourceId)
+        if (!exists && display.valueSourceName) {
+          valueSources.value = [
+            { id: form.valueSourceId, name: display.valueSourceName, code: '' },
+            ...valueSources.value,
+          ]
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load value sources:', e)
+    }
+  })()
 })
 
 function setValues(data) {
@@ -664,6 +716,13 @@ function setValues(data) {
     activeRaw === undefined || activeRaw === null
       ? form.salaryCompositionIsActive
       : Boolean(activeRaw)
+
+  // Source mapping: 0 -> Mặc định, 1 -> Tự thêm
+  const sourceRaw = pick(data.salaryCompositionSource, data.SalaryCompositionSource)
+  if (sourceRaw !== undefined && sourceRaw !== null && sourceRaw !== '') {
+    const num = Number(sourceRaw)
+    if (!Number.isNaN(num)) form.salaryCompositionSource = num
+  }
 }
 
 // Lấy giá trị biểu mẫu hiện tại để gửi đi
@@ -721,6 +780,17 @@ defineExpose({ submit, focusFirst, setValues, getValues, validate })
 .input-select {
   width: min(100%, 237px);
   height: 36px;
+}
+/* Ensure PrimeVue Select text size is 14px inside MsForm */
+:deep(.input-select .p-select-label),
+:deep(.input-select .p-dropdown-label),
+:deep(.input-select [data-pc-section='label']) {
+  font-size: 14px !important;
+}
+/* Also match option items in the panel */
+:deep(.input-select .p-select-list .p-select-option),
+:deep(.input-select .p-dropdown-items .p-dropdown-item) {
+  font-size: 14px !important;
 }
 /* Style cho văn bản chỉ đọc */
 .readonly-text {
@@ -805,10 +875,7 @@ defineExpose({ submit, focusFirst, setValues, getValues, validate })
   margin-left: 16px;
 }
 
-:deep(.p-checkbox-box) {
-  width: 16px !important;
-  height: 16px !important;
-}
+/* PrimeVue checkbox size override no longer needed here after switching to MsCheckbox */
 
 .lblNature {
   margin-left: 8px;

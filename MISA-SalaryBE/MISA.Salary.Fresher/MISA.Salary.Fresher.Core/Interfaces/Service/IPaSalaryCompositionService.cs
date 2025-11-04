@@ -14,5 +14,13 @@ namespace MISA.Salary.Fresher.Core.Interfaces.Service
     {
         Task<IEnumerable<PaSalaryComposition>> FilterByStatusAsync(bool isActive);
         Task<IEnumerable<PaSalaryCompositionValueSourceDto>> GetValueSourcesAsync();
+
+        /// <summary>
+        /// Thêm: import từ danh mục hệ thống sang pa_salary_composition với transaction
+        /// UpdateBy: NHDUC (04/11/2025)
+        /// </summary>
+        /// <param name="systemId"></param>
+        /// <returns></returns>
+        Task<ResponseModel<PaSalaryComposition>> AddFromSystemAsync(Guid systemId);
     }
 }

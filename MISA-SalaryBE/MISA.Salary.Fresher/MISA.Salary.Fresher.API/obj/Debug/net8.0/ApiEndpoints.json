@@ -371,6 +371,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "MISA.Salary.Fresher.API.Controllers.SalaryCompositionController",
+    "Method": "AddFromSystem",
+    "RelativePath": "api/salary-composition/from-system/{systemId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "systemId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MISA.Salary.Fresher.Core.DTOs.ResponseModel\u00601[[MISA.Salary.Fresher.Core.Entities.PaSalaryComposition, MISA.Salary.Fresher.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "MISA.Salary.Fresher.API.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",

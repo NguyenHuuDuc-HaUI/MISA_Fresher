@@ -131,3 +131,21 @@ export async function updateSalaryCompositionActive(id, isActive) {
   console.debug('PUT PaSalaryCompositions active(full) payload:', id, payload)
   return SalaryCompositionAPI.put(id, payload)
 }
+
+// Fetch value sources for Select (id, code, name)
+export async function getValueSources() {
+  const res = await SalaryCompositionAPI.getValueSources()
+  const list = Array.isArray(res?.data) ? res.data : []
+  // Normalize to consistent option shape for Select
+  return list.map((x) => ({
+    id: x.salaryCompositionId ?? x.id ?? x.SalaryCompositionId,
+    code: x.salaryCompositionCode ?? x.code ?? x.SalaryCompositionCode,
+    name: x.salaryCompositionName ?? x.name ?? x.SalaryCompositionName,
+  }))
+}
+
+// Create a new salary composition by copying from System catalog by id
+export function createSalaryCompositionFromSystem(systemId) {
+  // Use absolute route matching the backend endpoint name
+  return SalaryCompositionAPI.createFromSystemByRoute(systemId)
+}

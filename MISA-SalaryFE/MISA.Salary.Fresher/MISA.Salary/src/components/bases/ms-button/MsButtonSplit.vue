@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
-  min-width: 250px;
+  min-width: 260px;
   background: #fff;
   color: #212121;
   border: 1px solid #e5e5e5;

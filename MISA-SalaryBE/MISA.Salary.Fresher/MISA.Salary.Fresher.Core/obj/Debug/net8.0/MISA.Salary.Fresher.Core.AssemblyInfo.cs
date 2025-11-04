@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MISA.Salary.Fresher.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5551c1b8401c25399a3cd63f144221ff75a9561e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c23e83d4d63bf52be82cccfe1e6ab662e26b7cf5")]
 [assembly: System.Reflection.AssemblyProductAttribute("MISA.Salary.Fresher.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MISA.Salary.Fresher.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
