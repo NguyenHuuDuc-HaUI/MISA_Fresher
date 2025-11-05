@@ -71,7 +71,7 @@ function updateHeight() {
   const subtract = Math.ceil(padBottom + marginTop)
   containerHeight.value = `calc(100vh - ${Math.ceil(top)}px - ${subtract}px)`
 }
-// Hàm xử lý sự kiện button hành động  
+// Hàm xử lý sự kiện button hành động
 async function onAction(btn) {
   if ((btn.key === 'save' || btn.key === 'save-add') && msFormRef?.value?.submit) {
     try {
@@ -143,19 +143,19 @@ onBeforeUnmount(() => {
   padding: 16px 24px;
   height: 100%;
   flex: 1 1 auto;
-  min-height: 0; 
+  min-height: 0;
 }
 .main-content {
   /* Container holds the scroll card and provides the bottom gap */
   flex: 1 1 auto;
   min-height: 0;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
   padding-bottom: 20px; /* bottom gap under the white card */
 }
 .main-salary > .main-content {
   flex: 1 1 auto;
   min-height: 0;
-  background-color: #F2F2F2;
+  background-color: #f2f2f2;
   padding-bottom: 20px;
 }
 /* Scrollable white card, same behavior as ViewSalary */

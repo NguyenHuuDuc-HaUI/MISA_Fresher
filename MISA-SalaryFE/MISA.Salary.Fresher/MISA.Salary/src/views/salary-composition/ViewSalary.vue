@@ -25,7 +25,7 @@
       <template #body>
         <p>
           Bạn có chắc chắn muốn xóa thành phần lương
-          <strong style="font-weight: bold;">{{ detail?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold">{{ detail?.salaryCompositionName }}</strong>
           không?
         </p>
       </template>
@@ -190,8 +190,7 @@ function onHeaderAction(btn) {
   }
 }
 
-function onSplitMain() {
-}
+function onSplitMain() {}
 function onSplitSelect(item) {
   if (!item) return
   if (item.value === 'clone') {
@@ -244,7 +243,7 @@ async function confirmDelete() {
   /* padding: 16px 20px; */
   border-radius: 4px;
   position: relative;
-  min-height: 0; 
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
 }

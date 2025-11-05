@@ -1,6 +1,6 @@
 <template>
   <div class="header-main d-flex align-items-center justify-content-between">
-     <!-- HeaderLeftMain gồm các tiêu đề và nút trở về -->
+    <!-- HeaderLeftMain gồm các tiêu đề và nút trở về -->
     <div class="header-left d-flex align-items-center">
       <button v-if="showBack" class="back-btn" @click="$emit('back')" title="Trở về">
         <i class="icon icon-arrow-left"></i>
@@ -76,7 +76,7 @@ defineEmits(['back', 'action', 'split-click', 'split-select'])
   justify-content: center;
 }
 .back-btn:hover {
-  background-color: #AFB3C1;
+  background-color: #afb3c1;
   opacity: 0.5;
   border-radius: 50%;
   cursor: pointer;

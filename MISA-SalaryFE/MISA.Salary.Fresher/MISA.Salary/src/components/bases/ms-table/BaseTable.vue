@@ -48,8 +48,16 @@
             :frozen="!!col.frozen"
             :alignFrozen="col.alignFrozen || undefined"
           >
-            <template v-if="$slots[`body-${col.field}`]" #body="slotProps">
-              <slot :name="`body-${col.field}`" v-bind="slotProps" />
+            <template #body="slotProps">
+              <!-- Wrap cell content to auto-generate native tooltip (title) from visible text -->
+              <span class="cell-text" v-title-text>
+                <template v-if="$slots[`body-${col.field}`]">
+                  <slot :name="`body-${col.field}`" v-bind="slotProps" />
+                </template>
+                <template v-else>
+                  {{ resolveCellValue(slotProps.data, col.field) }}
+                </template>
+              </span>
             </template>
           </Column>
 
@@ -99,10 +107,22 @@
             >{{ displayStart }} - {{ displayEnd }} <span>bản ghi</span></span
           >
 
-          <button class="nav-btn" :disabled="isFirstPage" @click="goPrev" aria-label="Trang trước">
+          <button
+            class="nav-btn"
+            :disabled="isFirstPage"
+            @click="goPrev"
+            aria-label="Trang trước"
+            title="Trước"
+          >
             <i class="icon icon-chevron-left"></i>
           </button>
-          <button class="nav-btn" :disabled="isLastPage" @click="goNext" aria-label="Trang sau">
+          <button
+            class="nav-btn"
+            :disabled="isLastPage"
+            @click="goNext"
+            aria-label="Trang sau"
+            title="Sau"
+          >
             <i class="icon icon-chevron-right"></i>
           </button>
         </div>
@@ -156,6 +176,34 @@ const emit = defineEmits([
   // Emitted when a selection action is prevented by selectionGuard
   'selection-blocked',
 ])
+
+// Helper to resolve plain text value for a cell when no custom slot provided
+function resolveCellValue(row, field) {
+  if (!row) return ''
+  const val = row[field]
+  if (val === null || val === undefined) return ''
+  try {
+    return String(val)
+  } catch {
+    return ''
+  }
+}
+
+// Directive: set native title to the element's visible text content
+function updateTitle(el) {
+  const txt = (el.textContent || '').replace(/\s+/g, ' ').trim()
+  if (txt) el.setAttribute('title', txt)
+  else el.removeAttribute('title')
+}
+const vTitleText = {
+  mounted(el) {
+    // slight delay to ensure slot/content rendered
+    requestAnimationFrame(() => updateTitle(el))
+  },
+  updated(el) {
+    requestAnimationFrame(() => updateTitle(el))
+  },
+}
 
 // selection handling
 const internalSelection = ref(props.selection)
@@ -631,6 +679,7 @@ onBeforeUnmount(() => {
 :deep(.p-datatable .p-datatable-tbody > tr.p-highlight),
 :deep(.p-datatable .p-datatable-tbody > tr:hover) {
   background-color: #eaf7ee !important;
+  cursor: pointer; /* show pointer when hovering a row */
 }
 
 /* Target ~32px body row height: tighten padding and enforce row height */
@@ -712,7 +761,7 @@ onBeforeUnmount(() => {
   width: 12px;
   height: 12px;
 }
-:deep(.p-datatable-sort-icon){
+:deep(.p-datatable-sort-icon) {
   display: none !important;
 }
 

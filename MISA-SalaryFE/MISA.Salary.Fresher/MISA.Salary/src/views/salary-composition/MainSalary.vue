@@ -22,6 +22,7 @@
             @bulk-delete="onBulkDelete"
             @change-active="onActiveChange"
             @filter="toggleFilterPanel"
+            @settings="onSettings"
             @search="onSearch"
           />
           <BaseTable
@@ -157,12 +158,12 @@
       />
     </template>
 
-  <!-- Modal xác nhận xóa một bản ghi (từ nút xóa trên từng dòng) -->
+    <!-- Modal xác nhận xóa một bản ghi (từ nút xóa trên từng dòng) -->
     <MsModal :show="confirmDeleteVisible" title="Thông báo" width="520px" @close="cancelDelete">
       <template #body>
         <span>
           Bạn có chắc chắn muốn xóa thành phần lương
-          <strong style="font-weight: bold;">{{ rowPendingDelete?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold">{{ rowPendingDelete?.salaryCompositionName }}</strong>
           không?
         </span>
       </template>
@@ -196,7 +197,7 @@
       <template #body>
         <span>
           Bạn có chắc chắn muốn chuyển trạng thái thành phần lương
-          <strong style="font-weight: bold;">{{ rowPendingToggle?.salaryCompositionName }}</strong>
+          <strong style="font-weight: bold">{{ rowPendingToggle?.salaryCompositionName }}</strong>
           sang
           <strong>{{
             !rowPendingToggle?.salaryCompositionIsActive ? 'đang theo dõi' : 'ngừng theo dõi'
@@ -265,14 +266,30 @@
     </MsModal>
 
     <!-- Modal cảnh báo không thể xóa bản ghi mặc định -->
-    <MsModal :show="defaultBlockedVisible" title="Thông báo" width="520px" @close="closeDefaultBlocked">
+    <MsModal
+      :show="defaultBlockedVisible"
+      title="Thông báo"
+      width="520px"
+      @close="closeDefaultBlocked"
+    >
       <template #body>
         <span>
-          Đây là các thành phần lương mặc định của hệ thống nên không thể xóa. Vui lòng kiểm tra lại.
+          Đây là các thành phần lương mặc định của hệ thống nên không thể xóa. Vui lòng kiểm tra
+          lại.
         </span>
       </template>
       <template #footer>
         <MsButton class="btn-success" @click="closeDefaultBlocked">Đóng</MsButton>
+      </template>
+    </MsModal>
+
+    <!-- Modal thông báo cho nút cài đặt (icon-setting) -->
+    <MsModal :show="settingsInfoVisible" title="Thông báo" width="520px" @close="closeSettingsInfo">
+      <template #body>
+        <span>Tính năng này đang được phát triển. Xin vui lòng quay lại sau.</span>
+      </template>
+      <template #footer>
+        <MsButton class="btn-success" @click="closeSettingsInfo">Đóng</MsButton>
       </template>
     </MsModal>
   </div>
@@ -339,10 +356,35 @@ const confirmDeleteVisible = ref(false)
 const rowPendingDelete = ref(null)
 const confirmToggleVisible = ref(false)
 const rowPendingToggle = ref(null)
+// Ghim tạm các bản ghi vừa thêm từ danh mục hệ thống để nổi lên đầu danh sách
+const recentlyAddedIds = ref(new Set())
+const recentlyAddedCodes = ref(new Set())
+// Các id nguồn (valueSourceId = salarySystemId) vừa thêm từ SystemSalary (ghi vào sessionStorage)
+const recentlyAddedSourceIds = ref(new Set())
+
+function loadRecentlyAddedFromStorage() {
+  try {
+    const raw = sessionStorage.getItem('ms_recent_sys_added')
+    if (!raw) return
+    const obj = JSON.parse(raw)
+    const srcIds = Array.isArray(obj?.sourceIds) ? obj.sourceIds : []
+    const codes = Array.isArray(obj?.codes) ? obj.codes : []
+    recentlyAddedSourceIds.value = new Set(srcIds.filter(Boolean))
+    // cũng hợp nhất với recentlyAddedCodes để tăng độ bền nếu cần
+    if (codes.length) {
+      const merged = new Set([...(recentlyAddedCodes.value || new Set()), ...codes.map(String)])
+      recentlyAddedCodes.value = merged
+    }
+    // Dùng một lần cho phiên hiển thị kế tiếp, sau đó xóa
+    sessionStorage.removeItem('ms_recent_sys_added')
+  } catch {}
+}
 // Bulk delete modal
 const bulkDeleteVisible = ref(false)
 // Modal cảnh báo chặn xóa bản ghi mặc định
 const defaultBlockedVisible = ref(false)
+// Modal thông báo cho nút cài đặt
+const settingsInfoVisible = ref(false)
 // Modal chọn từ danh mục hệ thống
 const systemModalVisible = ref(false)
 const systemRows = ref([])
@@ -375,6 +417,37 @@ const systemFilteredRows = computed(() => {
 // Active status filter: 'ALL' | 'ACTIVE' | 'INACTIVE'
 const activeFilter = ref('ALL')
 const searchText = ref('')
+// Helper: get comparable timestamp (ms) from modifiedDate/createdDate; prefer modifiedDate
+function getRowRecency(row) {
+  const toTs = (v) => {
+    if (!v) return 0
+    const d = new Date(v)
+    const t = d.getTime()
+    return isNaN(t) ? 0 : t
+  }
+  const mod = toTs(row?.modifiedDate)
+  const created = toTs(row?.createdDate)
+  return Math.max(mod, created)
+}
+
+// Kiểm tra bản ghi có thuộc nhóm "vừa thêm" để được ưu tiên hiển thị đầu danh sách
+function isRecentlyAdded(row) {
+  if (!row) return false
+  const id = row?.salaryCompositionId
+  const code = row?.salaryCompositionCode
+  const srcId = row?.valueSourceId
+  if (recentlyAddedIds.value && recentlyAddedIds.value.size && id) {
+    if (recentlyAddedIds.value.has(id)) return true
+  }
+  if (recentlyAddedSourceIds.value && recentlyAddedSourceIds.value.size && srcId) {
+    if (recentlyAddedSourceIds.value.has(srcId)) return true
+  }
+  if (recentlyAddedCodes.value && recentlyAddedCodes.value.size && code) {
+    if (recentlyAddedCodes.value.has(code)) return true
+  }
+  return false
+}
+
 const filteredRows = computed(() => {
   const rows = apiRows.value || []
   const mode = activeFilter.value
@@ -385,12 +458,32 @@ const filteredRows = computed(() => {
     list = rows.filter((r) => Boolean(r?.salaryCompositionIsActive) === false)
   }
   const q = (searchText.value || '').trim().toLowerCase()
-  if (!q) return list
-  return list.filter((r) => {
-    const code = (r?.salaryCompositionCode ?? '').toString().toLowerCase()
-    const name = (r?.salaryCompositionName ?? '').toString().toLowerCase()
-    return code.includes(q) || name.includes(q)
+  if (q) {
+    list = list.filter((r) => {
+      const code = (r?.salaryCompositionCode ?? '').toString().toLowerCase()
+      const name = (r?.salaryCompositionName ?? '').toString().toLowerCase()
+      return code.includes(q) || name.includes(q)
+    })
+  }
+  // Always sort by most recently modified/created first so new/edited items appear on top
+  const sorted = [...list].sort((a, b) => {
+    // Ưu tiên các bản ghi vừa thêm từ danh mục hệ thống
+    const ab = isRecentlyAdded(a) ? 1 : 0
+    const bb = isRecentlyAdded(b) ? 1 : 0
+    if (ab !== bb) return bb - ab
+
+    const ta = getRowRecency(a)
+    const tb = getRowRecency(b)
+    if (tb !== ta) return tb - ta
+    // tie-breaker: by code then name to stabilize ordering
+    const ac = (a?.salaryCompositionCode ?? '').toString()
+    const bc = (b?.salaryCompositionCode ?? '').toString()
+    if (ac !== bc) return ac.localeCompare(bc)
+    const an = (a?.salaryCompositionName ?? '').toString()
+    const bn = (b?.salaryCompositionName ?? '').toString()
+    return an.localeCompare(bn)
   })
+  return sorted
 })
 
 // Ánh xạ hiển thị
@@ -520,6 +613,8 @@ onMounted(async () => {
       measureLeftHeight()
     })
   }
+  // Nạp thông tin các bản ghi vừa thêm từ SystemSalary (one-shot)
+  loadRecentlyAddedFromStorage()
   if (window && 'ResizeObserver' in window) {
     ro = new ResizeObserver(() => measureLeftHeight())
     if (contentLeftRef.value) ro.observe(contentLeftRef.value)
@@ -597,6 +692,9 @@ function onActiveChange(code) {
 }
 function onSearch(text) {
   searchText.value = (text || '').toString()
+}
+function onSettings() {
+  settingsInfoVisible.value = true
 }
 
 // Selection actions handlers
@@ -691,6 +789,8 @@ async function reloadList() {
     loadError.value = e?.message || 'Không xác định'
   } finally {
     loading.value = false
+    // Mỗi lần reload thì cũng thử đọc dữ liệu vừa thêm (nếu có)
+    loadRecentlyAddedFromStorage()
   }
 }
 
@@ -883,9 +983,21 @@ async function confirmSystemSelect() {
   if (!rows.length || isAddingFromSystem.value) return
   isAddingFromSystem.value = true
   let errors = 0
+  const createdIds = []
+  const createdCodes = []
   for (const r of rows) {
     try {
-      await createSalaryCompositionFromSystem(r.salarySystemId)
+      const res = await createSalaryCompositionFromSystem(r.salarySystemId)
+      // Thu thập id bản ghi vừa tạo (nếu API trả về)
+      const newId =
+        res?.data?.salaryCompositionId ??
+        res?.salaryCompositionId ??
+        res?.data?.id ??
+        res?.id ??
+        null
+      if (newId) createdIds.push(newId)
+      // Dùng mã hệ thống làm fallback để nhận diện bản ghi vừa thêm
+      if (r?.salarySystemCode) createdCodes.push(String(r.salarySystemCode))
     } catch (e) {
       console.error('Thêm từ danh mục hệ thống thất bại:', r?.salarySystemId, e)
       errors++
@@ -896,14 +1008,17 @@ async function confirmSystemSelect() {
   // Clear selection and close modal
   systemSelectedRows.value = []
   systemModalVisible.value = false
+  // Ghim tạm các id/mã vừa thêm để đẩy lên đầu danh sách
+  try {
+    recentlyAddedIds.value = new Set((createdIds || []).filter(Boolean))
+    recentlyAddedCodes.value = new Set((createdCodes || []).filter(Boolean))
+  } catch {}
   const ok = errors === 0
   window.dispatchEvent(
     new CustomEvent('ms-toast', {
       detail: {
         type: ok ? 'success' : 'warning',
-        message: ok
-          ? 'Thêm thành công từ danh mục hệ thống'
-          : `Thêm hoàn tất với ${errors} lỗi`,
+        message: ok ? 'Thêm thành công từ danh mục hệ thống' : `Thêm hoàn tất với ${errors} lỗi`,
       },
     }),
   )
@@ -911,6 +1026,9 @@ async function confirmSystemSelect() {
 
 function closeDefaultBlocked() {
   defaultBlockedVisible.value = false
+}
+function closeSettingsInfo() {
+  settingsInfoVisible.value = false
 }
 </script>
 <style scoped>
@@ -928,16 +1046,16 @@ function closeDefaultBlocked() {
   display: flex;
   gap: 16px;
   align-items: stretch;
-  overflow: hidden; 
-  min-height: 0; 
+  overflow: hidden;
+  min-height: 0;
 }
 .content-left {
   flex: 1 1 auto;
-  min-width: 0; 
+  min-width: 0;
 }
 .content-right {
   flex: 0 0 320px;
-  display: flex; 
+  display: flex;
 }
 
 .row-action-btn {

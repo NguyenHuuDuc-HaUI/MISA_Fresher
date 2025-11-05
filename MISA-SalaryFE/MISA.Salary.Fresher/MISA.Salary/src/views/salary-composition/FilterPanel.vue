@@ -18,11 +18,7 @@
       </div>
 
       <div class="checkbox-list">
-        <div
-          v-for="col in filteredColumns"
-          :key="col.field"
-          class="checkbox-item"
-        >
+        <div v-for="col in filteredColumns" :key="col.field" class="checkbox-item">
           <MsCheckbox v-model="localSelected" :value="col.field">{{ col.header }}</MsCheckbox>
         </div>
       </div>
@@ -32,6 +28,16 @@
       <MsButton class="btn-white" @click="onClear">Bỏ lọc</MsButton>
       <MsButton class="btn-success" style="margin-left: 8px" @click="onApply">Áp dụng</MsButton>
     </footer>
+
+    <!-- Modal thông báo placeholder chức năng -->
+    <MsModal :show="infoVisible" title="Thông báo" width="520px" @close="closeInfo">
+      <template #body>
+        <span>Tính năng này đang được phát triển. Xin vui lòng quay lại sau.</span>
+      </template>
+      <template #footer>
+        <MsButton class="btn-success" @click="closeInfo">Đóng</MsButton>
+      </template>
+    </MsModal>
   </aside>
 </template>
 
@@ -39,6 +45,7 @@
 import { computed, ref, watch } from 'vue'
 import MsButton from '@/components/bases/ms-button/MsButton.vue'
 import MsCheckbox from '@/components/bases/ms-checkbox/MsCheckbox.vue'
+import MsModal from '@/components/bases/ms-modal/MsModal.vue'
 
 const props = defineProps({
   columns: { type: Array, default: () => [] }, // [{ field, header }]
@@ -55,15 +62,16 @@ watch(
   (val) => {
     localSelected.value = [...(val || [])]
   },
-  { deep: true }
+  { deep: true },
 )
 
 const filteredColumns = computed(() => {
   const term = q.value.trim().toLowerCase()
   if (!term) return props.columns
-  return props.columns.filter((c) =>
-    (c.header || '').toString().toLowerCase().includes(term) ||
-    (c.field || '').toString().toLowerCase().includes(term)
+  return props.columns.filter(
+    (c) =>
+      (c.header || '').toString().toLowerCase().includes(term) ||
+      (c.field || '').toString().toLowerCase().includes(term),
   )
 })
 
@@ -74,8 +82,14 @@ function onClear() {
 }
 
 function onApply() {
-  emit('update:modelValue', [...localSelected.value])
-  emit('apply', [...localSelected.value])
+  // Hiển thị thông báo tính năng đang phát triển
+  infoVisible.value = true
+}
+
+// Modal state & handlers
+const infoVisible = ref(false)
+function closeInfo() {
+  infoVisible.value = false
 }
 
 const panelStyle = computed(() => {
@@ -91,7 +105,7 @@ const panelStyle = computed(() => {
   max-width: 90vw;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   border: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;

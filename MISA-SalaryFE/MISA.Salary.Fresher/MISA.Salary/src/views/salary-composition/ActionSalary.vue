@@ -6,11 +6,9 @@
   >
     <div class="left d-flex align-items-center">
       <span class="selected-text"
-        >Đã chọn <strong style="font-weight: bold;">{{ selectedCount }}</strong></span
+        >Đã chọn <strong style="font-weight: bold">{{ selectedCount }}</strong></span
       >
-      <button class="link-clear" type="button" @click="$emit('clear-selection')">
-        Bỏ chọn
-      </button>
+      <button class="link-clear" type="button" @click="$emit('clear-selection')">Bỏ chọn</button>
     </div>
     <div class="actions-group d-flex align-items-center">
       <slot name="selection-actions">
@@ -48,33 +46,34 @@
         :options="activesOptions"
         optionLabel="name"
         class="custom-select-right active-select"
-        
       >
         <template #option="{ option }">
           <span>{{ option.name }}</span>
           <i
             v-if="showActiveTick && selectedActive && option?.code === selectedActive?.code"
             class="icon icon-tick"
-            style="color:#34b057"
+            style="color: #34b057"
           ></i>
         </template>
       </Select>
     </div>
-    <div class="right-action d-flex align-items-center" v-if="!inlineActiveSelect || showOrganizationSelect || showFilterButtons">
+    <div
+      class="right-action d-flex align-items-center"
+      v-if="!inlineActiveSelect || showOrganizationSelect || showFilterButtons"
+    >
       <Select
         v-if="!inlineActiveSelect && showActiveSelect"
         v-model="selectedActive"
         :options="activesOptions"
         optionLabel="name"
         class="custom-select-right active-select"
-        
       >
         <template #option="{ option }">
           <span>{{ option.name }}</span>
           <i
             v-if="showActiveTick && selectedActive && option?.code === selectedActive?.code"
             class="icon icon-tick"
-            style="color:#34b057; margin-left: 20px;"
+            style="color: #34b057; margin-left: 20px"
           ></i>
         </template>
       </Select>
@@ -88,10 +87,20 @@
         selection-mode="single"
       />
       <template v-if="showFilterButtons">
-        <MsButton id="btnFilter" class="btn-white" @click="$emit('filter')"
+        <MsButton
+          id="btnFilter"
+          class="btn-white"
+          title="Bộ lọc"
+          aria-label="Bộ lọc"
+          @click="$emit('filter')"
           ><i class="icon icon-filter"></i
         ></MsButton>
-        <MsButton id="btnSetting" class="btn-white" @click="$emit('settings')"
+        <MsButton
+          id="btnSetting"
+          class="btn-white"
+          title="Thiết lập"
+          aria-label="Thiết lập"
+          @click="$emit('settings')"
           ><i class="icon icon-setting"></i
         ></MsButton>
       </template>
@@ -148,7 +157,7 @@ const selectedActive = ref(props.activesOptions[0] || null)
 const searchText = ref('')
 // Cung cấp null để MsTree tự tìm nạp dữ liệu của chính nó (chế độ dự phòng)
 const organizationData = ref(null)
-// emit sự kiện khi tùy chọn trạng thái hoạt động thay đổi 
+// emit sự kiện khi tùy chọn trạng thái hoạt động thay đổi
 watch(
   () => props.activesOptions,
   (opts) => {
@@ -210,19 +219,19 @@ watch(
 :deep(.btn.btn-plain-success:focus) {
   background-color: #ffffff !important;
   color: #34b057 !important;
-  border-color: #a3d9a3 !important; 
+  border-color: #a3d9a3 !important;
   cursor: pointer;
 }
 :deep(.btn.btn-plain-warning) {
   background-color: #ffffff !important;
-  color: #ff9900 !important; 
+  color: #ff9900 !important;
   border-color: #e0e0e0 !important;
 }
 :deep(.btn.btn-plain-warning:hover),
 :deep(.btn.btn-plain-warning:focus) {
   background-color: #ffffff !important;
   color: #ff9900 !important;
-  border-color: #ffc266 !important; 
+  border-color: #ffc266 !important;
   cursor: pointer;
 }
 :deep(.btn.btn-plain-danger) {
@@ -232,7 +241,7 @@ watch(
 }
 :deep(.btn.btn-plain-danger:hover),
 :deep(.btn.btn-plain-danger:focus) {
-  background-color: #FACCCC !important;
+  background-color: #facccc !important;
   color: #e54848 !important;
   border-color: #ff9a9a !important;
   cursor: pointer;
@@ -255,8 +264,8 @@ watch(
   display: flex;
   flex-direction: row;
   align-items: center;
-  flex-wrap: nowrap;            /* keep everything on one line */
-  overflow-x: auto;             /* scroll horizontally if overflow */
+  flex-wrap: nowrap; /* keep everything on one line */
+  overflow-x: auto; /* scroll horizontally if overflow */
   -webkit-overflow-scrolling: touch;
   gap: 10px;
 }
@@ -283,7 +292,9 @@ watch(
   flex: 0 0 auto;
   white-space: nowrap;
 }
-.gap-12 { gap: 12px; }
+.gap-12 {
+  gap: 12px;
+}
 
 .left-action {
   display: inline-flex;
@@ -313,13 +324,13 @@ watch(
   justify-content: space-between;
 }
 /* PrimeVue 3/4 uses data-pc-section attributes; add resilient selectors */
-:deep(.p-select-panel [data-pc-section="option"]) {
+:deep(.p-select-panel [data-pc-section='option']) {
   display: flex;
   align-items: center;
   justify-content: space-between !important;
   width: 100%; /* ensure full row width so space-between pushes icon to the far right */
 }
-:deep(.p-dropdown-panel [data-pc-section="item"]) {
+:deep(.p-dropdown-panel [data-pc-section='item']) {
   display: flex;
   align-items: center;
   justify-content: space-between !important;
@@ -340,8 +351,8 @@ watch(
 }
 
 /* Also cover attribute-based structure to push tick icon to the far right */
-:deep(.p-select-panel [data-pc-section="option"] .icon-tick),
-:deep(.p-dropdown-panel [data-pc-section="item"] .icon-tick) {
+:deep(.p-select-panel [data-pc-section='option'] .icon-tick),
+:deep(.p-dropdown-panel [data-pc-section='item'] .icon-tick) {
   flex: 0 0 auto;
   display: inline-block;
 }
@@ -379,21 +390,42 @@ watch(
 }
 
 @media (max-width: 1200px) {
-  .custom-select-right { width: 200px; }
-  .searchSalary .search-header { width: clamp(160px, 24vw, 200px); }
+  .custom-select-right {
+    width: 200px;
+  }
+  .searchSalary .search-header {
+    width: clamp(160px, 24vw, 200px);
+  }
 }
 
 @media (max-width: 992px) {
-  .searchSalary { flex: 0 0 auto; }
-  .searchSalary .search-header { width: clamp(180px, 38vw, 280px); }
-  .custom-select-right { width: clamp(140px, 26vw, 200px); }
+  .searchSalary {
+    flex: 0 0 auto;
+  }
+  .searchSalary .search-header {
+    width: clamp(180px, 38vw, 280px);
+  }
+  .custom-select-right {
+    width: clamp(140px, 26vw, 200px);
+  }
 }
 
 @media (max-width: 576px) {
-  .main-action { padding: 10px 12px; gap: 8px; }
-  .gap-12 { gap: 8px; }
-  .right-action { gap: 10px; }
-  .searchSalary .search-header { width: clamp(160px, 42vw, 240px); }
-  .custom-select-right { width: clamp(120px, 28vw, 180px); }
+  .main-action {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .gap-12 {
+    gap: 8px;
+  }
+  .right-action {
+    gap: 10px;
+  }
+  .searchSalary .search-header {
+    width: clamp(160px, 42vw, 240px);
+  }
+  .custom-select-right {
+    width: clamp(120px, 28vw, 180px);
+  }
 }
 </style>
