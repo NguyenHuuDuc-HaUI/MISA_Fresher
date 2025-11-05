@@ -13,18 +13,20 @@
       </button>
     </div>
     <div class="actions-group d-flex align-items-center">
-      <MsButton class="btn-plain-warning" @click="$emit('bulk-deactivate')">
-        <i class="icon icon-closefollow"></i>
-        <span>Ngừng theo dõi</span>
-      </MsButton>
-      <MsButton class="btn-plain-success" @click="$emit('bulk-activate')">
-        <i class="icon icon-follow"></i>
-        <span>Đang theo dõi</span>
-      </MsButton>
-      <MsButton class="btn-plain-danger" @click="$emit('bulk-delete')">
-        <i class="icon icon-delete"></i>
-        <span>Xóa</span>
-      </MsButton>
+      <slot name="selection-actions">
+        <MsButton class="btn-plain-warning" @click="$emit('bulk-deactivate')">
+          <i class="icon icon-closefollow"></i>
+          <span>Ngừng theo dõi</span>
+        </MsButton>
+        <MsButton class="btn-plain-success" @click="$emit('bulk-activate')">
+          <i class="icon icon-follow"></i>
+          <span>Đang theo dõi</span>
+        </MsButton>
+        <MsButton class="btn-plain-danger" @click="$emit('bulk-delete')">
+          <i class="icon icon-delete"></i>
+          <span>Xóa</span>
+        </MsButton>
+      </slot>
     </div>
   </div>
 

@@ -14,11 +14,24 @@
         :showOrganizationSelect="false"
         :showActiveTick="false"
         :activesOptions="systemActives"
+        :selectedCount="selectedRows.length"
+        @clear-selection="onClearSelection"
         @change-active="onChangeActive"
         @filter="onFilter"
         @settings="onSettings"
         @search="onSearch"
-      />
+      >
+        <template #selection-actions>
+          <MsButton
+            class="btn-plain-success"
+            :disabled="isAddingFromSystem || (selectedRows.length === 0)"
+            @click="addSelectedFromSystem"
+          >
+            <i class="icon icon-plus"></i>
+            <span>Đưa vào danh sách sử dụng</span>
+          </MsButton>
+        </template>
+      </ActionSalary>
         <BaseTable
           :value="filteredRows"
           :columns="columns"
@@ -27,6 +40,8 @@
           :rows="15"
           :rowsPerPageOptions="[15, 25, 50, 100]"
           :emptyMessage="emptyMessage"
+          :selectable="true"
+          v-model:selection="selectedRows"
         >
           <template #body-salarySystemType="{ data }">
             {{ typeLabels[data.salarySystemType] ?? data.salarySystemType ?? '' }}
@@ -65,6 +80,7 @@ import { useRouter } from 'vue-router'
 import HeaderMain from './HeaderMain.vue'
 import ActionSalary from './ActionSalary.vue'
 import BaseTable from '@/components/bases/ms-table/BaseTable.vue'
+import MsButton from '@/components/bases/ms-button/MsButton.vue'
 import { getAllSalarySystems } from '@/assets/js/services/salarySystem.js'
 import { formatDate } from '@/assets/js/common.js'
 import { createSalaryCompositionFromSystem } from '@/assets/js/services/salaryCompositionService.js'
@@ -157,6 +173,8 @@ function onSettings() {
 
 // Trạng thái bảng và các cột ánh xạ tất cả các trường từ API
 const rows = ref([])
+const selectedRows = ref([])
+const isAddingFromSystem = ref(false)
 const loading = ref(false)
 const loadError = ref('')
 const systemActives = [
@@ -205,11 +223,41 @@ async function onAddFromSystem(row) {
     )
   } catch (e) {
     console.error('Thêm từ danh mục hệ thống thất bại:', e)
-    const msg = e?.response?.data?.devMsg || e?.message || 'Thêm thất bại'
+    const msg = getErrorMessage(e)
     window.dispatchEvent(
       new CustomEvent('ms-toast', { detail: { type: 'error', message: msg } }),
     )
   }
+}
+
+function onClearSelection() {
+  selectedRows.value = []
+}
+
+async function addSelectedFromSystem() {
+  const rowsSel = Array.isArray(selectedRows.value) ? selectedRows.value : []
+  if (!rowsSel.length || isAddingFromSystem.value) return
+  isAddingFromSystem.value = true
+  let errors = 0
+  for (const r of rowsSel) {
+    try {
+      await createSalaryCompositionFromSystem(r.salarySystemId)
+    } catch (e) {
+      console.error('Thêm từ danh mục hệ thống thất bại:', r?.salarySystemId, e)
+      errors++
+    }
+  }
+  isAddingFromSystem.value = false
+  selectedRows.value = []
+  const ok = errors === 0
+  window.dispatchEvent(
+    new CustomEvent('ms-toast', {
+      detail: {
+        type: ok ? 'success' : 'warning',
+        message: ok ? 'Thêm thành công từ danh mục hệ thống' : `Thêm hoàn tất với ${errors} lỗi`,
+      },
+    }),
+  )
 }
 
 onMounted(async () => {
@@ -248,6 +296,37 @@ const filteredRows = computed(() => {
     return code.includes(q) || name.includes(q)
   })
 })
+
+// Extract a clean API error message for toasts
+function getErrorMessage(err) {
+  try {
+    // Axios-style response with JSON body
+    const data = err?.response?.data
+    if (data) {
+      if (typeof data === 'string') {
+        // Try parse JSON string, else return the string itself (trim braces/quotes if any)
+        try {
+          const parsed = JSON.parse(data)
+          if (parsed?.message) return String(parsed.message).replace(/[.\s]*$/,'')
+        } catch {}
+        return String(data).replace(/^\s*\{.*"message"\s*:\s*"([^"]+)".*\}\s*$/,'$1').replace(/[.\s]*$/,'')
+      }
+      if (typeof data === 'object') {
+        if (data.message) return String(data.message).replace(/[.\s]*$/,'')
+        if (data.userMsg) return String(data.userMsg).replace(/[.\s]*$/,'')
+        if (data.devMsg) return String(data.devMsg).replace(/[.\s]*$/,'')
+      }
+    }
+    // Fallback to generic error message
+    const m = err?.message || 'Thêm thất bại'
+    // If the message contains a JSON payload, try to extract message field via regex
+    const fromJson = String(m).replace(/^.*\{.*"message"\s*:\s*"([^"]+)".*\}.*$/,'$1')
+    if (fromJson && fromJson !== m) return fromJson.replace(/[.\s]*$/,'')
+    return String(m)
+  } catch {
+    return 'Thêm thất bại'
+  }
+}
 </script>
 <style scoped>
 .main-salary {

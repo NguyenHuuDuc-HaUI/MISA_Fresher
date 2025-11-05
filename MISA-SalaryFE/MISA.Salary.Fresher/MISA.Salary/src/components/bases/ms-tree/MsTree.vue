@@ -299,6 +299,15 @@ const selectedNames = computed(() => {
   width: 16px;
   height: 16px;
 }
+.dx-dropdowneditor-icon {
+  mask-image: url('@/components/icons/Icon.svg');
+  mask-repeat: no-repeat;
+  background-color: currentColor;
+  mask-position: -105px -7px;
+  width: 10px !important;
+  height: 6px !important;
+}
+
 .dx-texteditor-input-container {
   display: none !important;
 }
@@ -340,6 +349,13 @@ const selectedNames = computed(() => {
 :deep(.ms-tree-search-input .p-inputtext) {
   padding-left: 40px;
   box-sizing: border-box;
+}
+/* Hover/focus: PrimeVue input border green */
+:deep(.ms-tree-search-input .p-inputtext:hover),
+:deep(.ms-tree-search-input .p-inputtext:focus),
+:deep(.ms-tree-search-input input:hover),
+:deep(.ms-tree-search-input input:focus) {
+  border-color: #34b057 !important;
 }
 /* Hide built-in DevExtreme TreeView search editor; we use our MsInput instead */
 :deep(.dx-treeview-search) {
@@ -396,6 +412,12 @@ const selectedNames = computed(() => {
   background-color: #fff; /* unchecked bg */
   border-color: #d1d5db; /* unchecked border */
   background-image: none !important;
+}
+/* Hover: checkbox border green */
+:deep(.dx-checkbox.dx-state-hover .dx-checkbox-icon),
+:deep(.dx-treeview .dx-checkbox.dx-state-hover .dx-checkbox-icon),
+:deep(.dx-treeview .dx-checkbox:hover .dx-checkbox-icon) {
+  border-color: #34b057 !important;
 }
 /* Checked state: green bg + border, white tick */
 :deep(.dx-checkbox-checked .dx-checkbox-icon) {

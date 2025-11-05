@@ -230,8 +230,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.API\\Controllers\\SalaryCompositionController.cs",
               "ViewState": "AgIAABMAAAAAAAAAAAAQwCQAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-04T16:10:17.263Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-04T16:10:17.263Z"
             },
             {
               "$type": "Document",
@@ -243,8 +242,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionSystemRepository.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T14:58:54.712Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T14:58:54.712Z"
             },
             {
               "$type": "Document",
@@ -254,7 +252,7 @@
               "RelativeDocumentMoniker": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
               "ToolTip": "E:\\MISA\\ProjectSalary\\MISA_Salary\\MISA-SalaryBE\\MISA.Salary.Fresher\\MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
               "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionRepository.cs",
-              "ViewState": "AgIAANEAAAAAAAAAAAAqwOEAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAmwG4AAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-28T10:38:31.187Z",
               "EditorCaption": ""
@@ -269,8 +267,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Infrastructure\\Repositories\\PaSalaryCompositionSystemRepository.cs",
               "ViewState": "AgIAADUAAAAAAAAAAAAgwCoAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T16:55:24.529Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T16:55:24.529Z"
             },
             {
               "$type": "Document",
@@ -282,8 +279,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Services\\PaSalaryCompositionService.cs",
               "ViewState": "AgIAANwAAAAAAAAAAAAkwM4AAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:40:37.544Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:40:37.544Z"
             },
             {
               "$type": "Document",
@@ -295,8 +291,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Service\\IPaSalaryCompositionService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwBMAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:39:53.452Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:39:53.452Z"
             },
             {
               "$type": "Document",
@@ -308,8 +303,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\DTOs\\ResponseModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-04T16:03:59.395Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-04T16:03:59.395Z"
             },
             {
               "$type": "Document",
@@ -321,8 +315,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IPaSalaryCompositionRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T10:37:19.699Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T10:37:19.699Z"
             },
             {
               "$type": "Document",
@@ -370,8 +363,7 @@
               "RelativeToolTip": "MISA.Salary.Fresher.Core\\Interfaces\\Repository\\IBaseRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T03:26:13.9Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-28T03:26:13.9Z"
             },
             {
               "$type": "Document",

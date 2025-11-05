@@ -493,6 +493,7 @@ onBeforeUnmount(() => {
   padding: 10px 12px;
   display: flex;
   align-items: center;
+  gap: 8px;
 }
 
 /* Footer left text */
@@ -500,6 +501,8 @@ onBeforeUnmount(() => {
   font-size: 14px;
   padding: 8px 0;
   white-space: nowrap;
+  /* Do not allow shrinking so the record count is always fully visible */
+  flex: 0 0 auto;
 }
 
 /* Footer right area contains external horizontal scrollbar + paginator */
@@ -507,9 +510,10 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 100%;
   justify-content: flex-end;
   background-color: #f2f2f2;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* external scrollbar wrapper: visible scrollbar that controls horizontal scroll */
@@ -534,6 +538,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: nowrap;
 }
 .rows-label {
   font-size: 14px;
@@ -581,6 +586,9 @@ onBeforeUnmount(() => {
   font-size: 14px;
   color: #212121;
   white-space: nowrap;
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nav-btn {
   width: 28px;
@@ -706,5 +714,60 @@ onBeforeUnmount(() => {
 }
 :deep(.p-datatable-sort-icon){
   display: none !important;
+}
+
+/* Responsive footer layout */
+@media (max-width: 992px) {
+  .base-table-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .footer-right-area {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .external-scroll-wrapper {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .footer-controls {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rows-select {
+    width: 76px;
+  }
+  :deep(.rows-select-root),
+  :deep(.p-select.rows-select),
+  :deep(.p-dropdown.rows-select) {
+    width: 76px;
+  }
+  .page-report {
+    max-width: 60vw;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-controls {
+    gap: 6px;
+  }
+  .rows-label {
+    display: none;
+  }
+  .rows-select {
+    width: 70px;
+  }
+  :deep(.rows-select-root),
+  :deep(.p-select.rows-select),
+  :deep(.p-dropdown.rows-select) {
+    width: 70px;
+  }
+  .page-report {
+    font-size: 13px;
+    max-width: 70vw;
+  }
 }
 </style>
