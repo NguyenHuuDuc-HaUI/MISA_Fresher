@@ -341,15 +341,15 @@ const organizations = ref([
   { id: 3, name: 'Đơn vị B' },
 ])
 const typeOptions = ref([
-  { value: 1, name: 'Thông tin nhân viên' },
-  { value: 2, name: 'Chấm công' },
-  { value: 3, name: 'Doanh số' },
-  { value: 4, name: 'KPI' },
-  { value: 5, name: 'Sản phẩm' },
-  { value: 6, name: 'Lương' },
-  { value: 7, name: 'Thuế TNCN' },
-  { value: 8, name: 'Bảo hiểm - Công đoàn' },
-  { value: 9, name: 'Khác' },
+  { value: 0, name: 'Thông tin nhân viên' },
+  { value: 1, name: 'Chấm công' },
+  { value: 2, name: 'Doanh số' },
+  { value: 3, name: 'KPI' },
+  { value: 4, name: 'Sản phẩm' },
+  { value: 5, name: 'Lương' },
+  { value: 6, name: 'Thuế TNCN' },
+  { value: 7, name: 'Bảo hiểm - Công đoàn' },
+  { value: 8, name: 'Khác' },
 ])
 const natureOptions = ref([
   { value: 1, name: 'Thu nhập' },
