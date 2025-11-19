@@ -11,17 +11,19 @@
   >
     <template #field="{ value }">
       <span v-if="selectedNames.length === 0" class="placeholder">Tất cả đơn vị</span>
-      <div class="custom-item">
+      <div class="custom-item" style="padding: 4px;">
         <DxTextBox :value="value" :read-only="true" />
-        <div style="display: flex">
-          <div class="custom-item-label" v-for="a in selectedNames">{{ a }}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 100%;">
+          <template v-for="(name, index) in visibleFilterItems" :key="index">
+            <div class="filter-item">
+              {{ name }}
+              <button class="filter-item-close" @click="removeFilterItem(index)">x</button>
+            </div>
+          </template>
+          <div v-if="hiddenFilterCount > 0" class="filter-item">+{{ hiddenFilterCount }}</div>
         </div>
       </div>
     </template>
-    <!-- <template #value>
-      <span v-if="selectedNames.length">{{ selectedNames.join(', ') }}</span>
-      <span v-else class="placeholder">Tất cả đơn vị</span>
-    </template> -->
     <template #content>
       <!-- Search above level-1 nodes -->
       <div class="ms-tree-search">
@@ -85,21 +87,20 @@ const treeData = computed<any[]>(() =>
 )
 const flatList = computed<any[]>(() => flattenTree(treeData.value, [], props.itemsExpr))
 
-// 🔹 Gọi API (đúng với class TreeAPI bạn đã tạo)
+// Gọi API để lấy dữ liệu cây tổ chức
 async function loadOrganizationTree() {
   try {
-    // Gọi API qua lớp TreeAPI
     const res = await apiTree.getAll()
     const data = res?.data || []
 
     organizationData.value = data
     flatOrganizationList.value = flattenTree(data)
   } catch (error) {
-    console.error('❌ Lỗi khi tải dữ liệu OrganizationTrees:', error)
+    console.error('Lỗi khi tải dữ liệu OrganizationTrees:', error)
   }
 }
 
-// Đệ quy để flatten toàn bộ node
+// Đệ quy để chuyển đổi dữ liệu cây thành danh sách phẳng
 function flattenTree(
   nodes: any[],
   result: any[] = [],
@@ -130,14 +131,13 @@ onMounted(() => {
   }
 })
 
-// Đồng bộ TreeView khi mở dropdown
+// Đồng bộ trạng thái TreeView khi mở dropdown
 function treeViewContentReady() {
   syncTreeViewSelection()
-  // On the first time the TreeView content is ready, expand all level-1 parents
-  expandRootNodesOnce()
+  expandRootNodesOnce() // Mở rộng các node cấp 1 lần đầu tiên
 }
 
-// Đồng bộ trạng thái chọn
+// Đồng bộ trạng thái chọn của TreeView
 function syncTreeViewSelection() {
   const treeView = treeViewRef.value?.instance
   if (!treeView) return
@@ -153,21 +153,19 @@ function syncTreeViewSelection() {
   }
 }
 
-// Khi tick/untick checkbox
+// Xử lý khi tick/untick checkbox
 function treeViewItemSelectionChanged(e: DxTreeViewTypes.ItemSelectionChangedEvent) {
   if (isSyncing.value) return
   const treeView = e.component
   const node: any = (e as any).node
   if (node) {
-    // Chọn/bỏ chọn toàn bộ con theo trạng thái node cha
-    toggleChildrenSelection(treeView, node, node.selected)
+    toggleChildrenSelection(treeView, node, node.selected) // Chọn/bỏ chọn toàn bộ con
   }
-  // Cập nhật danh sách khóa đã chọn
-  const keys = treeView.getSelectedNodeKeys()
+  const keys = treeView.getSelectedNodeKeys() // Cập nhật danh sách ID đã chọn
   treeBoxValue.value = keys
 }
 
-// Expand level-1 nodes (parents with parentId === null) only once on first open
+// Mở rộng các node cấp 1 (cha) chỉ một lần khi mở dropdown
 function expandRootNodesOnce() {
   if (didFirstExpand.value) return
   const treeView = treeViewRef.value?.instance
@@ -180,8 +178,7 @@ function expandRootNodesOnce() {
     roots.forEach((id: any) => treeView.expandItem(id))
     didFirstExpand.value = true
   } catch (err) {
-    // noop: if any issue, avoid blocking user interaction
-    didFirstExpand.value = true
+    didFirstExpand.value = true // Bỏ qua lỗi để không chặn tương tác người dùng
   }
 }
 
@@ -193,25 +190,17 @@ function toggleChildrenSelection(treeView: any, node: any, selected: boolean) {
     node.children.forEach((child: any) => {
       if (selected) treeView.selectItem(child.key)
       else treeView.unselectItem(child.key)
-      // Tiếp tục đệ quy cho các cấp con nhỏ hơn
-      toggleChildrenSelection(treeView, child, selected)
+      toggleChildrenSelection(treeView, child, selected) // Tiếp tục đệ quy
     })
   } finally {
     isSyncing.value = false
   }
 }
 
-// Hàm kiểm tra node có con không
-function hasChildren(id: string) {
-  return flatOrganizationList.value.some((item) => item.parentId === id)
-}
-
-// Hiển thị: nếu chọn tất cả con của một cha -> hiển thị tên cha; nếu chỉ chọn một phần con -> hiển thị tên các node con đó.
-// Nếu chọn trực tiếp cha (do chọn cha sẽ chọn hết con) -> hiển thị tên cha.
+// Hiển thị tên các node đã chọn
 const selectedNames = computed(() => {
   const idKey = props.keyExpr as string
   const nameKey = props.displayExpr as string
-  // Normalize selected ids to strings for consistent comparison
   const ids = new Set<string>(
     Array.isArray(treeBoxValue.value)
       ? (treeBoxValue.value as any[]).map((x) => String(x))
@@ -219,7 +208,6 @@ const selectedNames = computed(() => {
   )
   if (!flatList.value?.length || ids.size === 0) return []
 
-  // Build lookup maps with normalized id strings
   type NodeInfo = { id: string; name: string; parentId: string | null }
   const byId = new Map<string, NodeInfo>()
   const childrenByParent = new Map<string | null, string[]>()
@@ -232,7 +220,6 @@ const selectedNames = computed(() => {
     childrenByParent.get(parentIdStr)!.push(idStr)
   }
 
-  // Determine parents to display: parent selected OR all direct children selected
   const parentsToDisplay = new Set<string>()
   childrenByParent.forEach((childIds, parentId) => {
     if (parentId == null) return
@@ -242,7 +229,6 @@ const selectedNames = computed(() => {
     if (parentSelected || allChildrenSelected) parentsToDisplay.add(parentId)
   })
 
-  // Collapse to top-most parents only: if a parent in parentsToDisplay has an ancestor also in the set, drop it
   function hasAncestorInSet(nodeId: string, set: Set<string>): boolean {
     let cur = byId.get(nodeId)
     while (cur && cur.parentId != null) {
@@ -256,7 +242,6 @@ const selectedNames = computed(() => {
     if (!hasAncestorInSet(pid, parentsToDisplay)) effectiveParents.add(pid)
   })
 
-  // If an effective parent is selected, suppress all of its descendants from display
   function isCoveredByDisplayedParent(nodeId: string): boolean {
     let cur = byId.get(nodeId)
     while (cur && cur.parentId != null) {
@@ -266,16 +251,12 @@ const selectedNames = computed(() => {
     return false
   }
 
-  // Collect display IDs
   const displayIds = new Set<string>()
-  // Always include selected top-most parents
   effectiveParents.forEach((pid) => displayIds.add(pid))
-  // Include selected nodes not covered by a displayed parent
   ids.forEach((sid) => {
     if (!isCoveredByDisplayedParent(sid) && !displayIds.has(sid)) displayIds.add(sid)
   })
 
-  // Names in tree order
   const result: string[] = []
   for (const raw of flatList.value as any[]) {
     const idStr = String(raw[idKey])
@@ -283,6 +264,28 @@ const selectedNames = computed(() => {
   }
   return result
 })
+
+const MAX_VISIBLE_ITEMS = 1 // Số lượng tối đa các mục hiển thị
+
+const visibleFilterItems = computed(() => {
+  return selectedNames.value.slice(0, MAX_VISIBLE_ITEMS)
+})
+
+const hiddenFilterCount = computed(() => {
+  return selectedNames.value.length > MAX_VISIBLE_ITEMS
+    ? selectedNames.value.length - MAX_VISIBLE_ITEMS
+    : 0
+})
+
+function removeFilterItem(index: number) {
+  const idToRemove = treeBoxValue.value[index]
+  treeBoxValue.value.splice(index, 1)
+
+  const treeView = treeViewRef.value?.instance
+  if (treeView) {
+    treeView.unselectItem(idToRemove)
+  }
+}
 </script>
 
 <style>
@@ -320,9 +323,12 @@ const selectedNames = computed(() => {
 }
 .ms-tree {
   width: 350px;
+  white-space: nowrap; /* Ngăn không cho xuống dòng */
+  overflow: hidden; /* Ẩn nội dung tràn */
+  text-overflow: ellipsis; /* Thêm dấu "..." khi nội dung tràn */
 }
 
-/* Search bar above the tree */
+/* Thanh tìm kiếm phía trên cây */
 .ms-tree-search {
   position: relative;
   padding: 6px 8px 4px 8px;
@@ -342,22 +348,22 @@ const selectedNames = computed(() => {
 :deep(.ms-tree-search-input input) {
   height: 28px;
   line-height: 28px;
-  padding-left: 40px; /* make room for the search icon inside the input */
+  padding-left: 40px; /* Chừa khoảng trống cho icon tìm kiếm bên trong input */
   box-sizing: border-box;
 }
-/* Also support PrimeVue input class if MsInput wraps it */
+/* Hỗ trợ thêm class input của PrimeVue nếu MsInput bao bọc nó */
 :deep(.ms-tree-search-input .p-inputtext) {
   padding-left: 40px;
   box-sizing: border-box;
 }
-/* Hover/focus: PrimeVue input border green */
+/* Hiệu ứng hover/focus: viền input chuyển sang màu xanh lá */
 :deep(.ms-tree-search-input .p-inputtext:hover),
 :deep(.ms-tree-search-input .p-inputtext:focus),
 :deep(.ms-tree-search-input input:hover),
 :deep(.ms-tree-search-input input:focus) {
   border-color: #34b057 !important;
 }
-/* Hide built-in DevExtreme TreeView search editor; we use our MsInput instead */
+/* Ẩn trình tìm kiếm mặc định của DevExtreme TreeView; sử dụng MsInput thay thế */
 :deep(.dx-treeview-search) {
   display: none !important;
 }
@@ -368,7 +374,7 @@ const selectedNames = computed(() => {
   border-radius: 4px;
 }
 
-/* Làm cho chiều rộng phản hồi – thu nhỏ trên các cửa sổ xem nhỏ hơn*/
+/* Đảm bảo chiều rộng phản hồi – thu nhỏ trên các màn hình nhỏ hơn */
 @media (max-width: 1200px) {
   :deep(.ms-tree-dd) {
     width: clamp(260px, 28vw, 340px);
@@ -385,48 +391,30 @@ const selectedNames = computed(() => {
   }
 }
 
-/* ẩn icon */
-/* :deep(.dx-treeview-toggle-item-visibility) {
-  display: none !important;
-}
-:deep(.dx-treeview-toggle-item-visibility::after) {
-  content: "\f0da"; 
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  font-size: 14px;
-  color: #007bff;
-  margin-left: 4px;
-  transition: transform 0.2s ease;
-}
-
-:deep(.dx-treeview-item-expanded > .dx-treeview-toggle-item-visibility::after) {
-  transform: rotate(90deg);
-} */
-
-/* Customize DevExtreme TreeView checkboxes to green background and white tick */
+/* Tuỳ chỉnh checkbox của DevExtreme TreeView thành nền xanh lá và dấu tick trắng */
 :deep(.dx-treeview .dx-checkbox .dx-checkbox-icon) {
-  border-color: #d1d5db; /* light gray by default */
+  border-color: #d1d5db; /* Màu xám nhạt mặc định */
 }
 
 :deep(.dx-checkbox .dx-checkbox-icon) {
-  background-color: #fff; /* unchecked bg */
-  border-color: #d1d5db; /* unchecked border */
+  background-color: #fff; /* Nền khi chưa chọn */
+  border-color: #d1d5db; /* Viền khi chưa chọn */
   background-image: none !important;
 }
-/* Hover: checkbox border green */
+/* Hiệu ứng hover: viền checkbox chuyển sang màu xanh lá */
 :deep(.dx-checkbox.dx-state-hover .dx-checkbox-icon),
 :deep(.dx-treeview .dx-checkbox.dx-state-hover .dx-checkbox-icon),
 :deep(.dx-treeview .dx-checkbox:hover .dx-checkbox-icon) {
   border-color: #34b057 !important;
 }
-/* Checked state: green bg + border, white tick */
+/* Trạng thái đã chọn: nền xanh lá + viền xanh lá, dấu tick trắng */
 :deep(.dx-checkbox-checked .dx-checkbox-icon) {
   background-color: #34b057;
   border-color: #34b057 !important;
   color: #fff !important;
   font: 16px / 1 DXIcons !important;
 }
-/* Indeterminate state (parent partially selected): keep checkbox white with no colored bar */
+/* Trạng thái trung gian (chọn một phần): giữ checkbox trắng, không có thanh màu */
 :deep(.dx-checkbox-indeterminate .dx-checkbox-icon) {
   background-color: #fff;
   border-color: #d1d5db;
@@ -441,41 +429,37 @@ const selectedNames = computed(() => {
   height: 16px !important;
   border: 1px solid #666666;
 }
-/* White tick for checked */
+/* Dấu tick trắng khi đã chọn */
 :deep(.dx-treeview .dx-checkbox-checked .dx-checkbox-icon::before) {
-  border-color: #fff; /* DevExtreme draws the tick via borders */
+  border-color: #fff; /* DevExtreme vẽ dấu tick qua viền */
 }
-/* White bar for indeterminate state */
+/* Thanh trắng cho trạng thái trung gian */
 :deep(.dx-treeview .dx-checkbox-indeterminate .dx-checkbox-icon::before) {
   background-color: #fff;
 }
 
-/* Replace expand/collapse arrows with plus/minus square icons */
-/* Hide any default arrow content */
-:deep(.dx-treeview .dx-treeview-toggle-item-visibility::before) {
-  content: none !important;
+/* Tuỳ chỉnh các mục filter */
+.filter-item {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-flex; /* Đảm bảo các mục nằm trên cùng một dòng */
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap; /* Ngăn không cho xuống dòng */
+  overflow: hidden; /* Ẩn nội dung tràn */
+  text-overflow: ellipsis; /* Thêm dấu "..." khi nội dung tràn */
 }
-/* In case DevExtreme uses icon font element inside toggler */
-:deep(.dx-treeview .dx-treeview-toggle-item-visibility .dx-icon) {
-  display: none !important;
+
+.filter-item-close {
+  background: none;
+  border: none;
+  color: #212121;
+  cursor: pointer;
+  font-size: 12px;
 }
-/* Base toggler size and mask config */
-:deep(.dx-treeview .dx-treeview-toggle-item-visibility) {
-  width: 16px;
-  height: 16px;
-  display: inline-block;
-  background: currentColor; /* color can be inherited */
-  -webkit-mask-image: url('@/components/icons/Icon.svg');
-  mask-image: url('@/components/icons/Icon.svg');
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  /* Collapsed state => plus square */
-  -webkit-mask-position: -122px -42px; /* .icon-plus-square */
-  mask-position: -122px -42px;
-}
-/* Opened (expanded) state => minus square */
-:deep(.dx-treeview .dx-treeview-toggle-item-visibility-opened) {
-  -webkit-mask-position: -102px -42px; /* .icon-minus-square */
-  mask-position: -102px -42px;
+
+.filter-item-close:hover {
+  color: #212121;
 }
 </style>
